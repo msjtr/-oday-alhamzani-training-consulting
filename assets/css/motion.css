@@ -789,3 +789,23 @@ body.page-leave .main {
   from { opacity: 0; transform: translateY(18px) scale(.8); }
   to { opacity: 1; transform: none; }
 }
+
+/* ---------- من نحن: مقدمة واضحة وأهداف ---------- */
+.lead-big { font-size: clamp(17px, 1.6vw, 20px); line-height: 2; color: var(--navy); margin: 0; }
+.goals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.goal {
+  position: relative; margin: 0; padding: 22px 18px; background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .35s var(--spring), box-shadow .3s ease;
+}
+.goal:hover { transform: translateY(-6px); box-shadow: 0 20px 36px rgba(11, 45, 85, .14); }
+.goal .icon { width: 52px; height: 52px; }
+.goal-n {
+  position: absolute; top: 18px; left: 18px; font-size: 13px; font-weight: 800;
+  color: var(--gold-btn); background: var(--gold-soft); border: 1px solid #f0dfb4;
+  border-radius: 999px; padding: 2px 10px;
+}
+.goal h3 { margin: 14px 0 6px; color: var(--navy); font-size: 17px; }
+.goal p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+@media (max-width: 1023px) { .goals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .goals { grid-template-columns: 1fr; } }
