@@ -84,29 +84,22 @@
     setTimeout(function () { if (dot.parentNode) dot.parentNode.removeChild(dot); }, 700);
   });
 
-  /* ---------- ظهور العناصر عند التمرير ---------- */
+  /* ---------- ظهور العناصر عند التمرير (في الاتجاهين) ----------
+     عند الدخول للشاشة: القالب وأيقوناته تتحرك ثم تستقر.
+     عند الخروج: تعود لوضعها الأول، فتتحرك من جديد عند الرجوع. */
   if (!reduce && "IntersectionObserver" in window) {
     var targets = Array.prototype.slice.call(document.querySelectorAll(
       ".hero-text > *, .stat, .card, .file-row, .list-item, .gallery figure, .section-title, .page-head > *, .video-stage, .split > *, .channel, .steps li"
     ));
-    var index = 0;
-    targets.forEach(function (el) {
+    targets.forEach(function (el, i) {
       el.classList.add("reveal");
-      el.style.setProperty("--d", (index % 4) * 90 + "ms");
-      index++;
+      el.style.setProperty("--d", (i % 4) * 90 + "ms");
     });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        el.classList.add("in");
-        io.unobserve(el);
-        setTimeout(function () {
-          el.classList.remove("reveal", "in");
-          el.style.removeProperty("--d");
-        }, 1100);
+        entry.target.classList.toggle("in", entry.isIntersecting);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" });
     targets.forEach(function (el) { io.observe(el); });
   }
 

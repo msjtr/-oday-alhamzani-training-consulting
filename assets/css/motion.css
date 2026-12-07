@@ -88,14 +88,17 @@ body.page-leave .main {
   transition: opacity .24s ease, transform .24s ease;
 }
 
-/* ---------- ظهور العناصر عند التمرير (ارتداد خفيف) ---------- */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(22px) scale(.98);
-  transition: opacity .55s var(--ease), transform .7s var(--spring);
-  transition-delay: var(--d, 0ms);
+/* ---------- ظهور العناصر عند التمرير (ارتداد عند الدخول، وإعادة عند الخروج) ---------- */
+.js .reveal { opacity: 0; transition: opacity .35s var(--ease); }
+.js .reveal.in {
+  opacity: 1;
+  animation: reveal-in .75s var(--spring) backwards;
+  animation-delay: var(--d, 0ms);
 }
-.js .reveal.in { opacity: 1; transform: none; }
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(26px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
 
 /* ---------- الهيرو بالشعار ---------- */
 .hero {
@@ -416,3 +419,9 @@ body.page-leave .main {
   padding: 4px 12px; border-radius: 999px; border: 1px solid #f0dfb4;
 }
 .footer-dev a { font-size: 17px; font-weight: 800; }
+
+/* ---------- الأيقونات تتحرك مع القالب عند الدخول وتعود عند الخروج ---------- */
+.reveal.in .icon, .reveal.in .icon-sm, .reveal.in .channel-icon {
+  animation: icon-enter .85s var(--spring) backwards;
+  animation-delay: calc(var(--d, 0ms) + 180ms);
+}
