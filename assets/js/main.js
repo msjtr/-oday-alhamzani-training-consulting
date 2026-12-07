@@ -6,6 +6,18 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
+  /* ---------- رابط منصة تيرا ---------- */
+  $$("[data-terra-link]").forEach(function (a) {
+    if (CFG.TERRA_URL) {
+      a.setAttribute("href", CFG.TERRA_URL);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+    } else {
+      a.setAttribute("aria-disabled", "true");
+      a.addEventListener("click", function (e) { e.preventDefault(); });
+    }
+  });
+
   /* ---------- Drawer (الجوال) ---------- */
   var sidebar = $(".sidebar");
   var scrim = $(".scrim");

@@ -8,5 +8,7 @@ window.SITE_CONFIG = {
   whatsapp: "966503174572",
   email: "Adysaid@gmail.com",
   FORM_ENDPOINT: "",
-  FORM_HEADERS: {}
+  FORM_HEADERS: {},
+  /* رابط منصة تيرا (يظهر أسفل كل صفحة) */
+  TERRA_URL: ""
 };

@@ -41,7 +41,7 @@ def head(title, desc):
 <title>{title} | عدي الهمزاني للتدريب والتطوير</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0b2d55">
-<meta property="og:title" content="{title} | عدي الهمزاني للتدريب والتطوير">
+<meta property="og:title" content="{title} | عدي بن سعيد الهمزاني — مدرب مستشار">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="assets/logo/logo-480.png">
 <meta property="og:locale" content="ar_SA">
@@ -106,6 +106,11 @@ def shell(active, page_title, body):
     <span>© 2026 {"عدي بن سعيد الهمزاني للتدريب والتطوير"}</span>
     <span>الجوال: <a href="tel:+966503174572" dir="ltr">0503174572</a> · البريد: <a href="mailto:Adysaid@gmail.com" dir="ltr">Adysaid@gmail.com</a></span>
   </footer>
+  <section class="terra-credit" aria-label="تطوير وتشغيل المنصة">
+    <p class="terra-kicker">تطوير وتشغيل</p>
+    <h2 class="terra-name">منصة تيرا للخدمات المتكاملة</h2>
+    <a class="terra-btn" href="#" data-terra-link>زيارة منصة تيرا ←</a>
+  </section>
 </main>
 
 <nav class="bottomnav" aria-label="التنقل السريع">
