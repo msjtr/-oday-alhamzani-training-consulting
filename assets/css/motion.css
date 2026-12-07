@@ -546,3 +546,62 @@ body.page-leave .main {
   .float-icon img { width: 30px; height: 30px; }
   .hero-home { padding: 22px 18px; }
 }
+
+/* ==========================================================================
+   خط السير: طريق عمودي بمحطات وبطاقات، والإنجازات بارزة
+   ========================================================================== */
+.timeline { position: relative; list-style: none; margin: 10px 0 0; padding: 0; }
+.timeline::before {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 20px; width: 16px; border-radius: 8px;
+  background: linear-gradient(to bottom, #1d4a7d, var(--navy));
+  box-shadow: 0 0 0 2px #e6edf6;
+}
+.timeline::after {
+  content: ""; position: absolute; top: 12px; bottom: 12px; right: 27.5px; width: 3px;
+  background: repeating-linear-gradient(to bottom, #fff 0 10px, transparent 10px 20px);
+}
+.tl-item {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 0 58px 26px 0; margin: 0;
+}
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: ""; position: absolute; right: 14px; top: 14px; width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; border: 4px solid var(--gold); box-shadow: 0 0 0 5px var(--gold-soft);
+  z-index: 1; transition: transform .3s var(--spring);
+}
+.tl-item:hover::before { transform: scale(1.2); }
+.tl-year {
+  margin: 0; align-self: flex-start; font-size: 13px; font-weight: 800; color: #fff;
+  background: var(--navy); border-radius: 999px; padding: 4px 12px; white-space: nowrap;
+}
+.tl-item > div {
+  width: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 14px 18px; margin: 0;
+  transition: transform .3s var(--spring), box-shadow .3s ease;
+}
+.tl-item:hover > div { transform: translateX(-4px); box-shadow: 0 14px 28px rgba(11, 45, 85, .12); }
+.tl-item h4 { margin: 0; color: var(--navy); font-size: 17px; line-height: 1.5; }
+.tl-item p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
+
+.sub-title { margin-top: 30px; }
+
+/* الإنجازات: بطاقات داكنة واضحة */
+.achv {
+  background: linear-gradient(135deg, var(--navy), #164a80); color: #fff; border: none;
+  align-items: center;
+}
+.achv h3 { color: #fff; }
+.achv p, .achv p.muted { color: rgba(255, 255, 255, .88); }
+.achv img {
+  width: 58px; height: 58px; flex: none; padding: 8px; border-radius: 16px;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(232, 185, 79, .4);
+}
+
+@media (max-width: 640px) {
+  .tl-item { padding-right: 46px; }
+  .timeline::before { right: 14px; width: 14px; }
+  .timeline::after { right: 20.5px; }
+  .tl-item::before { right: 9px; width: 24px; height: 24px; top: 14px; }
+  .tl-item > div { padding: 12px 14px; }
+}
