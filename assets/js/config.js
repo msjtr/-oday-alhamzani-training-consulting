@@ -10,5 +10,5 @@ window.SITE_CONFIG = {
   FORM_ENDPOINT: "",
   FORM_HEADERS: {},
   /* رابط منصة تيرا (يظهر أسفل كل صفحة) */
-  TERRA_URL: ""
+  TERRA_URL: "https://staging.tera-services.com.sa"
 };
