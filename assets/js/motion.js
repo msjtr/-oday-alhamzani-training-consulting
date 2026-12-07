@@ -110,7 +110,8 @@
 
     function render(el, v) {
       var d = Number(el.getAttribute("data-decimals") || 0);
-      var num = d ? v.toFixed(d) : Math.round(v).toLocaleString("en-US");
+      var plain = el.getAttribute("data-plain") === "1";
+      var num = plain ? String(Math.round(v)) : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
       el.textContent = (el.getAttribute("data-prefix") || "") + num + (el.getAttribute("data-suffix") || "");
     }
     function run(el) {

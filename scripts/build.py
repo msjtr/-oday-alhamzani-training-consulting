@@ -158,101 +158,113 @@ def stars_field(label, name, hint_id):
 
 
 # ---------------------------------------------------------------- Home
-HOME = f"""    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-bg" src="assets/img/meeting-room.jpg" alt="" width="1376" height="768" aria-hidden="true">
+HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
       <div class="hero-text">
-        <span class="eyebrow">مدرب ومستشار للتدريب والتطوير</span>
-        <h1 id="hero-title">عدي بن سعيد الهمزاني — مدرب ومستشار</h1>
-        <p>نحوّل المعرفة إلى مهارة عملية عبر برامج تدريبية متخصصة، وحقائب احترافية مصممة لرفع كفاءة القيادات والفرق في الجهات الحكومية والشركات الخاصة.</p>
+        <span class="eyebrow">مدرب معتمد ومستشار</span>
+        <h1 id="hero-title">عدي بن سعيد الهمزاني</h1>
+        <p>خبير في المجال الإداري والقانوني والاجتماعي، يقدّم البرامج التدريبية المتخصصة والحقائب المصممة حسب احتياج كل جهة.</p>
         <div class="cta-row">
-          <a class="btn btn-gold" href="services.html">استعرض الخدمات والبرامج</a>
-          <a class="btn btn-outline-light" href="contact.html">تواصل مع المدرب</a>
+          <a class="btn btn-gold" href="about.html">تعرّف على مسيرته</a>
+          <a class="btn btn-outline-light" href="contact.html">تواصل معه</a>
         </div>
       </div>
-      <div class="hero-logo">
-        <img src="assets/logo/logo.png" alt="شعار عدي الهمزاني للتدريب والتطوير" width="953" height="452">
+      <div class="hero-portrait" aria-hidden="false">
+        <span class="float-icon fi-1"><img src="assets/icons/book.png" alt=""></span>
+        <span class="float-icon fi-2"><img src="assets/icons/trophy.png" alt=""></span>
+        <span class="float-icon fi-3"><img src="assets/icons/star.png" alt=""></span>
+        <span class="float-icon fi-4"><img src="assets/icons/calendar.png" alt=""></span>
+        <div class="portrait-ring"><img src="assets/img/trainer-portrait.png" alt="عدي بن سعيد الهمزاني" width="720" height="720"></div>
       </div>
     </section>
 
-    <section class="stats" aria-label="أرقام تدريبية">
-      <div class="stat">{icon("calendar")}<div><strong data-count="1200" data-prefix="+">+1,200</strong><span>ساعة تدريبية</span></div></div>
-      <div class="stat">{icon("people")}<div><strong data-count="4500" data-prefix="+">+4,500</strong><span>متدرب</span></div></div>
-      <div class="stat">{icon("trophy")}<div><strong data-count="45" data-prefix="+">+45</strong><span>جهة وشريك</span></div></div>
-      <div class="stat">{icon("star")}<div><strong dir="ltr" data-count="4.9" data-decimals="1" data-suffix=" / 5">4.9 / 5</strong><span>رضا العملاء</span></div></div>
+    <section class="stats" aria-label="أرقام من المسيرة">
+      <div class="stat">{icon("book")}<div><strong data-count="84" data-prefix="+">+84</strong><span>برنامج تدريبي مختص</span></div></div>
+      <div class="stat">{icon("people")}<div><strong data-count="35">35</strong><span>جهة في التميز التطوعي</span></div></div>
+      <div class="stat">{icon("calendar")}<div><strong data-count="10987.5" data-decimals="1">10987.5</strong><span>ساعة تطوعية</span></div></div>
+      <div class="stat">{icon("trophy")}<div><strong data-count="2023" data-plain="1">2023</strong><span>جائزة التميز البيني</span></div></div>
     </section>
 
-    <h2 class="section-title">أبرز الخدمات</h2>
+    <h2 class="section-title">نظرة سريعة</h2>
     <section class="grid grid-3">
-      <article class="card card-accent-navy">
-        <div class="card-head">{icon("book")}<h3>تنمية الغطاء النباتي</h3></div>
-        <p class="muted">برنامج تطبيقي لرفع كفاءة الكوادر في التشجير والاستدامة البيئية.</p>
-        <div class="card-foot"><a class="btn btn-gold btn-sm" href="services.html#plant">التفاصيل</a></div>
-      </article>
-      <article class="card card-accent-gold">
-        <div class="card-head">{icon("trophy")}<h3>القيادة التنفيذية وبناء الفرق</h3></div>
-        <p class="muted">تأهيل القيادات لإدارة الفرق واتخاذ القرار وتحقيق مستهدفات العمل.</p>
-        <div class="card-foot"><a class="btn btn-gold btn-sm" href="services.html#leadership">التفاصيل</a></div>
-      </article>
-      <article class="card card-accent-navy">
-        <div class="card-head">{icon("file")}<h3>بناء الحقائب التدريبية</h3></div>
-        <p class="muted">إعداد حقائب تدريبية متكاملة ومخصصة حسب احتياج كل جهة.</p>
-        <div class="card-foot"><a class="btn btn-navy btn-sm" href="contact.html?service=kits">طلب الخدمة</a></div>
-      </article>
-    </section>
-
-    <h2 class="section-title">آراء العملاء</h2>
-    <section class="grid grid-2">
-      <figure class="card review-quote" style="margin:0">
-        <blockquote style="margin:0">"دورة تطبيقية ثرية، وأسلوب عدي في التبسيط وإشراك المتدربين ممتاز."</blockquote>
-        <footer>أحمد السالم — الغطاء النباتي</footer>
-      </figure>
-      <figure class="card review-quote" style="margin:0">
-        <blockquote style="margin:0">"استفدنا كثيراً من المحاور العملية ودراسة الحالات الواقعية."</blockquote>
-        <footer>سارة القحطاني — القيادة التنفيذية</footer>
-      </figure>
+      <a class="card card-accent-navy teaser" href="about.html#timeline">
+        <div class="card-head">{icon("file")}<h3>المؤهلات والخبرات</h3></div>
+        <p class="muted">دكتوراه (باحث) في إدارة الأعمال، وماجستير في القانون بمرتبة الشرف الأولى، وخبرات إدارية وتدريبية متعددة.</p>
+        <span class="teaser-more">خط سير المسيرة ←</span>
+      </a>
+      <a class="card card-accent-gold teaser" href="services.html">
+        <div class="card-head">{icon("book")}<h3>الخدمات والبرامج</h3></div>
+        <p class="muted">برامج تدريبية متخصصة، وحقائب مصممة حسب احتياج كل جهة وكل فريق.</p>
+        <span class="teaser-more">استعرض البرامج ←</span>
+      </a>
+      <a class="card card-accent-navy teaser" href="about.html#achievements">
+        <div class="card-head">{icon("trophy")}<h3>الإنجازات</h3></div>
+        <p class="muted">جائزة التميز التطوعي 2022، وجائزة الأمير عبدالعزيز بن سعد للتميز البيني 2023.</p>
+        <span class="teaser-more">كل الإنجازات ←</span>
+      </a>
     </section>
 """
 page("index.html", "index", "الرئيسية", "عدي بن سعيد الهمزاني — مدرب ومستشار للتدريب والتطوير. برامج تدريبية متخصصة وحقائب احترافية للقيادات والفرق.", HOME)
 
 
 # ---------------------------------------------------------------- About
-ABOUT = f"""{page_head("من نحن", "من نحن — عدي بن سعيد الهمزاني", "الرؤية والرسالة والقيم التي تقود عملنا في التدريب والاستشارات.")}
+ABOUT = f"""{page_head("من نحن", "عدي بن سعيد الهمزاني", "مدرب معتمد ومستشار، خبير في المجال الإداري والقانوني والاجتماعي.")}
 
-    <section class="card" style="display:flex;gap:16px;align-items:flex-start;border-right:4px solid var(--navy)">
-      {icon("people")}
-      <div>
-        <h2 style="font-size:22px;margin-bottom:6px">عدي الهمزاني للتدريب والتطوير</h2>
-        <p>بيت خبرة تدريبي واستشاري يقوده المدرب والمستشار عدي بن سعيد الهمزاني، متخصص في تقديم البرامج التدريبية النوعية وتصميم الحقائب الاحترافية لتأهيل القيادات والكوادر الوطنية وفق أحدث المنهجيات التطبيقية.</p>
-      </div>
+    <section class="card about-intro">
+      <p>بيت خبرة تدريبي واستشاري يقوده المدرب والمستشار عدي بن سعيد الهمزاني، متخصص في تقديم البرامج التدريبية النوعية وتصميم الحقائب الاحترافية لتأهيل القيادات والكوادر، وفق أحدث المنهجيات التطبيقية.</p>
     </section>
 
     <section class="grid grid-2" style="margin-top:16px">
       <article class="card card-accent-gold">
-        <div class="card-head">{icon("target")}<h3>الرؤية (Vision)</h3></div>
+        <div class="card-head">{icon("target")}<h3>الرؤية</h3></div>
         <p>أن نكون الخيار التدريبي والاستشاري الأول في بناء القدرات وصناعة الأثر المؤسسي المستدام.</p>
       </article>
       <article class="card card-accent-navy">
-        <div class="card-head">{icon("book")}<h3>الرسالة (Mission)</h3></div>
+        <div class="card-head">{icon("book")}<h3>الرسالة</h3></div>
         <p>تمكين الأفراد والمنظمات عبر حقائب تدريبية احترافية، وأساليب تفاعلية حديثة، وشراكة فاعلة مع الجهات لتحقيق نتائج ملموسة.</p>
       </article>
-      <article class="card card-accent-gold">
-        <div class="card-head">{icon("trophy")}<h3>الأهداف الاستراتيجية</h3></div>
-        <ul class="bullets">
-          <li>تحويل المفاهيم النظرية إلى تطبيقات عملية.</li>
-          <li>تصميم حقائب تلبي احتياج كل جهة بدقة.</li>
-          <li>تحقيق رضا مستدام يفوق توقعات المتدربين.</li>
-          <li>بناء شراكات طويلة المدى.</li>
-        </ul>
-      </article>
-      <article class="card card-accent-navy">
-        <div class="card-head">{icon("star")}<h3>القيم المهنية</h3></div>
-        <div class="chips">
-          <span class="chip">الاحترافية</span>
-          <span class="chip">الأثر العملي</span>
-          <span class="chip">الابتكار</span>
-          <span class="chip">الموثوقية</span>
-        </div>
-      </article>
+    </section>
+
+    <h2 class="section-title" id="timeline">خط سير المسيرة</h2>
+
+    <h3 class="sub-title">المؤهلات الأكاديمية</h3>
+    <ol class="timeline">
+      <li class="tl-item"><span class="tl-year">1417هـ</span><div><h4>بكالوريوس دعوة وإعلام (تربوي)</h4><p>جامعة الإمام محمد بن سعود الإسلامية، تقدير جيد</p></div></li>
+      <li class="tl-item"><span class="tl-year">1432هـ</span><div><h4>ماجستير إدارة أعمال</h4><p>جامعة الملك عبدالعزيز</p></div></li>
+      <li class="tl-item"><span class="tl-year">1440هـ</span><div><h4>دبلوم عالٍ في المحاماة</h4><p>جامعة حائل، ممتاز مع مرتبة الشرف الثانية</p></div></li>
+      <li class="tl-item"><span class="tl-year">1445هـ</span><div><h4>ماجستير قانون</h4><p>جامعة حائل، كلية الشريعة والقانون، ممتاز مع مرتبة الشرف الأولى</p></div></li>
+      <li class="tl-item"><span class="tl-year">1445–1446هـ</span><div><h4>خريج الزمالة السعودية للاستشارات الاجتماعية</h4><p>جامعة الملك سعود</p></div></li>
+      <li class="tl-item"><span class="tl-year">1446هـ</span><div><h4>دكتوراه إدارة أعمال (باحث)</h4><p>القاهرة</p></div></li>
+    </ol>
+
+    <h3 class="sub-title">الخبرات المهنية</h3>
+    <ol class="timeline">
+      <li class="tl-item"><span class="tl-year">خبرة</span><div><h4>مدير إدارة كلية الشريعة والقانون</h4><p>جامعة حائل</p></div></li>
+      <li class="tl-item"><span class="tl-year">خبرة</span><div><h4>المدرب المشارك في البورد الدولي لعمادة الجودة والتطوير (LBCT)</h4><p>جامعة حائل</p></div></li>
+      <li class="tl-item"><span class="tl-year">خبرة</span><div><h4>رئيس وحدة التطوير الإداري</h4><p>الهيئة</p></div></li>
+      <li class="tl-item"><span class="tl-year">خبرة</span><div><h4>ميسّر الاستشارة الاجتماعية</h4><p>المركز الوطني غير الربحي</p></div></li>
+      <li class="tl-item"><span class="tl-year">خبرة</span><div><h4>خبير التنمية وتقييم الأثر</h4><p>المركز الوطني، من الجامعة الكندية</p></div></li>
+      <li class="tl-item"><span class="tl-year">خبرة</span><div><h4>مستشار إدامة لتأسيس وحدات التطوع في المنظمات</h4><p>جامعة الملك فهد للبترول والمعادن</p></div></li>
+      <li class="tl-item"><span class="tl-year">خبرة</span><div><h4>مستشار تدريبي لدى المراكز التدريبية</h4><p>حائل</p></div></li>
+      <li class="tl-item"><span class="tl-year">6 سنوات</span><div><h4>عضو مجلس بلدي حائل</h4><p>الفائز الأول بالانتخابات</p></div></li>
+      <li class="tl-item"><span class="tl-year">25 سنة</span><div><h4>إمام وخطيب جامع السيف بصباية</h4><p>سابقاً</p></div></li>
+      <li class="tl-item"><span class="tl-year">4 سنوات</span><div><h4>التدريس</h4><p>مجال التدريس</p></div></li>
+    </ol>
+
+    <h3 class="sub-title">الاعتمادات التدريبية</h3>
+    <div class="grid grid-2 cred-grid">
+      <div class="cred"><span class="cred-dot"></span><div><h4>مدرب معتمد لتنمية السياحة</h4><p>الهيئة العليا للسياحة، المشروع الوطني</p></div></div>
+      <div class="cred"><span class="cred-dot"></span><div><h4>مدرب معتمد (TOT)</h4><p>مركز صناعة السياحة</p></div></div>
+      <div class="cred"><span class="cred-dot"></span><div><h4>مدرب معتمد (TOT)</h4><p>المؤسسة العامة للتعليم الفني والتدريب المهني</p></div></div>
+      <div class="cred"><span class="cred-dot"></span><div><h4>مدرب معتمد للمسؤولية المجتمعية للمؤسسات</h4><p>الرخصة الدولية للمسؤولية الاجتماعية</p></div></div>
+      <div class="cred"><span class="cred-dot"></span><div><h4>أخصائي موارد بشرية</h4><p>معهد الإدارة العامة بالرياض، ممتاز</p></div></div>
+    </div>
+
+    <h2 class="section-title" id="achievements">الإنجازات</h2>
+    <section class="grid grid-2">
+      <article class="card achv">{icon("book")}<div><h3>أكثر من 84 برنامجاً تدريبياً</h3><p class="muted">برامج تدريبية مختصة في مجالات متعددة.</p></div></article>
+      <article class="card achv">{icon("trophy")}<div><h3>جائزة التميز التطوعي 2022</h3><p class="muted">لدى 35 جهة، بإجمالي 10,987.5 ساعة تطوعية.</p></div></article>
+      <article class="card achv">{icon("star")}<div><h3>جائزة الأمير عبدالعزيز بن سعد للتميز البيني</h3><p class="muted">الفوز بالجائزة لعام 2023.</p></div></article>
+      <article class="card achv">{icon("file")}<div><h3>وسام إتمام الزمالة السعودية للاستشارات الاجتماعية</h3><p class="muted">من جامعة الملك سعود.</p></div></article>
     </section>
 """
 page("about.html", "about", "من نحن", "بيت خبرة تدريبي واستشاري يقوده المدرب عدي بن سعيد الهمزاني، متخصص في البرامج التدريبية النوعية وتصميم الحقائب الاحترافية.", ABOUT)
