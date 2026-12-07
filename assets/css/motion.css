@@ -463,13 +463,14 @@ body.page-leave .main {
   animation: float-y 5s ease-in-out infinite;
 }
 .float-icon img { width: 48px; height: 48px; object-fit: contain; }
-.fi-1 { top: 2%; right: 4%; animation-delay: 0s; }
-.fi-2 { top: 6%; left: 0; animation-delay: -1.2s; }
-.fi-3 { bottom: 8%; left: 6%; animation-delay: -2.4s; }
-.fi-4 { bottom: 2%; right: 2%; animation-delay: -3.6s; }
+/* أربع أيقونات على الأقطار الأربعة حول الصورة بمسافة واحدة */
+.fi-1 { top: 14%; left: 86%; animation-delay: 0s; }
+.fi-2 { top: 14%; left: 14%; animation-delay: -1.2s; }
+.fi-3 { top: 86%; left: 14%; animation-delay: -2.4s; }
+.fi-4 { top: 86%; left: 86%; animation-delay: -3.6s; }
 @keyframes float-y {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-12px) rotate(-4deg); }
+  0%, 100% { transform: translate(-50%, -50%) rotate(0); }
+  50% { transform: translate(-50%, calc(-50% - 12px)) rotate(-4deg); }
 }
 
 /* ---------- بطاقات النظرة السريعة ---------- */
@@ -541,6 +542,7 @@ body.page-leave .main {
   .tl-item { grid-template-columns: 1fr; gap: 6px; }
   .tl-year { margin-inline-start: 26px; }
   .timeline::before { right: 15px; }
-  .fi-2, .fi-3 { display: none; }
+  .float-icon { width: 48px; height: 48px; border-radius: 14px; }
+  .float-icon img { width: 30px; height: 30px; }
   .hero-home { padding: 22px 18px; }
 }
