@@ -63,9 +63,9 @@ CURRENT = ' aria-current="page"'
 
 def shell(active, page_title, body):
     nav_items = "\n".join(
-        '        <li><a href="{}"{}>{}<span>{}</span></a></li>'.format(
-            href, CURRENT if key == active else "", icon(ic, "icon-sm"), label)
-        for href, label, ic, key in NAV
+        '        <li style="--i:{}"><a href="{}"{}>{}<span>{}</span></a></li>'.format(
+            i, href, CURRENT if key == active else "", icon(ic, "icon-sm"), label)
+        for i, (href, label, ic, key) in enumerate(NAV)
     )
     bottom_items = "\n".join(
         '  <a href="{}"{}><img src="assets/icons/{}.png" alt="" width="22" height="22">{}</a>'.format(
@@ -103,8 +103,8 @@ def shell(active, page_title, body):
 {body}
   </div>
   <footer class="site-footer">
-    <span>© 2026 {"عدي بن سعيد الهمزاني للتدريب والتطوير"}</span>
-    <span>الجوال: <a href="tel:+966503174572" dir="ltr">0503174572</a> · البريد: <a href="mailto:Adysaid@gmail.com" dir="ltr">Adysaid@gmail.com</a></span>
+    <span>© 2026 عدي بن سعيد الهمزاني للتدريب والتطوير</span>
+    <a href="contact.html">مركز التواصل</a>
   </footer>
   <section class="terra-credit" aria-label="تطوير وتشغيل المنصة">
     <p class="terra-kicker">تطوير وتشغيل</p>
@@ -172,10 +172,10 @@ HOME = f"""    <section class="hero" aria-labelledby="hero-title">
     </section>
 
     <section class="stats" aria-label="أرقام تدريبية">
-      <div class="stat">{icon("calendar")}<div><strong>+1,200</strong><span>ساعة تدريبية</span></div></div>
-      <div class="stat">{icon("people")}<div><strong>+4,500</strong><span>متدرب</span></div></div>
-      <div class="stat">{icon("trophy")}<div><strong>+45</strong><span>جهة وشريك</span></div></div>
-      <div class="stat">{icon("star")}<div><strong dir="ltr">4.9 / 5</strong><span>رضا العملاء</span></div></div>
+      <div class="stat">{icon("calendar")}<div><strong data-count="1200" data-prefix="+">+1,200</strong><span>ساعة تدريبية</span></div></div>
+      <div class="stat">{icon("people")}<div><strong data-count="4500" data-prefix="+">+4,500</strong><span>متدرب</span></div></div>
+      <div class="stat">{icon("trophy")}<div><strong data-count="45" data-prefix="+">+45</strong><span>جهة وشريك</span></div></div>
+      <div class="stat">{icon("star")}<div><strong dir="ltr" data-count="4.9" data-decimals="1" data-suffix=" / 5">4.9 / 5</strong><span>رضا العملاء</span></div></div>
     </section>
 
     <h2 class="section-title">أبرز الخدمات</h2>
@@ -213,7 +213,7 @@ page("index.html", "index", "الرئيسية", "عدي بن سعيد الهمز
 
 
 # ---------------------------------------------------------------- About
-ABOUT = f"""{page_head("من نحن", "من نحن — عدي بن سعيد الهمزاني", "بيت خبرة تدريبي واستشاري يقدّم برامج نوعية واستشارات معتمدة لتأهيل القيادات والكوادر الوطنية.")}
+ABOUT = f"""{page_head("من نحن", "من نحن — عدي بن سعيد الهمزاني", "الرؤية والرسالة والقيم التي تقود عملنا في التدريب والاستشارات.")}
 
     <section class="card" style="display:flex;gap:16px;align-items:flex-start;border-right:4px solid var(--navy)">
       {icon("people")}
@@ -448,7 +448,7 @@ EVAL = f"""{page_head("تقييم العملاء", "تقييم العملاء ل
         <div class="card" style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
           <div>
             <p class="muted" style="margin:0">متوسط الرضا العام</p>
-            <div class="rating-big" dir="ltr" aria-label="4.9 من 5">4.9 / 5</div>
+            <div class="rating-big" dir="ltr" data-count="4.9" data-decimals="1" data-suffix=" / 5" aria-label="4.9 من 5">4.9 / 5</div>
             <div class="stars-ro" aria-hidden="true">★★★★★</div>
           </div>
           <p class="muted" style="margin:0">بناءً على 640 تقييماً موثقاً.</p>
@@ -468,33 +468,41 @@ page("evaluations.html", "evaluations", "تقييم العملاء", "شارك �
 
 
 # ---------------------------------------------------------------- Contact
-CONTACT = f"""{page_head("مركز التواصل", "مركز التواصل", "تواصل فوراً عبر واتساب أو الهاتف، أو أرسل طلب خدمة وسنرد عليك في أقرب وقت.")}
+CONTACT = f"""{page_head("مركز التواصل", "تواصل معنا", "اختر الأسهل لك: رسالة فورية على واتساب، أو اتصال مباشر، أو نموذج طلب تفصيلي.")}
 
-    <section class="split">
-      <div>
-        <a class="card contact-channel" href="https://wa.me/966503174572" target="_blank" rel="noopener" style="margin-bottom:12px;border-right:4px solid #1f9d55">
-          {icon("chat", "icon-sm")}
-          <span><strong>واتساب مباشر</strong><span>رد فوري للاستفسارات</span></span>
-        </a>
-        <a class="card contact-channel" href="tel:+966503174572" style="margin-bottom:12px;border-right:4px solid var(--navy)">
-          {icon("phone", "icon-sm")}
-          <span><strong>الاتصال المباشر</strong><span dir="ltr">0503174572</span></span>
-        </a>
-        <a class="card contact-channel" href="mailto:Adysaid@gmail.com" style="border-right:4px solid var(--gold)">
-          {icon("calendar", "icon-sm")}
-          <span><strong>البريد وساعات العمل</strong><span dir="ltr">Adysaid@gmail.com</span><br><span>الأحد إلى الخميس: 9 ص – 8 م</span></span>
-        </a>
-      </div>
+    <section class="channels" aria-label="قنوات التواصل">
+      <a class="channel channel-wa" href="https://wa.me/966503174572" target="_blank" rel="noopener">
+        {icon("chat", "channel-icon")}
+        <span class="channel-title">واتساب</span>
+        <span class="channel-sub">رد فوري على استفساراتك</span>
+        <span class="channel-cta">راسلنا الآن ←</span>
+      </a>
+      <a class="channel channel-call" href="tel:+966503174572">
+        {icon("phone", "channel-icon")}
+        <span class="channel-title">اتصال مباشر</span>
+        <span class="channel-sub" dir="ltr">0503174572</span>
+        <span class="channel-cta">اتصل الآن ←</span>
+      </a>
+      <a class="channel channel-mail" href="mailto:Adysaid@gmail.com">
+        {icon("calendar", "channel-icon")}
+        <span class="channel-title">البريد الرسمي</span>
+        <span class="channel-sub" dir="ltr">Adysaid@gmail.com</span>
+        <span class="channel-cta">أرسل بريداً ←</span>
+      </a>
+    </section>
 
-      <form class="card form" data-form="contact" novalidate>
-        <h2 style="font-size:22px">نموذج طلب خدمة أو تواصل</h2>
-        <div class="field">
-          <label for="name">الاسم الكامل أو اسم الجهة</label>
-          <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="الاسم الكامل أو اسم الجهة">
-        </div>
-        <div class="field">
-          <label for="phone">رقم الجوال أو البريد الإلكتروني</label>
-          <input id="phone" name="phone" type="text" required maxlength="120" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX أو name@example.com">
+    <section class="contact-grid">
+      <form class="card form contact-form" data-form="contact" novalidate>
+        <h2 class="block-title">أرسل طلبك</h2>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">الاسم الكامل أو اسم الجهة</label>
+            <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="مثال: عبدالله الشمري — شركة ...">
+          </div>
+          <div class="field">
+            <label for="phone">الجوال أو البريد الإلكتروني</label>
+            <input id="phone" name="phone" type="text" required maxlength="120" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX">
+          </div>
         </div>
         <div class="field">
           <label for="service">الخدمة أو البرنامج المطلوب</label>
@@ -508,11 +516,30 @@ CONTACT = f"""{page_head("مركز التواصل", "مركز التواصل", "
         </div>
         <div class="field">
           <label for="message">تفاصيل الطلب</label>
-          <textarea id="message" name="message" required maxlength="2000" placeholder="تفاصيل الطلب أو الاستشارة..."></textarea>
+          <textarea id="message" name="message" required maxlength="2000" placeholder="اكتب باختصار ما تحتاجه، وعدد المتدربين إن أمكن..."></textarea>
         </div>
         <div class="form-msg" hidden></div>
-        <div><button class="btn btn-navy" type="submit" data-label="إرسال الرسالة">إرسال الرسالة</button></div>
+        <div class="form-actions">
+          <button class="btn btn-navy" type="submit" data-label="إرسال الطلب">إرسال الطلب</button>
+          <span class="hint">لن نشارك بياناتك مع أي طرف.</span>
+        </div>
       </form>
+
+      <aside class="contact-side">
+        <div class="card hours-card">
+          <h3 class="block-title">ساعات العمل</h3>
+          <p class="hours-main">الأحد إلى الخميس</p>
+          <p class="hours-time">9 ص – 8 م</p>
+        </div>
+        <div class="card steps-card">
+          <h3 class="block-title">ماذا يحدث بعد الإرسال؟</h3>
+          <ol class="steps">
+            <li><span>1</span> تصلنا رسالتك فوراً.</li>
+            <li><span>2</span> يراجع الفريق طلبك ويحدد احتياجك.</li>
+            <li><span>3</span> نتواصل معك لنصمم البرنامج المناسب.</li>
+          </ol>
+        </div>
+      </aside>
     </section>
 """
 page("contact.html", "contact", "مركز التواصل", "تواصل مع المدرب عدي الهمزاني عبر واتساب أو الهاتف أو البريد، أو أرسل طلب خدمة أو استشارة.", CONTACT)

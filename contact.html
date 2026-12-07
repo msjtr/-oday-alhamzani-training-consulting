@@ -41,13 +41,13 @@
   <a class="brand" href="index.html"><img src="assets/logo/logo-240.png" alt="عدي الهمزاني للتدريب والتطوير" width="240" height="114"></a>
   <nav aria-label="التنقل الرئيسي">
     <ul class="nav-list">
-        <li><a href="index.html"><img class="icon-sm" src="assets/icons/home.png" alt="" width="240" height="240" loading="lazy"><span>الرئيسية</span></a></li>
-        <li><a href="about.html"><img class="icon-sm" src="assets/icons/target.png" alt="" width="240" height="240" loading="lazy"><span>من نحن</span></a></li>
-        <li><a href="services.html"><img class="icon-sm" src="assets/icons/book.png" alt="" width="240" height="240" loading="lazy"><span>الخدمات والبرامج</span></a></li>
-        <li><a href="media.html"><img class="icon-sm" src="assets/icons/play.png" alt="" width="240" height="240" loading="lazy"><span>الصور والفيديو</span></a></li>
-        <li><a href="files.html"><img class="icon-sm" src="assets/icons/file.png" alt="" width="240" height="240" loading="lazy"><span>مكتبة الملفات</span></a></li>
-        <li><a href="evaluations.html"><img class="icon-sm" src="assets/icons/star.png" alt="" width="240" height="240" loading="lazy"><span>تقييم العملاء</span></a></li>
-        <li><a href="contact.html" aria-current="page"><img class="icon-sm" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy"><span>مركز التواصل</span></a></li>
+        <li style="--i:0"><a href="index.html"><img class="icon-sm" src="assets/icons/home.png" alt="" width="240" height="240" loading="lazy"><span>الرئيسية</span></a></li>
+        <li style="--i:1"><a href="about.html"><img class="icon-sm" src="assets/icons/target.png" alt="" width="240" height="240" loading="lazy"><span>من نحن</span></a></li>
+        <li style="--i:2"><a href="services.html"><img class="icon-sm" src="assets/icons/book.png" alt="" width="240" height="240" loading="lazy"><span>الخدمات والبرامج</span></a></li>
+        <li style="--i:3"><a href="media.html"><img class="icon-sm" src="assets/icons/play.png" alt="" width="240" height="240" loading="lazy"><span>الصور والفيديو</span></a></li>
+        <li style="--i:4"><a href="files.html"><img class="icon-sm" src="assets/icons/file.png" alt="" width="240" height="240" loading="lazy"><span>مكتبة الملفات</span></a></li>
+        <li style="--i:5"><a href="evaluations.html"><img class="icon-sm" src="assets/icons/star.png" alt="" width="240" height="240" loading="lazy"><span>تقييم العملاء</span></a></li>
+        <li style="--i:6"><a href="contact.html" aria-current="page"><img class="icon-sm" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy"><span>مركز التواصل</span></a></li>
     </ul>
   </nav>
 </aside>
@@ -56,35 +56,43 @@
   <div class="container">
     <header class="page-head">
       <span class="eyebrow">مركز التواصل</span>
-      <h1>مركز التواصل</h1>
-      <p>تواصل فوراً عبر واتساب أو الهاتف، أو أرسل طلب خدمة وسنرد عليك في أقرب وقت.</p>
+      <h1>تواصل معنا</h1>
+      <p>اختر الأسهل لك: رسالة فورية على واتساب، أو اتصال مباشر، أو نموذج طلب تفصيلي.</p>
     </header>
 
-    <section class="split">
-      <div>
-        <a class="card contact-channel" href="https://wa.me/966503174572" target="_blank" rel="noopener" style="margin-bottom:12px;border-right:4px solid #1f9d55">
-          <img class="icon-sm" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy">
-          <span><strong>واتساب مباشر</strong><span>رد فوري للاستفسارات</span></span>
-        </a>
-        <a class="card contact-channel" href="tel:+966503174572" style="margin-bottom:12px;border-right:4px solid var(--navy)">
-          <img class="icon-sm" src="assets/icons/phone.png" alt="" width="240" height="240" loading="lazy">
-          <span><strong>الاتصال المباشر</strong><span dir="ltr">0503174572</span></span>
-        </a>
-        <a class="card contact-channel" href="mailto:Adysaid@gmail.com" style="border-right:4px solid var(--gold)">
-          <img class="icon-sm" src="assets/icons/calendar.png" alt="" width="240" height="240" loading="lazy">
-          <span><strong>البريد وساعات العمل</strong><span dir="ltr">Adysaid@gmail.com</span><br><span>الأحد إلى الخميس: 9 ص – 8 م</span></span>
-        </a>
-      </div>
+    <section class="channels" aria-label="قنوات التواصل">
+      <a class="channel channel-wa" href="https://wa.me/966503174572" target="_blank" rel="noopener">
+        <img class="channel-icon" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy">
+        <span class="channel-title">واتساب</span>
+        <span class="channel-sub">رد فوري على استفساراتك</span>
+        <span class="channel-cta">راسلنا الآن ←</span>
+      </a>
+      <a class="channel channel-call" href="tel:+966503174572">
+        <img class="channel-icon" src="assets/icons/phone.png" alt="" width="240" height="240" loading="lazy">
+        <span class="channel-title">اتصال مباشر</span>
+        <span class="channel-sub" dir="ltr">0503174572</span>
+        <span class="channel-cta">اتصل الآن ←</span>
+      </a>
+      <a class="channel channel-mail" href="mailto:Adysaid@gmail.com">
+        <img class="channel-icon" src="assets/icons/calendar.png" alt="" width="240" height="240" loading="lazy">
+        <span class="channel-title">البريد الرسمي</span>
+        <span class="channel-sub" dir="ltr">Adysaid@gmail.com</span>
+        <span class="channel-cta">أرسل بريداً ←</span>
+      </a>
+    </section>
 
-      <form class="card form" data-form="contact" novalidate>
-        <h2 style="font-size:22px">نموذج طلب خدمة أو تواصل</h2>
-        <div class="field">
-          <label for="name">الاسم الكامل أو اسم الجهة</label>
-          <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="الاسم الكامل أو اسم الجهة">
-        </div>
-        <div class="field">
-          <label for="phone">رقم الجوال أو البريد الإلكتروني</label>
-          <input id="phone" name="phone" type="text" required maxlength="120" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX أو name@example.com">
+    <section class="contact-grid">
+      <form class="card form contact-form" data-form="contact" novalidate>
+        <h2 class="block-title">أرسل طلبك</h2>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">الاسم الكامل أو اسم الجهة</label>
+            <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="مثال: عبدالله الشمري — شركة ...">
+          </div>
+          <div class="field">
+            <label for="phone">الجوال أو البريد الإلكتروني</label>
+            <input id="phone" name="phone" type="text" required maxlength="120" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX">
+          </div>
         </div>
         <div class="field">
           <label for="service">الخدمة أو البرنامج المطلوب</label>
@@ -98,17 +106,36 @@
         </div>
         <div class="field">
           <label for="message">تفاصيل الطلب</label>
-          <textarea id="message" name="message" required maxlength="2000" placeholder="تفاصيل الطلب أو الاستشارة..."></textarea>
+          <textarea id="message" name="message" required maxlength="2000" placeholder="اكتب باختصار ما تحتاجه، وعدد المتدربين إن أمكن..."></textarea>
         </div>
         <div class="form-msg" hidden></div>
-        <div><button class="btn btn-navy" type="submit" data-label="إرسال الرسالة">إرسال الرسالة</button></div>
+        <div class="form-actions">
+          <button class="btn btn-navy" type="submit" data-label="إرسال الطلب">إرسال الطلب</button>
+          <span class="hint">لن نشارك بياناتك مع أي طرف.</span>
+        </div>
       </form>
+
+      <aside class="contact-side">
+        <div class="card hours-card">
+          <h3 class="block-title">ساعات العمل</h3>
+          <p class="hours-main">الأحد إلى الخميس</p>
+          <p class="hours-time">9 ص – 8 م</p>
+        </div>
+        <div class="card steps-card">
+          <h3 class="block-title">ماذا يحدث بعد الإرسال؟</h3>
+          <ol class="steps">
+            <li><span>1</span> تصلنا رسالتك فوراً.</li>
+            <li><span>2</span> يراجع الفريق طلبك ويحدد احتياجك.</li>
+            <li><span>3</span> نتواصل معك لنصمم البرنامج المناسب.</li>
+          </ol>
+        </div>
+      </aside>
     </section>
 
   </div>
   <footer class="site-footer">
     <span>© 2026 عدي بن سعيد الهمزاني للتدريب والتطوير</span>
-    <span>الجوال: <a href="tel:+966503174572" dir="ltr">0503174572</a> · البريد: <a href="mailto:Adysaid@gmail.com" dir="ltr">Adysaid@gmail.com</a></span>
+    <a href="contact.html">مركز التواصل</a>
   </footer>
   <section class="terra-credit" aria-label="تطوير وتشغيل المنصة">
     <p class="terra-kicker">تطوير وتشغيل</p>

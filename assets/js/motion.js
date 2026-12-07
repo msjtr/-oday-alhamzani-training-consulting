@@ -71,3 +71,41 @@
 
   targets.forEach(function (el) { io.observe(el); });
 })();
+
+/* ---------- الأرقام: تعدّ عند الظهور، وتعود للصفر عند الخروج، فتعدّ من جديد عند العودة ---------- */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
+  if (!nodes.length || reduce || !("IntersectionObserver" in window)) return;
+
+  function render(el, v) {
+    var d = Number(el.getAttribute("data-decimals") || 0);
+    var num = d ? v.toFixed(d) : Math.round(v).toLocaleString("en-US");
+    el.textContent = (el.getAttribute("data-prefix") || "") + num + (el.getAttribute("data-suffix") || "");
+  }
+  function run(el) {
+    var target = Number(el.getAttribute("data-count"));
+    var start = null;
+    cancelAnimationFrame(el._raf || 0);
+    function step(t) {
+      if (start === null) start = t;
+      var k = Math.min(1, (t - start) / 1500);
+      render(el, target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) el._raf = requestAnimationFrame(step);
+    }
+    el._raf = requestAnimationFrame(step);
+  }
+  function reset(el) {
+    cancelAnimationFrame(el._raf || 0);
+    render(el, 0);
+  }
+
+  nodes.forEach(reset);
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) run(en.target); else reset(en.target);
+    });
+  }, { threshold: 0.6 });
+  nodes.forEach(function (el) { io.observe(el); });
+})();
