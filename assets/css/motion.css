@@ -20,10 +20,10 @@
 .splash.is-gone { display: none; }
 .splash-panel {
   position: absolute; top: 0; bottom: 0; width: 50.1%;
-  background: radial-gradient(ellipse at 50% 35%, #ffffff 0%, #f1f5fb 70%, #e6edf7 100%);
+  background: #f5f8fc;
 }
-.splash-panel.l { left: 0; box-shadow: inset -3px 0 0 var(--gold-2); }
-.splash-panel.r { right: 0; box-shadow: inset 3px 0 0 var(--gold-2); }
+.splash-panel.l { left: 0; }
+.splash-panel.r { right: 0; }
 .splash-inner {
   position: absolute; inset: 0; z-index: 2;
   display: grid; justify-items: center; align-content: center; gap: 18px; padding: 24px;
