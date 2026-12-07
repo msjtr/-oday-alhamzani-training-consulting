@@ -68,10 +68,8 @@ def shell(active, page_title, body):
         for i, (href, label, ic, key) in enumerate(NAV)
     )
     bottom_items = "\n".join(
-        '  <a href="{}"{}{}><img src="assets/icons/{}.png" alt="" width="22" height="22">{}</a>'.format(
-            href, CURRENT if key == active else "",
-            ' aria-label="تواصل معنا"' if key == "contact" else "",
-            ic, "" if key == "contact" else label)
+        '  <a href="{}"{}><img src="assets/icons/{}.png" alt="" width="24" height="24">{}</a>'.format(
+            href, CURRENT if key == active else "", ic, label)
         for href, label, ic, key in BOTTOM
     )
     return f"""<body>
@@ -167,7 +165,6 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
         <p>خبير في المجال الإداري والقانوني والاجتماعي، يقدّم البرامج التدريبية المتخصصة والحقائب المصممة حسب احتياج كل جهة.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="about.html">تعرّف على مسيرته</a>
-          <a class="btn btn-outline-light" href="contact.html">تواصل معه</a>
         </div>
       </div>
       <div class="hero-portrait" aria-hidden="false">
@@ -226,6 +223,15 @@ ABOUT = f"""{page_head("من نحن", "عدي بن سعيد الهمزاني", "
       </article>
     </section>
 
+    <h2 class="section-title" id="method">منهجيتي في التدريب</h2>
+    <section class="method">
+      <article class="method-step"><span class="method-n">١</span><h3>تشخيص الاحتياج</h3><p>نبدأ بفهم الواقع ومعرفة الفجوة قبل تصميم أي برنامج.</p></article>
+      <article class="method-step"><span class="method-n">٢</span><h3>تصميم الحقيبة</h3><p>حقيبة تدريبية مصممة حسب احتياج كل جهة وفئة مستهدفة.</p></article>
+      <article class="method-step"><span class="method-n">٣</span><h3>التنفيذ التفاعلي</h3><p>تعلّم بالتطبيق والحوار والتجارب العملية، بعيداً عن المحاضرات الجامدة.</p></article>
+      <article class="method-step"><span class="method-n">٤</span><h3>قياس الأثر</h3><p>نقيس ما تغيّر بعد التدريب، ونتابع النتائج مع الجهة المستفيدة.</p></article>
+    </section>
+    <blockquote class="pull-quote"><p>الأثر الحقيقي هو المقياس الوحيد لنجاح أي تدريب.</p></blockquote>
+
     <h2 class="section-title" id="duties">الأدوار والمهام</h2>
     <section class="duties">
       <article class="duty"><span class="duty-n">1</span><div><h3>إدارة الأعمال الإدارية والأكاديمية</h3><p>إدارة كلية الشريعة والقانون بجامعة حائل.</p></div></article>
@@ -235,9 +241,12 @@ ABOUT = f"""{page_head("من نحن", "عدي بن سعيد الهمزاني", "
       <article class="duty"><span class="duty-n">5</span><div><h3>التنمية وتقييم الأثر</h3><p>خبرة في تصميم برامج التنمية وتقييم أثرها على المستفيدين.</p></div></article>
       <article class="duty"><span class="duty-n">6</span><div><h3>التطوع المؤسسي</h3><p>تأسيس وحدات التطوع في المنظمات، بالتعاون مع جامعة الملك فهد للبترول والمعادن.</p></div></article>
     </section>
-    <div class="skills" aria-label="المهارات">
-      <span>إدارة الوقت</span><span>العمل مع الفريق</span><span>مهارات التواصل</span><span>حل المشكلات</span><span>استخدام الحاسب الآلي</span><span>برامج الأوفيس</span><span>إعداد التقارير</span>
-    </div>
+    <section class="skills-panel" aria-labelledby="skills-h">
+      <h3 class="sub-title" id="skills-h">المهارات</h3>
+      <ul class="skill-grid">
+        <li class="skill">إدارة الوقت</li><li class="skill">العمل مع الفريق</li><li class="skill">مهارات التواصل</li><li class="skill">حل المشكلات</li><li class="skill">استخدام الحاسب الآلي</li><li class="skill">برامج الأوفيس</li><li class="skill">إعداد التقارير</li>
+      </ul>
+    </section>
 
     <h2 class="section-title" id="timeline">خط سير المسيرة</h2>
 
@@ -277,9 +286,9 @@ ABOUT = f"""{page_head("من نحن", "عدي بن سعيد الهمزاني", "
     <h2 class="section-title" id="achievements">الإنجازات</h2>
     <section class="achv-band">
       <div class="achv-grid">
-        <article class="achv-item"><span class="achv-num">+84</span><h3>برنامج تدريبي</h3><p>برامج تدريبية متخصصة في مجالات متعددة.</p></article>
-        <article class="achv-item"><span class="achv-num">2022</span><h3>جائزة التميز التطوعي</h3><p>لدى 35 جهة، بإجمالي 10,987.5 ساعة تطوعية.</p></article>
-        <article class="achv-item"><span class="achv-num">2023</span><h3>جائزة الأمير عبدالعزيز بن سعد للتميز البيني</h3><p>الفوز بالجائزة.</p></article>
+        <article class="achv-item"><span class="achv-num" data-count="84" data-prefix="+">+84</span><h3>برنامج تدريبي</h3><p>برامج تدريبية متخصصة في مجالات متعددة.</p></article>
+        <article class="achv-item"><span class="achv-num" data-count="2022" data-plain="1">2022</span><h3>جائزة التميز التطوعي</h3><p>لدى 35 جهة، بإجمالي 10,987.5 ساعة تطوعية.</p></article>
+        <article class="achv-item"><span class="achv-num" data-count="2023" data-plain="1">2023</span><h3>جائزة الأمير عبدالعزيز بن سعد للتميز البيني</h3><p>الفوز بالجائزة.</p></article>
         <article class="achv-item"><span class="achv-num">✦</span><h3>وسام الزمالة السعودية للاستشارات الاجتماعية</h3><p>إتمام الزمالة من جامعة الملك سعود.</p></article>
       </div>
     </section>

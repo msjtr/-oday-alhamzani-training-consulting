@@ -89,7 +89,7 @@
      عند الخروج: تعود لوضعها الأول، فتتحرك من جديد عند الرجوع. */
   if (!reduce && "IntersectionObserver" in window) {
     var targets = Array.prototype.slice.call(document.querySelectorAll(
-      ".hero-text > *, .stat, .card, .file-row, .list-item, .gallery figure, .section-title, .page-head > *, .video-stage, .split > *, .channel, .steps li"
+      ".hero-text > *, .stat, .card, .file-row, .list-item, .gallery figure, .section-title, .page-head > *, .video-stage, .split > *, .channel, .steps li, .achv-item, .method-step, .skill, .duty, .pull-quote"
     ));
     targets.forEach(function (el, i) {
       el.classList.add("reveal");

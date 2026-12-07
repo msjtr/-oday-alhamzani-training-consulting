@@ -705,3 +705,87 @@ body.page-leave .main {
   .achv-item:first-child { border-top: none; }
   .achv-num { font-size: 34px; }
 }
+
+/* ==========================================================================
+   الجولة الثالثة: الشاشة الافتتاحية المتوازنة، الشريط السفلي المتساوي،
+   المهارات، المنهجية، الاقتباس، وحركة الإنجازات
+   ========================================================================== */
+
+/* ---------- الشاشة الافتتاحية: نصفان متساويان تماماً بلون الصفحة ---------- */
+.splash-panel { width: 50%; background: #fff; }
+
+/* ---------- الشريط السفلي: أربع خانات متساوية بالضبط ---------- */
+@media (max-width: 1023px) {
+  .bottomnav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bottomnav a { width: 100%; height: 100%; min-width: 0; margin: 0; padding: 4px 2px; justify-content: center; }
+  .bottomnav img { width: 24px; height: 24px; }
+  .bottomnav a[aria-current="page"] { margin: 0; }
+}
+
+/* ---------- المهارات: شبكة نظيفة ---------- */
+.skills-panel { margin-top: 26px; }
+.skill-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+.skill {
+  display: flex; align-items: center; gap: 10px; padding: 13px 14px; margin: 0;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+  color: var(--navy); font-size: 15px; font-weight: 800;
+  transition: transform .3s var(--spring), border-color .3s ease;
+}
+.skill::before {
+  content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft);
+}
+.skill:hover { transform: translateY(-3px); border-color: #f0dfb4; }
+@media (max-width: 1023px) { .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- منهجيتي: أربع محطات مع خط ذهبي متقطع ---------- */
+.method {
+  position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 4px;
+}
+.method::before {
+  content: ""; position: absolute; top: 45px; right: 12%; left: 12%; height: 2px; z-index: 0;
+  background: repeating-linear-gradient(to left, var(--gold) 0 9px, transparent 9px 18px);
+}
+.method-step {
+  position: relative; z-index: 1; margin: 0; padding: 22px 18px; text-align: start;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .35s var(--spring), box-shadow .3s ease;
+}
+.method-step:hover { transform: translateY(-6px); box-shadow: 0 20px 36px rgba(11, 45, 85, .14); }
+.method-n {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), #164a80); color: var(--gold-2);
+  border: 2px solid var(--gold-2); box-shadow: 0 0 0 6px var(--gold-soft);
+  font-size: 22px; font-weight: 800; margin-bottom: 14px;
+}
+.method-step h3 { margin: 0 0 6px; color: var(--navy); font-size: 17px; }
+.method-step p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+@media (max-width: 1023px) { .method { grid-template-columns: repeat(2, minmax(0, 1fr)); } .method::before { display: none; } }
+@media (max-width: 640px) { .method { grid-template-columns: 1fr; } }
+
+/* ---------- اقتباس ---------- */
+.pull-quote {
+  margin: 26px 0 0; padding: 26px 30px; border-radius: 22px;
+  background: linear-gradient(120deg, #fbf4e4, #fff 62%);
+  border: 1px solid #f0dfb4; border-inline-start: 6px solid var(--gold);
+  box-shadow: var(--shadow);
+}
+.pull-quote p { margin: 0; color: var(--navy); font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; line-height: 1.7; }
+
+/* ---------- الإنجازات: خط ذهبي يُرسم مع الظهور في الاتجاهين ---------- */
+.achv-item { position: relative; }
+.achv-item::after {
+  content: ""; position: absolute; bottom: 0; right: 22px; left: 22px; height: 2px;
+  background: linear-gradient(to left, var(--gold-2), transparent);
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform .9s var(--ease) .25s;
+}
+.achv-item.in::after { transform: scaleX(1); }
+.achv-item.reveal.in .achv-num { animation: achv-pop .9s var(--spring) backwards; }
+@keyframes achv-pop {
+  from { opacity: 0; transform: translateY(18px) scale(.8); }
+  to { opacity: 1; transform: none; }
+}
