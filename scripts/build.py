@@ -1,0 +1,522 @@
+#!/usr/bin/env python3
+"""يولّد صفحات الموقع الكاملة (HTML) من قالب واحد مشترك.
+
+الاستخدام:  python3 scripts/build.py
+الناتج:      index.html, about.html, services.html, media.html,
+             files.html, evaluations.html, contact.html, manifest.webmanifest
+"""
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+NAV = [
+    ("index.html", "الرئيسية", "home", "index"),
+    ("about.html", "من نحن", "target", "about"),
+    ("services.html", "الخدمات والبرامج", "book", "services"),
+    ("media.html", "الصور والفيديو", "play", "media"),
+    ("files.html", "مكتبة الملفات", "file", "files"),
+    ("evaluations.html", "تقييم العملاء", "star", "evaluations"),
+    ("contact.html", "مركز التواصل", "chat", "contact"),
+]
+
+BOTTOM = [
+    ("index.html", "الرئيسية", "home", "index"),
+    ("services.html", "البرامج", "book", "services"),
+    ("evaluations.html", "التقييم", "star", "evaluations"),
+    ("contact.html", "تواصل", "chat", "contact"),
+]
+
+
+def icon(name, cls="icon"):
+    return f'<img class="{cls}" src="assets/icons/{name}.png" alt="" width="240" height="240" loading="lazy">'
+
+
+def head(title, desc):
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title} | عدي الهمزاني للتدريب والتطوير</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#0b2d55">
+<meta property="og:title" content="{title} | عدي الهمزاني للتدريب والتطوير">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="assets/logo/logo-480.png">
+<meta property="og:locale" content="ar_SA">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+"""
+
+
+CURRENT = ' aria-current="page"'
+
+
+def shell(active, page_title, body):
+    nav_items = "\n".join(
+        '        <li><a href="{}"{}>{}<span>{}</span></a></li>'.format(
+            href, CURRENT if key == active else "", icon(ic, "icon-sm"), label)
+        for href, label, ic, key in NAV
+    )
+    bottom_items = "\n".join(
+        '  <a href="{}"{}><img src="assets/icons/{}.png" alt="" width="22" height="22">{}</a>'.format(
+            href, CURRENT if key == active else "", ic, label)
+        for href, label, ic, key in BOTTOM
+    )
+    return f"""<body>
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+<header class="topbar">
+  <a href="index.html" aria-label="الرئيسية"><img src="assets/logo/logo-240.png" alt="عدي الهمزاني للتدريب والتطوير" width="240" height="114"></a>
+  <button class="menu-btn" type="button" aria-controls="drawer" aria-expanded="false" aria-label="فتح القائمة"><span class="bars" aria-hidden="true"></span>القائمة</button>
+</header>
+<div class="scrim" aria-hidden="true"></div>
+
+<aside class="sidebar" id="drawer" aria-label="القائمة الرئيسية">
+  <div class="drawer-head"><button class="drawer-close" type="button">إغلاق ✕</button></div>
+  <a class="brand" href="index.html"><img src="assets/logo/logo-240.png" alt="عدي الهمزاني للتدريب والتطوير" width="240" height="114"></a>
+  <nav aria-label="التنقل الرئيسي">
+    <ul class="nav-list">
+{nav_items}
+    </ul>
+  </nav>
+</aside>
+
+<main id="main" class="main">
+  <div class="container">
+{body}
+  </div>
+  <footer class="site-footer">
+    <span>© 2026 {"عدي بن سعيد الهمزاني للتدريب والتطوير"}</span>
+    <span>الجوال: <a href="tel:+966503174572" dir="ltr">0503174572</a> · البريد: <a href="mailto:Adysaid@gmail.com" dir="ltr">Adysaid@gmail.com</a></span>
+  </footer>
+</main>
+
+<nav class="bottomnav" aria-label="التنقل السريع">
+{bottom_items}
+</nav>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+"""
+
+
+def page(filename, active, title, desc, body):
+    html = head(title, desc) + shell(active, title, body)
+    (ROOT / filename).write_text(html, encoding="utf-8")
+
+
+def page_head(eyebrow, h1, lead):
+    return f"""    <header class="page-head">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{h1}</h1>
+      <p>{lead}</p>
+    </header>"""
+
+
+def stars_field(label, name, hint_id):
+    return f"""        <div class="field">
+          <span class="label" id="{hint_id}">{label}</span>
+          <div class="stars" role="radiogroup" aria-labelledby="{hint_id}" data-required>
+            <button class="star-btn" type="button" data-value="1" aria-label="1 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="2" aria-label="2 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="3" aria-label="3 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="4" aria-label="4 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="5" aria-label="5 من 5" aria-pressed="false">★</button>
+            <input type="hidden" name="{name}" value="">
+          </div>
+          <span class="star-label">اختر التقييم</span>
+          <p class="field-error" hidden>يرجى اختيار التقييم.</p>
+        </div>"""
+
+
+# ---------------------------------------------------------------- Home
+HOME = f"""    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">مدرب مستشار للتدريب والتطوير</span>
+        <h1 id="hero-title">عدي بن سعيد الهمزاني — مدرب مستشار</h1>
+        <p>نحوّل المعرفة إلى مهارة عملية عبر برامج تدريبية متخصصة، وحقائب احترافية مصممة لرفع كفاءة القيادات والفرق في الجهات الحكومية والشركات الخاصة.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="services.html">استعرض الخدمات والبرامج</a>
+          <a class="btn btn-outline-light" href="contact.html">تواصل مع المدرب</a>
+        </div>
+      </div>
+      <div class="hero-media"><img src="assets/img/meeting-room.jpg" alt="ورشة تدريبية يقدمها المدرب مع فريق من القيادات" width="1376" height="768"></div>
+    </section>
+
+    <section class="stats" aria-label="أرقام تدريبية">
+      <div class="stat">{icon("calendar")}<div><strong>+1,200</strong><span>ساعة تدريبية</span></div></div>
+      <div class="stat">{icon("people")}<div><strong>+4,500</strong><span>متدرب</span></div></div>
+      <div class="stat">{icon("trophy")}<div><strong>+45</strong><span>جهة وشريك</span></div></div>
+      <div class="stat">{icon("star")}<div><strong>4.9 / 5</strong><span>رضا العملاء</span></div></div>
+    </section>
+
+    <h2 class="section-title">أبرز الخدمات</h2>
+    <section class="grid grid-3">
+      <article class="card card-accent-navy">
+        <div class="card-head">{icon("book")}<h3>تنمية الغطاء النباتي</h3></div>
+        <p class="muted">برنامج تطبيقي لرفع كفاءة الكوادر في التشجير والاستدامة البيئية.</p>
+        <div class="card-foot"><a class="btn btn-gold btn-sm" href="services.html#plant">التفاصيل</a></div>
+      </article>
+      <article class="card card-accent-gold">
+        <div class="card-head">{icon("trophy")}<h3>القيادة التنفيذية وبناء الفرق</h3></div>
+        <p class="muted">تأهيل القيادات لإدارة الفرق واتخاذ القرار وتحقيق مستهدفات العمل.</p>
+        <div class="card-foot"><a class="btn btn-gold btn-sm" href="services.html#leadership">التفاصيل</a></div>
+      </article>
+      <article class="card card-accent-navy">
+        <div class="card-head">{icon("file")}<h3>بناء الحقائب التدريبية</h3></div>
+        <p class="muted">إعداد حقائب تدريبية متكاملة ومخصصة حسب احتياج كل جهة.</p>
+        <div class="card-foot"><a class="btn btn-navy btn-sm" href="contact.html?service=kits">طلب الخدمة</a></div>
+      </article>
+    </section>
+
+    <h2 class="section-title">آراء العملاء</h2>
+    <section class="grid grid-2">
+      <figure class="card review-quote" style="margin:0">
+        <blockquote style="margin:0">"دورة تطبيقية ثرية، وأسلوب عدي في التبسيط وإشراك المتدربين ممتاز."</blockquote>
+        <footer>أحمد السالم — الغطاء النباتي</footer>
+      </figure>
+      <figure class="card review-quote" style="margin:0">
+        <blockquote style="margin:0">"استفدنا كثيراً من المحاور العملية ودراسة الحالات الواقعية."</blockquote>
+        <footer>سارة القحطاني — القيادة التنفيذية</footer>
+      </figure>
+    </section>
+"""
+page("index.html", "index", "الرئيسية", "عدي بن سعيد الهمزاني — مدرب مستشار للتدريب والتطوير. برامج تدريبية متخصصة وحقائب احترافية للقيادات والفرق.", HOME)
+
+
+# ---------------------------------------------------------------- About
+ABOUT = f"""{page_head("من نحن", "من نحن — عدي بن سعيد الهمزاني", "بيت خبرة تدريبي واستشاري يقدّم برامج نوعية واستشارات معتمدة لتأهيل القيادات والكوادر الوطنية.")}
+
+    <section class="card" style="display:flex;gap:16px;align-items:flex-start;border-right:4px solid var(--navy)">
+      {icon("people")}
+      <div>
+        <h2 style="font-size:22px;margin-bottom:6px">عدي بن سعيد الهمزاني للتدريب والتطوير</h2>
+        <p>بيت خبرة تدريبي واستشاري يقوده المدرب المستشار عدي بن سعيد الهمزاني، متخصص في تقديم البرامج التدريبية النوعية وتصميم الحقائب الاحترافية لتأهيل القيادات والكوادر الوطنية وفق أحدث المنهجيات التطبيقية.</p>
+      </div>
+    </section>
+
+    <section class="grid grid-2" style="margin-top:16px">
+      <article class="card card-accent-gold">
+        <div class="card-head">{icon("target")}<h3>الرؤية (Vision)</h3></div>
+        <p>أن نكون الخيار التدريبي والاستشاري الأول في بناء القدرات وصناعة الأثر المؤسسي المستدام.</p>
+      </article>
+      <article class="card card-accent-navy">
+        <div class="card-head">{icon("book")}<h3>الرسالة (Mission)</h3></div>
+        <p>تمكين الأفراد والمنظمات عبر حقائب تدريبية احترافية، وأساليب تفاعلية حديثة، وشراكة فاعلة مع الجهات لتحقيق نتائج ملموسة.</p>
+      </article>
+      <article class="card card-accent-gold">
+        <div class="card-head">{icon("trophy")}<h3>الأهداف الاستراتيجية</h3></div>
+        <ul class="bullets">
+          <li>تحويل المفاهيم النظرية إلى تطبيقات عملية.</li>
+          <li>تصميم حقائب تلبي احتياج كل جهة بدقة.</li>
+          <li>تحقيق رضا مستدام يفوق توقعات المتدربين.</li>
+          <li>بناء شراكات طويلة المدى.</li>
+        </ul>
+      </article>
+      <article class="card card-accent-navy">
+        <div class="card-head">{icon("star")}<h3>القيم المهنية</h3></div>
+        <div class="chips">
+          <span class="chip">الاحترافية</span>
+          <span class="chip">الأثر العملي</span>
+          <span class="chip">الابتكار</span>
+          <span class="chip">الموثوقية</span>
+        </div>
+      </article>
+    </section>
+"""
+page("about.html", "about", "من نحن", "بيت خبرة تدريبي واستشاري يقوده المدرب عدي بن سعيد الهمزاني، متخصص في البرامج التدريبية النوعية وتصميم الحقائب الاحترافية.", ABOUT)
+
+
+# ---------------------------------------------------------------- Services
+SERVICES_TABS = [("all", "جميع الخدمات"), ("training", "البرامج التدريبية"), ("kits", "تصميم الحقائب"), ("consulting", "الاستشارات المؤسسية")]
+tabs_html = "\n".join(
+    f'        <button class="tab" type="button" role="tab" data-filter="{k}" aria-selected="{"true" if k == "all" else "false"}">{v}</button>'
+    for k, v in SERVICES_TABS
+)
+
+SERVICE_ITEMS = [
+    ("plant", "training", "book", "تنمية الغطاء النباتي والاستدامة", "15 ساعة • حضوري / ميداني"),
+    ("leadership", "training", "trophy", "القيادة التنفيذية وبناء الفرق", "10 ساعات • قيادات وإدارات"),
+    ("kits", "kits", "file", "إعداد وتصميم الحقائب التدريبية", "خدمة مخصصة للجهات والشركات"),
+]
+items_html = "\n".join(
+    f"""          <button class="list-item" type="button" data-service-item="{sid}" data-cat="{cat}" aria-pressed="false">
+            {icon(ic, "icon-sm")}
+            <span><h3>{title}</h3><small>{meta}</small></span>
+          </button>"""
+    for sid, cat, ic, title, meta in SERVICE_ITEMS
+)
+
+SERVICE_DETAILS = {
+    "plant": ("تنمية الغطاء النباتي: برنامج تطبيقي", "15 ساعة • حضوري / ميداني • برنامج تدريبي",
+              "يؤهل الكوادر لإدارة مشاريع التشجير والمحافظة على البيئة وفق المعايير الوطنية.",
+              ["أساسيات الغطاء النباتي والتنوع البيئي", "إدارة الموارد المائية والتربة المستدامة", "تطبيقات ميدانية ودراسة حالات واقعية"]),
+    "leadership": ("القيادة التنفيذية وبناء الفرق", "10 ساعات • قيادات وإدارات • برنامج تدريبي",
+                   "تأهيل القيادات لإدارة الفرق واتخاذ القرار وتحقيق مستهدفات العمل.",
+                   ["إدارة الفرق وتحفيز الأداء", "اتخاذ القرار وحل المشكلات", "ترجمة الأهداف إلى مستهدفات قابلة للقياس"]),
+    "kits": ("إعداد وتصميم الحقائب التدريبية", "خدمة مخصصة للجهات والشركات",
+             "إعداد حقائب تدريبية متكاملة ومخصصة حسب احتياج كل جهة.",
+             ["تحليل الاحتياج التدريبي وأهداف الجهة", "تصميم المحاور والمواد والتقييم", "تسليم الحقيبة مع دليل المدرب والمتدرب"]),
+}
+
+
+def service_detail(sid):
+    title, meta, desc, bullets = SERVICE_DETAILS[sid]
+    lis = "".join(f"<li>{b}</li>" for b in bullets)
+    cta = (f'<a class="btn btn-gold" href="contact.html?service={sid}">اطلب تنفيذ البرنامج</a>'
+           if sid != "kits" else
+           f'<a class="btn btn-gold" href="contact.html?service={sid}">طلب الخدمة</a>')
+    return f"""        <article class="card service-detail" data-service-detail="{sid}" id="{sid}" hidden>
+          <h2>{title}</h2>
+          <p class="meta">{meta}</p>
+          <p>{desc}</p>
+          <ul class="bullets">{lis}</ul>
+          <div class="card-foot">
+            {cta}
+            <a class="btn btn-navy" href="files.html">تحميل البروشور</a>
+          </div>
+        </article>"""
+
+
+SERVICES = f"""{page_head("الخدمات والبرامج", "الخدمات والبرامج", "برامج تدريبية متخصصة وحقائب احترافية، تُنفَّذ حضورياً وميدانياً وفق احتياج كل جهة.")}
+
+    <div class="tabs" role="tablist" aria-label="تصفية الخدمات" data-scope="services">
+{tabs_html}
+    </div>
+
+    <section class="split">
+      <div>
+{items_html}
+        <p class="empty" data-empty="services" hidden>لا توجد خدمات في هذا التصنيف حالياً. تواصل معنا لمعرفة الخدمات المتاحة.</p>
+      </div>
+      <div class="sticky-panel">
+{service_detail("plant")}
+{service_detail("leadership")}
+{service_detail("kits")}
+      </div>
+    </section>
+"""
+page("services.html", "services", "الخدمات والبرامج", "برامج تنمية الغطاء النباتي والقيادة التنفيذية، وإعداد وتصميم الحقائب التدريبية للجهات والشركات.", SERVICES)
+
+
+# ---------------------------------------------------------------- Media
+GALLERY = [
+    ("assets/img/meeting-room.jpg", "ورشة تأهيل الكوادر — بريدة", "ورشة تدريبية لتأهيل الكوادر بمشاركة متدربين من الجهات"),
+    ("assets/img/stage-speaker.jpg", "مؤتمر القيادة — الرياض", "المدرب يقدم كلمة على منصة مؤتمر القيادة"),
+]
+gallery_html = "\n".join(
+    f"""      <figure>
+        <button class="thumb" type="button" data-lightbox="{src}" data-caption="{cap}" data-alt="{alt}" aria-label="تكبير: {cap}">
+          <img src="{src}" alt="{alt}" width="1376" height="768" loading="lazy">
+        </button>
+        <figcaption>{cap}</figcaption>
+      </figure>"""
+    for src, cap, alt in GALLERY
+)
+
+MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "مقتطفات من كلمات المدرب وورش العمل والفعاليات الميدانية.")}
+
+    <h2 class="section-title">الفيديو</h2>
+    <section class="split">
+      <div class="card" style="padding:12px">
+        <div class="video-stage" data-src="" data-poster="assets/img/stage-speaker.jpg">
+          <img class="poster" src="assets/img/stage-speaker.jpg" alt="المدرب عدي الهمزاني يقدم كلمة على المسرح" width="1000" height="667">
+          <button class="play-overlay" type="button" aria-label="تشغيل الفيديو: كلمة المدرب في ملتقى التطوير المهني">
+            <span class="play-btn" aria-hidden="true"></span>
+          </button>
+        </div>
+        <h3 style="margin:12px 4px 2px;font-size:18px">كلمة المدرب في ملتقى التطوير المهني</h3>
+        <p class="video-note" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px"><h3 style="font-size:17px">1. كلمة ملتقى التطوير المهني — الرياض <small class="muted">(04:20)</small></h3></div>
+        <div class="card" style="margin-bottom:12px"><h3 style="font-size:17px">2. مقتطفات ورشة القيادة التنفيذية — القصيم <small class="muted">(02:45)</small></h3></div>
+        <div class="card"><h3 style="font-size:17px">3. لقاء تعريفي عن الحقائب التخصصية <small class="muted">(06:10)</small></h3></div>
+      </div>
+    </section>
+
+    <h2 class="section-title">معرض الصور والفعاليات الميدانية</h2>
+    <section class="gallery">
+{gallery_html}
+      <figure>
+        <div class="soon">{icon("camera", "icon-sm")}<span>المزيد من الصور قريباً</span></div>
+        <figcaption>برنامج الغطاء النباتي الميداني</figcaption>
+      </figure>
+    </section>
+"""
+page("media.html", "media", "الصور والفيديو", "فيديوهات ومعرض صور لورش العمل والفعاليات والمؤتمرات التي شارك فيها المدرب عدي الهمزاني.", MEDIA)
+
+
+# ---------------------------------------------------------------- Files
+FILE_ITEMS = [
+    ("cv", "file", "الملف التعريفي والسيرة الذاتية للمدرب المستشار (CV)", "نبذة مهنية شاملة والاعتمادات • 12 صفحة • 2.4 ميجابايت", "assets/files/cv-odai-alhamzani.pdf"),
+    ("guides", "book", "دليل الحقائب التدريبية والخدمات الاستشارية 2026", "يشمل 14 حقيبة تدريبية بمحاورها • 3.1 ميجابايت", "assets/files/training-catalog-2026.pdf"),
+    ("thanks", "trophy", "ملف الإنجازات وخطابات الشكر الرسمية", "توثيق الشهادات التقديرية من الجهات • 4.0 ميجابايت", "assets/files/thanks-letters.pdf"),
+]
+files_tabs = [("all", "جميع الملفات"), ("cv", "السيرة والاعتمادات"), ("guides", "أدلة الحقائب"), ("thanks", "خطابات الشكر")]
+files_tabs_html = "\n".join(
+    f'      <button class="tab" type="button" role="tab" data-filter="{k}" aria-selected="{"true" if k == "all" else "false"}">{v}</button>'
+    for k, v in files_tabs
+)
+files_html = "\n".join(
+    f"""    <article class="file-row" data-file-item data-cat="{cat}">
+      {icon(ic)}
+      <div>
+        <h3>{title}</h3>
+        <p class="meta">{meta}</p>
+      </div>
+      <div class="file-actions">
+        <a class="btn btn-navy btn-sm" href="{src}" target="_blank" rel="noopener">معاينة</a>
+        <a class="btn btn-gold btn-sm" href="{src}" download>تحميل PDF</a>
+      </div>
+    </article>"""
+    for cat, ic, title, meta, src in FILE_ITEMS
+)
+
+FILES = f"""{page_head("مكتبة الملفات", "مكتبة الملفات", "السيرة الذاتية وأدلة الحقائب وخطابات الشكر، للمعاينة أو التحميل بصيغة PDF.")}
+
+    <div class="tabs" role="tablist" aria-label="تصفية الملفات" data-scope="files">
+{files_tabs_html}
+    </div>
+
+{files_html}
+    <p class="empty" data-empty="files" hidden>لا توجد ملفات في هذا التصنيف حالياً.</p>
+"""
+page("files.html", "files", "مكتبة الملفات", "تحميل السيرة الذاتية وأدلة الحقائب التدريبية وخطابات الشكر بصيغة PDF.", FILES)
+
+
+# ---------------------------------------------------------------- Evaluations
+EVAL = f"""{page_head("تقييم العملاء", "تقييم العملاء للمدرب والدورات", "رأيك يصنع الفرق — شاركنا تقييمك لنواصل تطوير برامجنا وخدماتنا.")}
+
+    <section class="split">
+      <form class="card form" data-form="evaluation" novalidate>
+        <h2 style="font-size:22px">قيّم المدرب والدورة التي حضرتها</h2>
+        <div class="field">
+          <label for="client_name">الاسم الكامل (اختياري) والجهة</label>
+          <input id="client_name" name="client_name" type="text" maxlength="120" autocomplete="name" placeholder="مثال: أحمد السالم — جهة العمل">
+        </div>
+        <div class="field">
+          <label for="course">الدورة التي حضرتها</label>
+          <select id="course" name="course" required>
+            <option value="" disabled selected>اختر الدورة</option>
+            <option value="plant">تنمية الغطاء النباتي</option>
+            <option value="leadership">القيادة التنفيذية وبناء الفرق</option>
+            <option value="kits">إعداد وتصميم الحقائب</option>
+            <option value="other">دورة أخرى</option>
+          </select>
+        </div>
+{stars_field("1. أسلوب المدرب وإلمامه العلمي", "instructor_rating", "r1")}
+{stars_field("2. محتوى الدورة وفائدتها العملية", "content_rating", "r2")}
+        <div class="field">
+          <label for="comment">رأيك وتجربتك مع المدرب والدورة <span class="hint">(اختياري)</span></label>
+          <textarea id="comment" name="comment" maxlength="1000" placeholder="اكتب رأيك وتجربتك مع المدرب والدورة..."></textarea>
+        </div>
+        <p class="hint" style="margin:0">يُراجع المدرب التقييم قبل نشره للعامة.</p>
+        <div class="form-msg" hidden></div>
+        <div><button class="btn btn-gold" type="submit" data-label="إرسال التقييم">إرسال التقييم</button></div>
+      </form>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <p class="muted" style="margin:0">متوسط الرضا العام</p>
+            <div class="rating-big" aria-label="4.9 من 5">4.9 / 5</div>
+            <div class="stars-ro" aria-hidden="true">★★★★★</div>
+          </div>
+          <p class="muted" style="margin:0">بناءً على 640 تقييماً موثقاً.</p>
+        </div>
+        <figure class="card review-quote" style="margin:0 0 16px">
+          <blockquote style="margin:0">"دورة تطبيقية ثرية، وأسلوب عدي في التبسيط وإشراك المتدربين ممتاز."</blockquote>
+          <footer>أحمد السالم (الغطاء النباتي)</footer>
+        </figure>
+        <figure class="card review-quote" style="margin:0">
+          <blockquote style="margin:0">"استفدنا كثيراً من المحاور العملية ودراسة الحالات الواقعية."</blockquote>
+          <footer>سارة القحطاني (القيادة التنفيذية)</footer>
+        </figure>
+      </div>
+    </section>
+"""
+page("evaluations.html", "evaluations", "تقييم العملاء", "شارك تقييمك للمدرب عدي الهمزاني ولبرامجه التدريبية، وتابع آراء العملاء الموثقة.", EVAL)
+
+
+# ---------------------------------------------------------------- Contact
+CONTACT = f"""{page_head("مركز التواصل", "مركز التواصل", "تواصل فوراً عبر واتساب أو الهاتف، أو أرسل طلب خدمة وسنرد عليك في أقرب وقت.")}
+
+    <section class="split">
+      <div>
+        <a class="card contact-channel" href="https://wa.me/966503174572" target="_blank" rel="noopener" style="margin-bottom:12px;border-right:4px solid #1f9d55">
+          {icon("chat", "icon-sm")}
+          <span><strong>واتساب مباشر</strong><span>رد فوري للاستفسارات</span></span>
+        </a>
+        <a class="card contact-channel" href="tel:+966503174572" style="margin-bottom:12px;border-right:4px solid var(--navy)">
+          {icon("phone", "icon-sm")}
+          <span><strong>الاتصال المباشر</strong><span dir="ltr">0503174572</span></span>
+        </a>
+        <a class="card contact-channel" href="mailto:Adysaid@gmail.com" style="border-right:4px solid var(--gold)">
+          {icon("calendar", "icon-sm")}
+          <span><strong>البريد وساعات العمل</strong><span dir="ltr">Adysaid@gmail.com</span><br><span>الأحد إلى الخميس: 9 ص – 8 م</span></span>
+        </a>
+      </div>
+
+      <form class="card form" data-form="contact" novalidate>
+        <h2 style="font-size:22px">نموذج طلب خدمة أو تواصل</h2>
+        <div class="field">
+          <label for="name">الاسم الكامل أو اسم الجهة</label>
+          <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="الاسم الكامل أو اسم الجهة">
+        </div>
+        <div class="field">
+          <label for="phone">رقم الجوال أو البريد الإلكتروني</label>
+          <input id="phone" name="phone" type="text" required maxlength="120" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX أو name@example.com">
+        </div>
+        <div class="field">
+          <label for="service">الخدمة أو البرنامج المطلوب</label>
+          <select id="service" name="service">
+            <option value="">اختر الخدمة (اختياري)</option>
+            <option value="plant">تنمية الغطاء النباتي</option>
+            <option value="leadership">القيادة التنفيذية وبناء الفرق</option>
+            <option value="kits">إعداد وتصميم الحقائب التدريبية</option>
+            <option value="other">استشارة أو استفسار آخر</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">تفاصيل الطلب</label>
+          <textarea id="message" name="message" required maxlength="2000" placeholder="تفاصيل الطلب أو الاستشارة..."></textarea>
+        </div>
+        <div class="form-msg" hidden></div>
+        <div><button class="btn btn-navy" type="submit" data-label="إرسال الرسالة">إرسال الرسالة</button></div>
+      </form>
+    </section>
+"""
+page("contact.html", "contact", "مركز التواصل", "تواصل مع المدرب عدي الهمزاني عبر واتساب أو الهاتف أو البريد، أو أرسل طلب خدمة أو استشارة.", CONTACT)
+
+
+# ---------------------------------------------------------------- PWA manifest
+manifest = {
+    "name": "عدي الهمزاني للتدريب والتطوير",
+    "short_name": "عدي الهمزاني",
+    "description": "برامج تدريبية متخصصة وحقائب احترافية للقيادات والفرق",
+    "lang": "ar",
+    "dir": "rtl",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#0b2d55",
+    "icons": [
+        {"src": "assets/logo/emblem-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "assets/logo/emblem-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    ],
+}
+(ROOT / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+print("built: index, about, services, media, files, evaluations, contact, manifest")

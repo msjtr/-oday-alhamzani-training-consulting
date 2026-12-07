@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقييم العملاء | عدي الهمزاني للتدريب والتطوير</title>
+<meta name="description" content="شارك تقييمك للمدرب عدي الهمزاني ولبرامجه التدريبية، وتابع آراء العملاء الموثقة.">
+<meta name="theme-color" content="#0b2d55">
+<meta property="og:title" content="تقييم العملاء | عدي الهمزاني للتدريب والتطوير">
+<meta property="og:description" content="شارك تقييمك للمدرب عدي الهمزاني ولبرامجه التدريبية، وتابع آراء العملاء الموثقة.">
+<meta property="og:image" content="assets/logo/logo-480.png">
+<meta property="og:locale" content="ar_SA">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+<header class="topbar">
+  <a href="index.html" aria-label="الرئيسية"><img src="assets/logo/logo-240.png" alt="عدي الهمزاني للتدريب والتطوير" width="240" height="114"></a>
+  <button class="menu-btn" type="button" aria-controls="drawer" aria-expanded="false" aria-label="فتح القائمة"><span class="bars" aria-hidden="true"></span>القائمة</button>
+</header>
+<div class="scrim" aria-hidden="true"></div>
+
+<aside class="sidebar" id="drawer" aria-label="القائمة الرئيسية">
+  <div class="drawer-head"><button class="drawer-close" type="button">إغلاق ✕</button></div>
+  <a class="brand" href="index.html"><img src="assets/logo/logo-240.png" alt="عدي الهمزاني للتدريب والتطوير" width="240" height="114"></a>
+  <nav aria-label="التنقل الرئيسي">
+    <ul class="nav-list">
+        <li><a href="index.html"><img class="icon-sm" src="assets/icons/home.png" alt="" width="240" height="240" loading="lazy"><span>الرئيسية</span></a></li>
+        <li><a href="about.html"><img class="icon-sm" src="assets/icons/target.png" alt="" width="240" height="240" loading="lazy"><span>من نحن</span></a></li>
+        <li><a href="services.html"><img class="icon-sm" src="assets/icons/book.png" alt="" width="240" height="240" loading="lazy"><span>الخدمات والبرامج</span></a></li>
+        <li><a href="media.html"><img class="icon-sm" src="assets/icons/play.png" alt="" width="240" height="240" loading="lazy"><span>الصور والفيديو</span></a></li>
+        <li><a href="files.html"><img class="icon-sm" src="assets/icons/file.png" alt="" width="240" height="240" loading="lazy"><span>مكتبة الملفات</span></a></li>
+        <li><a href="evaluations.html" aria-current="page"><img class="icon-sm" src="assets/icons/star.png" alt="" width="240" height="240" loading="lazy"><span>تقييم العملاء</span></a></li>
+        <li><a href="contact.html"><img class="icon-sm" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy"><span>مركز التواصل</span></a></li>
+    </ul>
+  </nav>
+</aside>
+
+<main id="main" class="main">
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">تقييم العملاء</span>
+      <h1>تقييم العملاء للمدرب والدورات</h1>
+      <p>رأيك يصنع الفرق — شاركنا تقييمك لنواصل تطوير برامجنا وخدماتنا.</p>
+    </header>
+
+    <section class="split">
+      <form class="card form" data-form="evaluation" novalidate>
+        <h2 style="font-size:22px">قيّم المدرب والدورة التي حضرتها</h2>
+        <div class="field">
+          <label for="client_name">الاسم الكامل (اختياري) والجهة</label>
+          <input id="client_name" name="client_name" type="text" maxlength="120" autocomplete="name" placeholder="مثال: أحمد السالم — جهة العمل">
+        </div>
+        <div class="field">
+          <label for="course">الدورة التي حضرتها</label>
+          <select id="course" name="course" required>
+            <option value="" disabled selected>اختر الدورة</option>
+            <option value="plant">تنمية الغطاء النباتي</option>
+            <option value="leadership">القيادة التنفيذية وبناء الفرق</option>
+            <option value="kits">إعداد وتصميم الحقائب</option>
+            <option value="other">دورة أخرى</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="label" id="r1">1. أسلوب المدرب وإلمامه العلمي</span>
+          <div class="stars" role="radiogroup" aria-labelledby="r1" data-required>
+            <button class="star-btn" type="button" data-value="1" aria-label="1 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="2" aria-label="2 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="3" aria-label="3 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="4" aria-label="4 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="5" aria-label="5 من 5" aria-pressed="false">★</button>
+            <input type="hidden" name="instructor_rating" value="">
+          </div>
+          <span class="star-label">اختر التقييم</span>
+          <p class="field-error" hidden>يرجى اختيار التقييم.</p>
+        </div>
+        <div class="field">
+          <span class="label" id="r2">2. محتوى الدورة وفائدتها العملية</span>
+          <div class="stars" role="radiogroup" aria-labelledby="r2" data-required>
+            <button class="star-btn" type="button" data-value="1" aria-label="1 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="2" aria-label="2 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="3" aria-label="3 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="4" aria-label="4 من 5" aria-pressed="false">★</button>
+            <button class="star-btn" type="button" data-value="5" aria-label="5 من 5" aria-pressed="false">★</button>
+            <input type="hidden" name="content_rating" value="">
+          </div>
+          <span class="star-label">اختر التقييم</span>
+          <p class="field-error" hidden>يرجى اختيار التقييم.</p>
+        </div>
+        <div class="field">
+          <label for="comment">رأيك وتجربتك مع المدرب والدورة <span class="hint">(اختياري)</span></label>
+          <textarea id="comment" name="comment" maxlength="1000" placeholder="اكتب رأيك وتجربتك مع المدرب والدورة..."></textarea>
+        </div>
+        <p class="hint" style="margin:0">يُراجع المدرب التقييم قبل نشره للعامة.</p>
+        <div class="form-msg" hidden></div>
+        <div><button class="btn btn-gold" type="submit" data-label="إرسال التقييم">إرسال التقييم</button></div>
+      </form>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <p class="muted" style="margin:0">متوسط الرضا العام</p>
+            <div class="rating-big" aria-label="4.9 من 5">4.9 / 5</div>
+            <div class="stars-ro" aria-hidden="true">★★★★★</div>
+          </div>
+          <p class="muted" style="margin:0">بناءً على 640 تقييماً موثقاً.</p>
+        </div>
+        <figure class="card review-quote" style="margin:0 0 16px">
+          <blockquote style="margin:0">"دورة تطبيقية ثرية، وأسلوب عدي في التبسيط وإشراك المتدربين ممتاز."</blockquote>
+          <footer>أحمد السالم (الغطاء النباتي)</footer>
+        </figure>
+        <figure class="card review-quote" style="margin:0">
+          <blockquote style="margin:0">"استفدنا كثيراً من المحاور العملية ودراسة الحالات الواقعية."</blockquote>
+          <footer>سارة القحطاني (القيادة التنفيذية)</footer>
+        </figure>
+      </div>
+    </section>
+
+  </div>
+  <footer class="site-footer">
+    <span>© 2026 عدي بن سعيد الهمزاني للتدريب والتطوير</span>
+    <span>الجوال: <a href="tel:+966503174572" dir="ltr">0503174572</a> · البريد: <a href="mailto:Adysaid@gmail.com" dir="ltr">Adysaid@gmail.com</a></span>
+  </footer>
+</main>
+
+<nav class="bottomnav" aria-label="التنقل السريع">
+  <a href="index.html"><img src="assets/icons/home.png" alt="" width="22" height="22">الرئيسية</a>
+  <a href="services.html"><img src="assets/icons/book.png" alt="" width="22" height="22">البرامج</a>
+  <a href="evaluations.html" aria-current="page"><img src="assets/icons/star.png" alt="" width="22" height="22">التقييم</a>
+  <a href="contact.html"><img src="assets/icons/chat.png" alt="" width="22" height="22">تواصل</a>
+</nav>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
