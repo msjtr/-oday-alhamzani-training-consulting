@@ -605,3 +605,103 @@ body.page-leave .main {
   .tl-item::before { right: 9px; width: 24px; height: 24px; top: 14px; }
   .tl-item > div { padding: 12px 14px; }
 }
+
+/* ==========================================================================
+   الجولة الثانية: أيقونات الصورة، الشريط السفلي، الأدوار، الإنجازات
+   ========================================================================== */
+
+/* ---------- أيقونات حول الصورة: ميداليات ذهبية على مدار دائري ---------- */
+.portrait-ring { position: relative; }
+.portrait-ring::before {
+  content: ""; position: absolute; inset: -22px; border-radius: 50%;
+  border: 1px dashed rgba(232, 185, 79, .55);
+}
+.float-icon {
+  width: 62px; height: 62px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1d4a7d, #0b2d55);
+  border: 2px solid var(--gold-2);
+  box-shadow: 0 0 0 6px rgba(232, 185, 79, .14), 0 12px 26px rgba(0, 0, 0, .35);
+}
+.float-icon img { width: 36px; height: 36px; }
+.fi-1 { top: 18.4%; left: 81.6%; }
+.fi-2 { top: 18.4%; left: 18.4%; }
+.fi-3 { top: 81.6%; left: 18.4%; }
+.fi-4 { top: 81.6%; left: 81.6%; }
+@media (max-width: 1023px) {
+  .float-icon { width: 52px; height: 52px; }
+  .float-icon img { width: 30px; height: 30px; }
+}
+@media (max-width: 640px) {
+  .float-icon { width: 46px; height: 46px; }
+  .float-icon img { width: 26px; height: 26px; }
+}
+
+/* ---------- الشريط السفلي: مقاس ثابت، بلا ظل، والتبويب النشط يحتوي أيقونته ---------- */
+@media (max-width: 1023px) {
+  :root { --bottombar: 64px; }
+  .bottomnav {
+    height: calc(var(--bottombar) + env(safe-area-inset-bottom));
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: none; border-top: 1px solid var(--line);
+  }
+  .bottomnav a {
+    gap: 3px; font-size: 12.5px; margin: 0 4px; border-radius: 14px;
+    padding: 4px 0; min-width: 0;
+  }
+  .bottomnav img { width: 24px; height: 24px; }
+  .bottomnav a[aria-current="page"] img { transform: none; }
+  .bottomnav a[aria-current="page"] { box-shadow: inset 0 0 0 1px #f0dfb4; }
+}
+
+/* ---------- الأدوار والمهام ---------- */
+.duties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.duty {
+  display: flex; gap: 14px; align-items: flex-start; padding: 18px; margin: 0;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .3s var(--spring), box-shadow .3s ease;
+}
+.duty:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(11, 45, 85, .12); }
+.duty-n {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--navy);
+  font-weight: 800; box-shadow: 0 0 0 4px var(--gold-soft);
+}
+.duty h3 { margin: 0 0 4px; font-size: 17px; color: var(--navy); }
+.duty p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
+.skills span {
+  background: var(--gold-soft); border: 1px solid #f0dfb4; color: var(--gold-btn);
+  font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 999px;
+}
+@media (max-width: 640px) { .duties { grid-template-columns: 1fr; } }
+
+/* ---------- الإنجازات: لوحة كحلية فخمة بأرقام ذهبية ---------- */
+.achv-band {
+  position: relative; overflow: hidden; margin-top: 4px; padding: 14px 10px;
+  border-radius: 24px; border: 1px solid rgba(232, 185, 79, .4);
+  background:
+    radial-gradient(520px 220px at 100% 0%, rgba(232, 185, 79, .22), transparent 60%),
+    linear-gradient(135deg, #0b2d55, #164a80);
+  box-shadow: 0 24px 48px rgba(11, 45, 85, .25);
+}
+.achv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.achv-item { padding: 22px 22px; border-inline-start: 1px solid rgba(232, 185, 79, .25); }
+.achv-item:first-child { border-inline-start: none; }
+.achv-num {
+  display: block; font-size: 42px; font-weight: 800; line-height: 1; color: var(--gold-2);
+  margin-bottom: 14px; font-variant-numeric: tabular-nums;
+}
+.achv-item h3 { color: #fff; font-size: 17px; line-height: 1.6; margin: 0 0 8px; }
+.achv-item p { color: rgba(255, 255, 255, .85); font-size: 14.5px; line-height: 1.7; margin: 0; }
+@media (max-width: 1023px) {
+  .achv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .achv-item:nth-child(3) { border-inline-start: none; }
+  .achv-item:nth-child(n+3) { border-top: 1px solid rgba(232, 185, 79, .25); }
+}
+@media (max-width: 640px) {
+  .achv-grid { grid-template-columns: 1fr; }
+  .achv-item { border-inline-start: none; border-top: 1px solid rgba(232, 185, 79, .25); }
+  .achv-item:first-child { border-top: none; }
+  .achv-num { font-size: 34px; }
+}
