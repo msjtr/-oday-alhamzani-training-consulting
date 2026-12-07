@@ -16,9 +16,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/motion.css">
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <img class="splash-logo" src="assets/logo/logo.png" alt="" width="953" height="452">
+    <span class="splash-line"></span>
+    <span class="splash-hi">أهلاً بك</span>
+  </div>
+</div>
 <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
 
 <header class="topbar">
@@ -62,15 +71,15 @@
       <div>
           <button class="list-item" type="button" data-service-item="plant" data-cat="training" aria-pressed="false">
             <img class="icon-sm" src="assets/icons/book.png" alt="" width="240" height="240" loading="lazy">
-            <span><h3>تنمية الغطاء النباتي والاستدامة</h3><small>15 ساعة • حضوري / ميداني</small></span>
+            <span class="li-body"><span class="li-title">تنمية الغطاء النباتي والاستدامة</span><small>15 ساعة • حضوري / ميداني</small></span>
           </button>
           <button class="list-item" type="button" data-service-item="leadership" data-cat="training" aria-pressed="false">
             <img class="icon-sm" src="assets/icons/trophy.png" alt="" width="240" height="240" loading="lazy">
-            <span><h3>القيادة التنفيذية وبناء الفرق</h3><small>10 ساعات • قيادات وإدارات</small></span>
+            <span class="li-body"><span class="li-title">القيادة التنفيذية وبناء الفرق</span><small>10 ساعات • قيادات وإدارات</small></span>
           </button>
           <button class="list-item" type="button" data-service-item="kits" data-cat="kits" aria-pressed="false">
             <img class="icon-sm" src="assets/icons/file.png" alt="" width="240" height="240" loading="lazy">
-            <span><h3>إعداد وتصميم الحقائب التدريبية</h3><small>خدمة مخصصة للجهات والشركات</small></span>
+            <span class="li-body"><span class="li-title">إعداد وتصميم الحقائب التدريبية</span><small>خدمة مخصصة للجهات والشركات</small></span>
           </button>
         <p class="empty" data-empty="services" hidden>لا توجد خدمات في هذا التصنيف حالياً. تواصل معنا لمعرفة الخدمات المتاحة.</p>
       </div>
@@ -124,5 +133,6 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/motion.js"></script>
 </body>
 </html>

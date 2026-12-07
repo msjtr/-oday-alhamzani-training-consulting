@@ -1,0 +1,201 @@
+/* ==========================================================================
+   الحركة والإخراج: شاشة التحية، الانتقالات، الارتداد، التمرير على الأيقونات،
+   الهيرو بالشعار، ومحاذاة المحتوى على الجوال.
+   يُحمَّل بعد style.css فتتقدم قواعده عليه.
+   ========================================================================== */
+
+:root {
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ---------- شاشة التحية ---------- */
+.splash {
+  position: fixed; inset: 0; z-index: 200;
+  display: none;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 35%, #ffffff 0%, #f1f5fb 70%, #e6edf7 100%);
+  transition: opacity .6s var(--ease), visibility .6s;
+  cursor: pointer;
+}
+.js .splash { display: grid; }
+.splash.is-hidden { opacity: 0; visibility: hidden; }
+.splash.is-gone { display: none; }
+.splash-inner {
+  display: grid; justify-items: center; gap: 18px; padding: 24px; text-align: center;
+}
+.splash-logo {
+  width: min(80vw, 480px); height: auto;
+  animation: splash-logo 1.1s var(--spring) both;
+}
+.splash-line {
+  display: block; width: min(60vw, 340px); height: 3px; border-radius: 3px;
+  background: linear-gradient(to left, transparent, var(--gold), var(--gold-2), transparent);
+  transform-origin: center; animation: splash-line 1.1s .45s var(--ease) both;
+}
+.splash-hi {
+  color: var(--navy); font-weight: 700; font-size: 18px; letter-spacing: .3px;
+  animation: rise .7s .95s var(--ease) both;
+}
+@keyframes splash-logo {
+  0% { opacity: 0; transform: scale(.68) translateY(14px); }
+  60% { opacity: 1; transform: scale(1.04) translateY(0); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes splash-line {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- انتقال الصفحات ---------- */
+.js body.page-enter .main { animation: page-in .55s var(--ease) both; }
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+body.page-leave .main {
+  opacity: 0; transform: translateY(-10px);
+  transition: opacity .24s ease, transform .24s ease;
+}
+
+/* ---------- ظهور العناصر عند التمرير (ارتداد خفيف) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(.98);
+  transition: opacity .55s var(--ease), transform .7s var(--spring);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- الهيرو بالشعار ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  min-height: 430px; padding: 52px 48px; gap: 40px;
+  background:
+    radial-gradient(900px 360px at 100% 0%, rgba(232, 185, 79, .28), transparent 60%),
+    radial-gradient(700px 320px at 0% 100%, rgba(21, 74, 134, .9), transparent 70%),
+    var(--navy);
+}
+.hero-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: .14; filter: grayscale(.4); pointer-events: none;
+}
+.hero-text { position: relative; z-index: 1; text-align: start; }
+.hero-text h1 { font-size: clamp(30px, 3.4vw, 46px); }
+.hero-text .cta-row .btn { transition: transform .3s var(--spring), background .2s ease; }
+.hero-text .cta-row .btn:hover { transform: translateY(-3px); }
+.hero-logo {
+  position: relative; z-index: 1;
+  justify-self: center; width: 100%; max-width: 440px;
+  background: #fff; border-radius: 28px; padding: 34px 30px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .38), inset 0 0 0 6px rgba(232, 185, 79, .18);
+  display: grid; place-items: center;
+  animation: float 6s ease-in-out infinite;
+}
+.hero-logo img { width: 100%; height: auto; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ---------- الأزرار ---------- */
+.btn { transition: transform .3s var(--spring), background .2s ease, box-shadow .3s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(11, 45, 85, .18); }
+.btn:active { transform: scale(.97); }
+
+/* ---------- التمرير على الأيقونات والبطاقات ---------- */
+.icon, .nav-list img, .bottomnav img {
+  transition: transform .5s var(--spring), filter .3s ease;
+  transform-origin: 50% 60%;
+}
+.card, .stat, .file-row, .list-item {
+  transition: transform .35s var(--spring), box-shadow .35s ease, background .2s ease, border-color .2s ease;
+}
+.card:hover, .stat:hover, .file-row:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 38px rgba(11, 45, 85, .14);
+}
+.card:hover .icon, .stat:hover .icon, .file-row:hover .icon, .card-head:hover .icon {
+  transform: translateY(-5px) rotate(-7deg) scale(1.1);
+  filter: drop-shadow(0 8px 10px rgba(11, 45, 85, .25));
+}
+.list-item:hover { transform: translateX(-4px); }
+.list-item:hover .icon { transform: rotate(-8deg) scale(1.12); }
+.nav-list a:hover img { transform: translateY(-2px) rotate(-9deg) scale(1.12); }
+.nav-list a:hover { padding-inline-end: 16px; }
+.nav-list a { transition: background .2s ease, padding .3s var(--spring); }
+.bottomnav a:active img { transform: scale(.85); }
+.gallery figure { transition: transform .4s var(--spring), box-shadow .3s ease; }
+.gallery figure:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 18px 36px rgba(11, 45, 85, .18); }
+.gallery figure:hover img { transform: scale(1.06); }
+.gallery img { transition: transform .6s var(--ease); }
+.play-btn { animation: pulse 2.4s ease-out infinite; }
+.video-stage:hover .play-btn { transform: scale(1.08); }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(200, 150, 46, .55); }
+  70% { box-shadow: 0 0 0 20px rgba(200, 150, 46, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 150, 46, 0); }
+}
+
+/* ---------- محاذاة النصوص وتنظيم المحتوى ---------- */
+.list-item { text-align: start; align-items: center; }
+.list-item .li-body { display: grid; gap: 2px; min-width: 0; }
+.list-item .li-title { font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.4; }
+.list-item small { color: var(--muted); font-size: 14px; }
+.card h3, .file-row h3 { text-align: start; }
+.card-head { align-items: center; }
+.card-head h3 { line-height: 1.4; }
+.section-title { margin-top: 40px; }
+.section-title::after { height: 2px; }
+.file-row { align-items: center; text-align: start; }
+.file-row > div:nth-child(2) { min-width: 0; }
+.stat { min-width: 0; }
+.stat > div { min-width: 0; text-align: start; }
+.stat strong { white-space: nowrap; }
+.contact-channel > span { display: grid; gap: 2px; text-align: start; }
+.contact-channel > span > span { color: var(--muted); font-size: 14px; }
+.review-quote blockquote { font-size: 17px; line-height: 1.8; }
+.empty { text-align: center; }
+
+/* ---------- الجوال: ترتيب واضح ومحاذاة مرتبة ---------- */
+@media (max-width: 1023px) {
+  .hero { min-height: 0; padding: 36px 32px; gap: 28px; grid-template-columns: 1fr; }
+  .hero-logo { order: -1; max-width: 360px; padding: 26px 24px; }
+  .hero-text { text-align: start; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 22px 18px; gap: 20px; border-radius: 18px; }
+  .hero-logo { max-width: 260px; padding: 18px; border-radius: 20px; animation-duration: 7s; }
+  .hero-text h1 { font-size: 26px; }
+  .hero-text .cta-row { display: grid; gap: 10px; }
+  .hero-text .cta-row .btn { width: 100%; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat {
+    flex-direction: row; align-items: center; gap: 10px;
+    padding: 12px; text-align: start;
+  }
+  .stat .icon { width: 40px; height: 40px; flex: none; }
+  .stat strong { font-size: 19px; }
+  .stat span { font-size: 13px; line-height: 1.4; display: block; }
+  .card { padding: 16px; }
+  .card-head .icon { width: 40px; height: 40px; }
+  .file-row { grid-template-columns: 44px minmax(0, 1fr); padding: 14px; }
+  .file-row .icon { width: 44px; height: 44px; }
+  .file-actions { grid-column: 1 / -1; }
+  .file-actions .btn { flex: 1 1 0; }
+  .card-foot .btn { flex: 1 1 auto; }
+  .gallery figure:hover { transform: none; }
+}
+
+/* ---------- احترام تفضيل تقليل الحركة ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo, .splash-line, .splash-hi, .hero-logo, .play-btn { animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .card:hover, .stat:hover, .file-row:hover, .btn:hover, .gallery figure:hover { transform: none; }
+}

@@ -51,7 +51,9 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/motion.css">
 </head>
 """
 
@@ -71,6 +73,13 @@ def shell(active, page_title, body):
         for href, label, ic, key in BOTTOM
     )
     return f"""<body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <img class="splash-logo" src="assets/logo/logo.png" alt="" width="953" height="452">
+    <span class="splash-line"></span>
+    <span class="splash-hi">أهلاً بك</span>
+  </div>
+</div>
 <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
 
 <header class="topbar">
@@ -105,6 +114,7 @@ def shell(active, page_title, body):
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/motion.js"></script>
 </body>
 </html>
 """
@@ -141,7 +151,8 @@ def stars_field(label, name, hint_id):
 
 # ---------------------------------------------------------------- Home
 HOME = f"""    <section class="hero" aria-labelledby="hero-title">
-      <div>
+      <img class="hero-bg" src="assets/img/meeting-room.jpg" alt="" width="1376" height="768" aria-hidden="true">
+      <div class="hero-text">
         <span class="eyebrow">مدرب مستشار للتدريب والتطوير</span>
         <h1 id="hero-title">عدي بن سعيد الهمزاني — مدرب مستشار</h1>
         <p>نحوّل المعرفة إلى مهارة عملية عبر برامج تدريبية متخصصة، وحقائب احترافية مصممة لرفع كفاءة القيادات والفرق في الجهات الحكومية والشركات الخاصة.</p>
@@ -150,14 +161,16 @@ HOME = f"""    <section class="hero" aria-labelledby="hero-title">
           <a class="btn btn-outline-light" href="contact.html">تواصل مع المدرب</a>
         </div>
       </div>
-      <div class="hero-media"><img src="assets/img/meeting-room.jpg" alt="ورشة تدريبية يقدمها المدرب مع فريق من القيادات" width="1376" height="768"></div>
+      <div class="hero-logo">
+        <img src="assets/logo/logo.png" alt="شعار عدي الهمزاني للتدريب والتطوير" width="953" height="452">
+      </div>
     </section>
 
     <section class="stats" aria-label="أرقام تدريبية">
       <div class="stat">{icon("calendar")}<div><strong>+1,200</strong><span>ساعة تدريبية</span></div></div>
       <div class="stat">{icon("people")}<div><strong>+4,500</strong><span>متدرب</span></div></div>
       <div class="stat">{icon("trophy")}<div><strong>+45</strong><span>جهة وشريك</span></div></div>
-      <div class="stat">{icon("star")}<div><strong>4.9 / 5</strong><span>رضا العملاء</span></div></div>
+      <div class="stat">{icon("star")}<div><strong dir="ltr">4.9 / 5</strong><span>رضا العملاء</span></div></div>
     </section>
 
     <h2 class="section-title">أبرز الخدمات</h2>
@@ -252,7 +265,7 @@ SERVICE_ITEMS = [
 items_html = "\n".join(
     f"""          <button class="list-item" type="button" data-service-item="{sid}" data-cat="{cat}" aria-pressed="false">
             {icon(ic, "icon-sm")}
-            <span><h3>{title}</h3><small>{meta}</small></span>
+            <span class="li-body"><span class="li-title">{title}</span><small>{meta}</small></span>
           </button>"""
     for sid, cat, ic, title, meta in SERVICE_ITEMS
 )
@@ -430,7 +443,7 @@ EVAL = f"""{page_head("تقييم العملاء", "تقييم العملاء ل
         <div class="card" style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
           <div>
             <p class="muted" style="margin:0">متوسط الرضا العام</p>
-            <div class="rating-big" aria-label="4.9 من 5">4.9 / 5</div>
+            <div class="rating-big" dir="ltr" aria-label="4.9 من 5">4.9 / 5</div>
             <div class="stars-ro" aria-hidden="true">★★★★★</div>
           </div>
           <p class="muted" style="margin:0">بناءً على 640 تقييماً موثقاً.</p>
