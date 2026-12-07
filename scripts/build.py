@@ -41,7 +41,7 @@ def head(title, desc):
 <title>{title} | عدي الهمزاني للتدريب والتطوير</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0b2d55">
-<meta property="og:title" content="{title} | عدي بن سعيد الهمزاني — مدرب مستشار">
+<meta property="og:title" content="{title} | عدي بن سعيد الهمزاني — مدرب ومستشار">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="assets/logo/logo-480.png">
 <meta property="og:locale" content="ar_SA">
@@ -103,14 +103,15 @@ def shell(active, page_title, body):
 {body}
   </div>
   <footer class="site-footer">
-    <span>© 2026 عدي بن سعيد الهمزاني للتدريب والتطوير</span>
-    <a href="contact.html">مركز التواصل</a>
+    <div class="footer-brand">
+      <strong>عدي الهمزاني للتدريب والتطوير</strong>
+      <span>© 2026 جميع الحقوق محفوظة</span>
+    </div>
+    <div class="footer-dev">
+      <span>تطوير وتشغيل</span>
+      <a href="#" data-terra-link>منصة تيرا للخدمات المتكاملة</a>
+    </div>
   </footer>
-  <section class="terra-credit" aria-label="تطوير وتشغيل المنصة">
-    <p class="terra-kicker">تطوير وتشغيل</p>
-    <h2 class="terra-name">منصة تيرا للخدمات المتكاملة</h2>
-    <a class="terra-btn" href="#" data-terra-link>زيارة منصة تيرا ←</a>
-  </section>
 </main>
 
 <nav class="bottomnav" aria-label="التنقل السريع">
@@ -158,8 +159,8 @@ def stars_field(label, name, hint_id):
 HOME = f"""    <section class="hero" aria-labelledby="hero-title">
       <img class="hero-bg" src="assets/img/meeting-room.jpg" alt="" width="1376" height="768" aria-hidden="true">
       <div class="hero-text">
-        <span class="eyebrow">مدرب مستشار للتدريب والتطوير</span>
-        <h1 id="hero-title">عدي بن سعيد الهمزاني — مدرب مستشار</h1>
+        <span class="eyebrow">مدرب ومستشار للتدريب والتطوير</span>
+        <h1 id="hero-title">عدي بن سعيد الهمزاني — مدرب ومستشار</h1>
         <p>نحوّل المعرفة إلى مهارة عملية عبر برامج تدريبية متخصصة، وحقائب احترافية مصممة لرفع كفاءة القيادات والفرق في الجهات الحكومية والشركات الخاصة.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="services.html">استعرض الخدمات والبرامج</a>
@@ -209,7 +210,7 @@ HOME = f"""    <section class="hero" aria-labelledby="hero-title">
       </figure>
     </section>
 """
-page("index.html", "index", "الرئيسية", "عدي بن سعيد الهمزاني — مدرب مستشار للتدريب والتطوير. برامج تدريبية متخصصة وحقائب احترافية للقيادات والفرق.", HOME)
+page("index.html", "index", "الرئيسية", "عدي بن سعيد الهمزاني — مدرب ومستشار للتدريب والتطوير. برامج تدريبية متخصصة وحقائب احترافية للقيادات والفرق.", HOME)
 
 
 # ---------------------------------------------------------------- About
@@ -218,8 +219,8 @@ ABOUT = f"""{page_head("من نحن", "من نحن — عدي بن سعيد ال
     <section class="card" style="display:flex;gap:16px;align-items:flex-start;border-right:4px solid var(--navy)">
       {icon("people")}
       <div>
-        <h2 style="font-size:22px;margin-bottom:6px">عدي بن سعيد الهمزاني للتدريب والتطوير</h2>
-        <p>بيت خبرة تدريبي واستشاري يقوده المدرب المستشار عدي بن سعيد الهمزاني، متخصص في تقديم البرامج التدريبية النوعية وتصميم الحقائب الاحترافية لتأهيل القيادات والكوادر الوطنية وفق أحدث المنهجيات التطبيقية.</p>
+        <h2 style="font-size:22px;margin-bottom:6px">عدي الهمزاني للتدريب والتطوير</h2>
+        <p>بيت خبرة تدريبي واستشاري يقوده المدرب والمستشار عدي بن سعيد الهمزاني، متخصص في تقديم البرامج التدريبية النوعية وتصميم الحقائب الاحترافية لتأهيل القيادات والكوادر الوطنية وفق أحدث المنهجيات التطبيقية.</p>
       </div>
     </section>
 
@@ -521,7 +522,7 @@ CONTACT = f"""{page_head("مركز التواصل", "تواصل معنا", "اخ
         <div class="form-msg" hidden></div>
         <div class="form-actions">
           <button class="btn btn-navy" type="submit" data-label="إرسال الطلب">إرسال الطلب</button>
-          <span class="hint">لن نشارك بياناتك مع أي طرف.</span>
+          
         </div>
       </form>
 
@@ -535,8 +536,8 @@ CONTACT = f"""{page_head("مركز التواصل", "تواصل معنا", "اخ
           <h3 class="block-title">ماذا يحدث بعد الإرسال؟</h3>
           <ol class="steps">
             <li><span>1</span> تصلنا رسالتك فوراً.</li>
-            <li><span>2</span> يراجع الفريق طلبك ويحدد احتياجك.</li>
-            <li><span>3</span> نتواصل معك لنصمم البرنامج المناسب.</li>
+            <li><span>2</span> يراجع المدرب طلبك.</li>
+            <li><span>3</span> يتواصل معك فريق المدرب في أقرب وقت.</li>
           </ol>
         </div>
       </aside>
