@@ -9,47 +9,73 @@
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
 
-/* ---------- شاشة التحية ---------- */
+/* ---------- شاشة الافتتاح (≈ 3.9 ثانية) ----------
+   1) الشعار يظهر   2) الخط الذهبي يمتد   3) العبارة تنزل حرفاً حرفاً
+   4) الشاشة تنفتح نصفين إلى الجانبين                                  */
 .splash {
   position: fixed; inset: 0; z-index: 200;
-  display: none;
-  place-items: center;
-  background: radial-gradient(ellipse at 50% 35%, #ffffff 0%, #f1f5fb 70%, #e6edf7 100%);
-  transition: opacity .6s var(--ease), visibility .6s;
-  cursor: pointer;
+  display: none; overflow: hidden;
 }
-.js .splash { display: grid; }
-.splash.is-hidden { opacity: 0; visibility: hidden; }
+.js .splash { display: block; }
 .splash.is-gone { display: none; }
+.splash-panel {
+  position: absolute; top: 0; bottom: 0; width: 50.1%;
+  background: radial-gradient(ellipse at 50% 35%, #ffffff 0%, #f1f5fb 70%, #e6edf7 100%);
+}
+.splash-panel.l { left: 0; box-shadow: inset -3px 0 0 var(--gold-2); }
+.splash-panel.r { right: 0; box-shadow: inset 3px 0 0 var(--gold-2); }
 .splash-inner {
-  display: grid; justify-items: center; gap: 18px; padding: 24px; text-align: center;
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; justify-items: center; align-content: center; gap: 18px; padding: 24px;
+  text-align: center; pointer-events: none;
 }
 .splash-logo {
-  width: min(80vw, 480px); height: auto;
-  animation: splash-logo 1.1s var(--spring) both;
+  width: min(80vw, 480px); height: auto; opacity: 0;
 }
 .splash-line {
   display: block; width: min(60vw, 340px); height: 3px; border-radius: 3px;
   background: linear-gradient(to left, transparent, var(--gold), var(--gold-2), transparent);
-  transform-origin: center; animation: splash-line 1.1s .45s var(--ease) both;
+  transform: scaleX(0);
 }
 .splash-hi {
-  color: var(--navy); font-weight: 700; font-size: 18px; letter-spacing: .3px;
-  animation: rise .7s .95s var(--ease) both;
+  color: var(--navy); font-weight: 800; font-size: 20px; letter-spacing: .4px;
+  min-height: 1.4em; display: inline-flex; gap: 0;
 }
+.splash-hi .ch { display: inline-block; opacity: 0; transform: translateY(-18px); }
+
+/* تشغيل التسلسل */
+.splash.play .splash-logo { animation: splash-logo .9s .1s var(--spring) forwards; }
+.splash.play .splash-line { animation: splash-line .9s .8s var(--ease) forwards; }
+.splash.play .splash-hi .ch { animation: char-drop .55s var(--spring) forwards; animation-delay: calc(1.25s + var(--d)); }
+.splash.play .splash-panel.l { animation: open-l .95s 2.9s cubic-bezier(.7, 0, .2, 1) forwards; }
+.splash.play .splash-panel.r { animation: open-r .95s 2.9s cubic-bezier(.7, 0, .2, 1) forwards; }
+.splash.play .splash-inner { animation: fade-out .35s 2.8s ease forwards; }
+
+/* الإغلاق قبل الانتقال لصفحة أخرى */
+.splash.closing { display: block; }
+.splash.closing .splash-panel.l { animation: close-l .7s cubic-bezier(.7, 0, .2, 1) forwards; }
+.splash.closing .splash-panel.r { animation: close-r .7s cubic-bezier(.7, 0, .2, 1) forwards; }
+.splash.closing .splash-inner { opacity: 0; transition: opacity .3s ease; }
+
 @keyframes splash-logo {
-  0% { opacity: 0; transform: scale(.68) translateY(14px); }
+  0% { opacity: 0; transform: scale(.66) translateY(16px); }
   60% { opacity: 1; transform: scale(1.04) translateY(0); }
   100% { opacity: 1; transform: none; }
 }
 @keyframes splash-line {
-  from { transform: scaleX(0); opacity: 0; }
-  to { transform: scaleX(1); opacity: 1; }
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
+@keyframes char-drop {
+  0% { opacity: 0; transform: translateY(-18px); }
+  70% { opacity: 1; transform: translateY(3px); }
+  100% { opacity: 1; transform: none; }
 }
+@keyframes open-l { to { transform: translateX(-101%); } }
+@keyframes open-r { to { transform: translateX(101%); } }
+@keyframes close-l { from { transform: translateX(-101%); } to { transform: none; } }
+@keyframes close-r { from { transform: translateX(101%); } to { transform: none; } }
+@keyframes fade-out { to { opacity: 0; } }
 
 /* ---------- انتقال الصفحات ---------- */
 .js body.page-enter .main { animation: page-in .55s var(--ease) both; }
@@ -343,3 +369,50 @@ body.page-leave .main {
   .form-row { grid-template-columns: 1fr; }
   .form-actions .btn { width: 100%; }
 }
+
+/* ---------- الأيقونات: تتحرك عند الدخول وتتنفس بهدوء ---------- */
+@keyframes icon-enter {
+  0% { opacity: 0; transform: translateY(14px) scale(.6) rotate(-14deg); }
+  65% { opacity: 1; transform: translateY(-4px) scale(1.08) rotate(3deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes icon-breathe {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(-2deg); }
+}
+.reveal.in .icon, .reveal.in .channel-icon, .reveal.in .icon-sm {
+  animation: icon-enter .8s var(--spring) both;
+  animation-delay: calc(var(--d, 0ms) + 150ms);
+}
+.card-head .icon, .stat .icon, .file-row > .icon, .channel-icon {
+  animation: icon-breathe 4.2s ease-in-out infinite;
+}
+.stat:nth-child(2) .icon, .card:nth-child(2) .card-head .icon { animation-delay: -1s; }
+.stat:nth-child(3) .icon, .card:nth-child(3) .card-head .icon { animation-delay: -2s; }
+.stat:nth-child(4) .icon { animation-delay: -3s; }
+.hero-logo img { animation: none; }
+
+/* ---------- الضغط على القوالب: موجة + انكماش خفيف ---------- */
+.ripple-host { overflow: hidden; }
+.ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(232, 185, 79, .45) 0%, rgba(232, 185, 79, .18) 45%, transparent 70%);
+  transform: scale(0); opacity: 1;
+  animation: ripple .65s ease-out forwards;
+}
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+.card:active, .list-item:active, .channel:active, .file-row:active, .stat:active {
+  transform: scale(.975);
+  transition-duration: .12s;
+}
+.tab:active, .star-btn:active { transform: scale(.94); }
+
+/* ---------- الفوتر: تصميم وتطوير وتشغيل ---------- */
+.footer-brand strong { font-size: 17px; }
+.footer-brand span { font-size: 14px; }
+.footer-dev { font-size: 15px; }
+.footer-dev > span {
+  background: var(--gold-soft); color: var(--gold-btn); font-weight: 800;
+  padding: 4px 12px; border-radius: 999px; border: 1px solid #f0dfb4;
+}
+.footer-dev a { font-size: 17px; font-weight: 800; }

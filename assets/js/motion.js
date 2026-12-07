@@ -1,32 +1,54 @@
-/* شاشة التحية، انتقال الصفحات، وظهور العناصر عند التمرير */
+/* الحركة: شاشة الافتتاح والانتقال بينها، ظهور العناصر، الأرقام، والنقر بتأثير الموجة */
 (function () {
   "use strict";
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- شاشة التحية: تظهر مرة واحدة لكل جلسة ---------- */
+  /* ---------- شاشة الافتتاح ----------
+     تظهر في كل تحميل وكل انتقال بين الصفحات:
+     الشعار يظهر، ثم العبارة تنزل حرفاً حرفاً، ثم تنفتح الشاشة نصفين (≈ 3.9 ثانية). */
   var splash = document.getElementById("splash");
+  var playing = false;
+  var timers = [];
+
+  function finishSplash() {
+    if (!splash) return;
+    timers.forEach(clearTimeout);
+    splash.classList.remove("play", "closing");
+    splash.classList.add("is-gone");
+    playing = false;
+  }
+
+  /* تقسيم العبارة إلى كلمات (وليس حروفاً) حتى تبقى الحروف العربية متصلة */
+  function buildWords(el) {
+    if (!el || el.getAttribute("data-split") === "1") return;
+    var words = el.textContent.trim().split(/\s+/);
+    el.textContent = "";
+    words.forEach(function (w, i) {
+      var s = document.createElement("span");
+      s.className = "ch";
+      s.style.setProperty("--d", i * 260 + "ms");
+      s.textContent = w;
+      el.appendChild(s);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+    });
+    el.setAttribute("data-split", "1");
+  }
+
   if (splash) {
-    var seen = false;
-    try { seen = sessionStorage.getItem("splash-seen") === "1"; } catch (e) { /* تجاهل */ }
-    if (seen) {
-      splash.classList.add("is-gone");
+    buildWords(splash.querySelector(".splash-hi"));
+    if (reduce) {
+      finishSplash();
     } else {
-      try { sessionStorage.setItem("splash-seen", "1"); } catch (e) { /* تجاهل */ }
-      var hide = function () {
-        if (splash.classList.contains("is-hidden")) return;
-        splash.classList.add("is-hidden");
-        setTimeout(function () { splash.classList.add("is-gone"); }, 650);
-      };
-      splash.addEventListener("click", hide);
-      setTimeout(hide, reduce ? 300 : 2300);
+      splash.classList.remove("is-gone");
+      splash.classList.add("play");
+      playing = true;
+      timers.push(setTimeout(finishSplash, 3900));
+      splash.addEventListener("click", function () { if (playing) finishSplash(); });
     }
   }
 
-  /* ---------- انتقال الصفحات ---------- */
-  document.body.classList.add("page-enter");
-  setTimeout(function () { document.body.classList.remove("page-enter"); }, 800);
-
+  /* عند الانتقال: الشاشة تُغلق بنفس الأسلوب ثم تُفتح في الصفحة الجديدة */
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest("a[href]");
@@ -34,78 +56,92 @@
     var href = a.getAttribute("href");
     if (!href || href.charAt(0) === "#" || a.target || a.hasAttribute("download")) return;
     if (/^(https?:|mailto:|tel:)/i.test(href)) return;
-    if (reduce) return;
-    var sameFile = href.split("#")[0] === location.pathname.split("/").pop();
-    if (sameFile) return;
+    if (href.split("#")[0] === location.pathname.split("/").pop()) return;
+    if (!splash || reduce) return;
     e.preventDefault();
-    document.body.classList.add("page-leave");
-    setTimeout(function () { window.location.href = href; }, 240);
+    timers.forEach(clearTimeout);
+    playing = false;
+    splash.classList.remove("is-gone", "play");
+    splash.classList.add("closing");
+    setTimeout(function () { window.location.href = href; }, 720);
+  });
+
+  /* ---------- النقر بتأثير الموجة على القوالب والأزرار ---------- */
+  var RIPPLE_SEL = ".card, .btn, .list-item, .channel, .tab, .stat, .file-row, .nav-list a, .bottomnav a, .gallery button.thumb, .star-btn";
+  document.addEventListener("pointerdown", function (e) {
+    var host = e.target.closest && e.target.closest(RIPPLE_SEL);
+    if (!host || host.disabled) return;
+    var r = host.getBoundingClientRect();
+    var size = Math.max(r.width, r.height) * 1.6;
+    var dot = document.createElement("span");
+    dot.className = "ripple";
+    dot.style.width = dot.style.height = size + "px";
+    dot.style.left = (e.clientX - r.left - size / 2) + "px";
+    dot.style.top = (e.clientY - r.top - size / 2) + "px";
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+    host.classList.add("ripple-host");
+    host.appendChild(dot);
+    setTimeout(function () { if (dot.parentNode) dot.parentNode.removeChild(dot); }, 700);
   });
 
   /* ---------- ظهور العناصر عند التمرير ---------- */
-  if (reduce || !("IntersectionObserver" in window)) return;
-
-  var targets = Array.prototype.slice.call(document.querySelectorAll(
-    ".hero-text > *, .stat, .card, .file-row, .list-item, .gallery figure, .section-title, .page-head > *, .video-stage, .split > *"
-  ));
-  var index = 0;
-  targets.forEach(function (el) {
-    el.classList.add("reveal");
-    el.style.setProperty("--d", (index % 4) * 90 + "ms");
-    index++;
-  });
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      var el = entry.target;
-      el.classList.add("in");
-      io.unobserve(el);
-      /* بعد انتهاء الحركة نزيل الكلاسات حتى تعمل تأثيرات التمرير والضغط بحرية */
-      setTimeout(function () {
-        el.classList.remove("reveal", "in");
-        el.style.removeProperty("--d");
-      }, 1100);
+  if (!reduce && "IntersectionObserver" in window) {
+    var targets = Array.prototype.slice.call(document.querySelectorAll(
+      ".hero-text > *, .stat, .card, .file-row, .list-item, .gallery figure, .section-title, .page-head > *, .video-stage, .split > *, .channel, .steps li"
+    ));
+    var index = 0;
+    targets.forEach(function (el) {
+      el.classList.add("reveal");
+      el.style.setProperty("--d", (index % 4) * 90 + "ms");
+      index++;
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-
-  targets.forEach(function (el) { io.observe(el); });
-})();
-
-/* ---------- الأرقام: تعدّ عند الظهور، وتعود للصفر عند الخروج، فتعدّ من جديد عند العودة ---------- */
-(function () {
-  "use strict";
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
-  if (!nodes.length || reduce || !("IntersectionObserver" in window)) return;
-
-  function render(el, v) {
-    var d = Number(el.getAttribute("data-decimals") || 0);
-    var num = d ? v.toFixed(d) : Math.round(v).toLocaleString("en-US");
-    el.textContent = (el.getAttribute("data-prefix") || "") + num + (el.getAttribute("data-suffix") || "");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add("in");
+        io.unobserve(el);
+        setTimeout(function () {
+          el.classList.remove("reveal", "in");
+          el.style.removeProperty("--d");
+        }, 1100);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    targets.forEach(function (el) { io.observe(el); });
   }
-  function run(el) {
-    var target = Number(el.getAttribute("data-count"));
-    var start = null;
-    cancelAnimationFrame(el._raf || 0);
-    function step(t) {
-      if (start === null) start = t;
-      var k = Math.min(1, (t - start) / 1500);
-      render(el, target * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) el._raf = requestAnimationFrame(step);
+
+  /* ---------- الأرقام: تعدّ عند الظهور، وتعود للصفر عند الخروج ---------- */
+  (function () {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
+    if (!nodes.length || reduce || !("IntersectionObserver" in window)) return;
+
+    function render(el, v) {
+      var d = Number(el.getAttribute("data-decimals") || 0);
+      var num = d ? v.toFixed(d) : Math.round(v).toLocaleString("en-US");
+      el.textContent = (el.getAttribute("data-prefix") || "") + num + (el.getAttribute("data-suffix") || "");
     }
-    el._raf = requestAnimationFrame(step);
-  }
-  function reset(el) {
-    cancelAnimationFrame(el._raf || 0);
-    render(el, 0);
-  }
-
-  nodes.forEach(reset);
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) run(en.target); else reset(en.target);
-    });
-  }, { threshold: 0.6 });
-  nodes.forEach(function (el) { io.observe(el); });
+    function run(el) {
+      var target = Number(el.getAttribute("data-count"));
+      var start = null;
+      cancelAnimationFrame(el._raf || 0);
+      function step(t) {
+        if (start === null) start = t;
+        var k = Math.min(1, (t - start) / 1500);
+        render(el, target * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) el._raf = requestAnimationFrame(step);
+      }
+      el._raf = requestAnimationFrame(step);
+    }
+    function reset(el) {
+      cancelAnimationFrame(el._raf || 0);
+      render(el, 0);
+    }
+    nodes.forEach(reset);
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) run(en.target); else reset(en.target);
+      });
+    }, { threshold: 0.6 });
+    nodes.forEach(function (el) { io2.observe(el); });
+  })();
 })();
