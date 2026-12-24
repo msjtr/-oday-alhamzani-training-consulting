@@ -199,47 +199,54 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
     <div class="hv-head">
       <div>
         <span class="hv-kicker">المستجدات</span>
-        <h2 class="section-title">آخر الإنجازات والفعاليات</h2>
+        <h2 class="section-title">آخر المشاركات والمناسبات</h2>
       </div>
-      <a class="hv-more" href="about.html#achievements">كل الإنجازات ←</a>
+      <a class="hv-more" href="media.html">كل المنشورات ←</a>
     </div>
     <section class="news" aria-label="آخر المستجدات">
-      <a class="news-card news-feature" href="about.html#achievements">
-        <span class="news-tag">تكريم</span>
-        <h3>جائزة الأمير عبدالعزيز بن سعد للتميز البيني</h3>
-        <p>الفوز بالجائزة عام 2023، إضافة إلى جائزة التميز التطوعي 2022 لدى 35 جهة.</p>
-        <span class="news-go">اقرأ التفاصيل ←</span>
+      <a class="news-card news-feature" href="https://x.com/humanhail1/status/2105939030609166756" target="_blank" rel="noopener">
+        <span class="news-tag">أكتوبر 2026</span>
+        <h3>تكريم 60 مدرباً أتموا دورة تدريب المدربين TOT بقيادة عدي</h3>
+        <p>جمعية حائل للتنمية البشرية.</p>
+        <span class="news-go">رابط المنشور ←</span>
       </a>
-      <a class="news-card" href="media.html">
-        <span class="news-tag">فعالية</span>
-        <h3>ورشة تأهيل الكوادر — بريدة</h3>
-        <p>ورشة تدريبية بمشاركة متدربين من عدة جهات.</p>
-        <span class="news-go">شاهد الصور ←</span>
+      <a class="news-card" href="https://x.com/adyhmzany/status/2121186065109135727" target="_blank" rel="noopener">
+        <span class="news-tag">نوفمبر 2026</span>
+        <h3>لقاء «ما لا تقوله الكتب» ضمن برنامج كنز الحكمة</h3>
+        <p>جمعية اعتبار.</p>
+        <span class="news-go">رابط المنشور ←</span>
       </a>
-      <a class="news-card" href="media.html">
-        <span class="news-tag">فعالية</span>
-        <h3>مؤتمر القيادة — الرياض</h3>
-        <p>كلمة المدرب في منصة مؤتمر القيادة.</p>
-        <span class="news-go">شاهد الصور ←</span>
+      <a class="news-card" href="https://x.com/nashatt23/status/2049068578511405215" target="_blank" rel="noopener">
+        <span class="news-tag">أبريل 2026</span>
+        <h3>ورشة الصحة والسلامة المهنية</h3>
+        <p>جمعية نشاط.</p>
+        <span class="news-go">رابط المنشور ←</span>
       </a>
     </section>
 
     <div class="hv-head">
       <div>
         <span class="hv-kicker">من الميدان</span>
-        <h2 class="section-title">صور وفيديو من الفعاليات</h2>
+        <h2 class="section-title">صور من الورش والفعاليات</h2>
       </div>
       <a class="hv-more" href="media.html">المعرض الكامل ←</a>
     </div>
     <section class="mosaic" aria-label="معرض مختصر">
       <a class="mo mo-video" href="media.html">
-        <img src="assets/img/stage-speaker.jpg" alt="المدرب عدي الهمزاني يقدم كلمة على المسرح" width="1000" height="667" loading="lazy">
-        <span class="mo-play" aria-hidden="true"></span>
-        <span class="mo-cap">كلمة المدرب في ملتقى التطوير المهني</span>
+        <img src="assets/img/events/presenting.jpg" alt="المدرب عدي الهمزاني أثناء التقديم" width="1280" height="853" loading="lazy">
+        <span class="mo-cap">المدرب أثناء التقديم</span>
       </a>
       <a class="mo" href="media.html">
-        <img src="assets/img/meeting-room.jpg" alt="ورشة تأهيل الكوادر في بريدة" width="1376" height="768" loading="lazy">
-        <span class="mo-cap">ورشة تأهيل الكوادر — بريدة</span>
+        <img src="assets/img/events/pmp-group.jpg" alt="صورة جماعية لدورة إدارة المشاريع PMP" width="1280" height="720" loading="lazy">
+        <span class="mo-cap">دورة إدارة المشاريع الاحترافية PMP</span>
+      </a>
+      <a class="mo" href="media.html">
+        <img src="assets/img/events/university-lecture.jpg" alt="محاضرة في جامعة حائل" width="800" height="600" loading="lazy">
+        <span class="mo-cap">محاضرة في جامعة حائل</span>
+      </a>
+      <a class="mo" href="media.html">
+        <img src="assets/img/events/partnerships-group.jpg" alt="صورة جماعية بعد دورة بناء الشراكات" width="800" height="704" loading="lazy">
+        <span class="mo-cap">بعد دورة بناء الشراكات والتحالفات</span>
       </a>
     </section>
 
@@ -270,14 +277,17 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
 
     <div class="hv-head">
       <div>
-        <span class="hv-kicker">آراء المتدربين</span>
-        <h2 class="section-title">ماذا قالوا عن البرامج؟</h2>
+        <span class="hv-kicker">شاركنا رأيك</span>
+        <h2 class="section-title">استبيانات التقييم</h2>
       </div>
-      <a class="hv-more" href="evaluations.html">شارك تقييمك ←</a>
+      <a class="hv-more" href="evaluations.html">فتح الاستبيانات ←</a>
     </div>
-    <section class="quotes" aria-label="آراء المتدربين">
-      <figure class="qt"><blockquote>دورة تطبيقية ثرية، وأسلوب عدي في التبسيط وإشراك المتدربين ممتاز.</blockquote></figure>
-      <figure class="qt"><blockquote>استفدنا كثيراً من المحاور العملية ودراسة الحالات الواقعية.</blockquote></figure>
+    <section class="hv-quote" aria-label="قناة التسجيل" style="margin-top:0">
+      <div>
+        <p class="hv-quote-text">«الأثر الحقيقي هو المقياس الوحيد لنجاح أي تدريب.»</p>
+        <span class="hv-quote-by">عدي الهمزاني</span>
+      </div>
+      <a class="btn btn-navy" href="https://t.me/Adysaid4/Adysaid4" target="_blank" rel="noopener">سجّل في الدورات</a>
     </section>
 
     <h2 class="section-title">منهجيتي في العمل</h2>
@@ -290,8 +300,8 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
 
     <section class="hv-quote" aria-label="تواصل">
       <div>
-        <p class="hv-quote-text">«الأثر الحقيقي هو المقياس الوحيد لنجاح أي تدريب.»</p>
-        <span class="hv-quote-by">عدي الهمزاني</span>
+        <p class="hv-quote-text">«تواصل معنا لتصميم برنامج يناسب جهتك.»</p>
+        <span class="hv-quote-by">واتساب: 0503174572</span>
       </div>
       <a class="btn btn-navy" href="contact.html">تواصل معنا</a>
     </section>
@@ -409,6 +419,8 @@ page("about.html", "about", "من نحن", "بيت خبرة تدريبي واس�
 
 
 # ---------------------------------------------------------------- Services
+COURSES = ["أخصائي صحة وسلامة مهنية", "إدارة الفعاليات", "إدارة المشاريع الاحترافية PMP", "بناء الشراكات والتحالفات الاستراتيجية", "استراتيجية طلب التبرعات وفق الإجراءات النظامية", "كتابة المراسلات الإدارية", "الاستثمار الاجتماعي", "كيف تجتاز المقابلات الشخصية بتميز", "التطوع الوطني وصناعة المبادرات", "فن التعامل مع السائح", "قيادة الفرق التطوعية", "القائد المبادر", "أساسيات الوعي المالي", "إدارة الأزمات والمخاطر", "مهارات وقائية للوطن", "مهارات التعامل مع الضغوطات", "فن التأثير والإقناع", "كيف تبدأ مشروعك", "مهارات الترافع في المحاكم", "الإبداع في حل المشكلات", "إدارة الجودة الشاملة TQM", "مسرعات الأعمال والذكاء الاصطناعي", "حوكمة القطاع غير الربحي", "المهارات الأمنية لرجال الأمن", "التحليل المالي واتخاذ القرار", "إدارة سلاسل الإمداد والتوريد", "مهارات التواصل الفعال", "التسويق الرقمي", "المساعد الإداري المحترف", "خدمة العملاء الاحترافية", "إدارة الموارد البشرية", "الأمن السيبراني", "إدارة الأزمات والكوارث", "إدارة المخاطر في المشاريع الناشئة", "إتقان التسوق الإلكتروني", "دراسة الجدوى للمشاريع الناشئة", "تصميم المبادرات والمشاريع", "صناعة القائد الملهم", "الإلقاء البارع وفن التأثير", "الاحترافية في إدارة الأعمال", "قياس الأثر المهني", "الوعي المالي والاستثمار ومكافحة الاحتيال المالي", "كيف تختار تخصصك الجامعي", "الأمن الفكري", "الجوانب القانونية لرائد الأعمال", "الملكية الفكرية", "أساسيات الحماية والأمن السيبراني", "هندسة الكلام", "الذكاء الاجتماعي", "مهارات أخصائي الحماية الاجتماعية", "أسس الابتكار", "تطبيق معايير الجودة", "المبيعات والتسويق وخدمة العملاء", "بناء رحلة العميل", "كن خبيرًا", "بناء الولاء", "السلامة والصحة المهنية", "تدريب المدربين"]
+
 SERVICES_TABS = [("all", "جميع الخدمات"), ("training", "البرامج التدريبية"), ("kits", "تصميم الحقائب"), ("consulting", "الاستشارات المؤسسية")]
 tabs_html = "\n".join(
     f'        <button class="tab" type="button" role="tab" data-filter="{k}" aria-selected="{"true" if k == "all" else "false"}">{v}</button>'
@@ -459,6 +471,8 @@ def service_detail(sid):
         </article>"""
 
 
+courses_lis = "\n".join(f"      <li>{c}</li>" for c in COURSES)
+
 SERVICES = f"""{page_head("الخدمات والبرامج", "الخدمات والبرامج", "برامج تدريبية متخصصة وحقائب احترافية، تُنفَّذ حضورياً وميدانياً وفق احتياج كل جهة.")}
 
     <div class="tabs" role="tablist" aria-label="تصفية الخدمات" data-scope="services">
@@ -476,45 +490,57 @@ SERVICES = f"""{page_head("الخدمات والبرامج", "الخدمات و�
 {service_detail("kits")}
       </div>
     </section>
+
+    <h2 class="section-title" id="courses">دورات عدي التدريبية</h2>
+    <p class="muted" style="margin:0 0 12px">قائمة الدورات كما وردت في استبيان التقييم. للتسجيل في أي دورة تواصل معنا.</p>
+    <ul class="course-list">
+{courses_lis}
+    </ul>
+    <div class="cta-row" style="margin-top:16px"><a class="btn btn-navy" href="https://t.me/Adysaid4/Adysaid4" target="_blank" rel="noopener">التسجيل في الدورات</a></div>
 """
 page("services.html", "services", "الخدمات والبرامج", "برامج تنمية الغطاء النباتي والقيادة التنفيذية، وإعداد وتصميم الحقائب التدريبية للجهات والشركات.", SERVICES)
 
 
 # ---------------------------------------------------------------- Media
-GALLERY = [
-    ("assets/img/meeting-room.jpg", "ورشة تأهيل الكوادر — بريدة", "ورشة تدريبية لتأهيل الكوادر بمشاركة متدربين من الجهات"),
-    ("assets/img/stage-speaker.jpg", "مؤتمر القيادة — الرياض", "المدرب يقدم كلمة على منصة مؤتمر القيادة"),
+EVENT_PHOTOS = [
+    ("workshop-room", "قاعة ورشة مع المدرب عدي الهمزاني"),
+    ("pmp-group", "صورة جماعية — دورة إدارة المشاريع الاحترافية PMP"),
+    ("university-lecture", "محاضرة في جامعة حائل"),
+    ("university-lecture-2", "محاضرة في جامعة حائل — القاعة"),
+    ("university-lecture-3", "محاضرة في جامعة حائل — المدرجات"),
+    ("partnerships-group", "صورة جماعية بعد دورة بناء الشراكات والتحالفات"),
+    ("presenting", "المدرب أثناء التقديم"),
+    ("hail-chamber-stage", "ملتقى المشاريع الموسمية السياحية — غرفة حائل"),
+    ("hail-chamber-screen", "شاشة غرفة حائل — ورشة الاستثمار الاجتماعي"),
+    ("social-investment-banner", "لوحة ترحيب ورشة الاستثمار الاجتماعي"),
+    ("hr-workshop-kit", "حقيبة ورشة الموارد البشرية"),
+    ("jood-award-ceremony", "تكريم جمعية جود حائل في اليوم العالمي للتطوع 2025"),
+    ("eid-greeting", "تهنئة عيد الأضحى المبارك 1447"),
+    ("telegram-qr", "رمز QR لقناة التيليجرام"),
+]
+PHOTO_POSTS = [
+    ("social-investment-post", "منشور X: دورة «الاستثمار الاجتماعي» مع وزارة الموارد البشرية وغرفة حائل", "https://x.com/adyhmzany/status/1999235317304283319"),
+    ("jood-award-post", "منشور: تكريم جمعية جود حائل في اليوم العالمي للتطوع 2025", "https://x.com/Aenalhagegah"),
+    ("jood-award-news", "خبر: تكريم جمعية جود حائل بحضور أمير المنطقة", "https://x.com/Aenalhagegah"),
 ]
 gallery_html = "\n".join(
-    f"""      <figure>
-        <button class="thumb" type="button" data-lightbox="{src}" data-caption="{cap}" data-alt="{alt}" aria-label="تكبير: {cap}">
-          <img src="{src}" alt="{alt}" width="1376" height="768" loading="lazy">
+    f"""      <figure class="ev-fig">
+        <button class="thumb" type="button" data-lightbox="assets/img/events/{name}.jpg" data-caption="{cap}" data-alt="{cap}" aria-label="تكبير: {cap}">
+          <img src="assets/img/events/{name}.jpg" alt="{cap}" loading="lazy">
         </button>
         <figcaption>{cap}</figcaption>
       </figure>"""
-    for src, cap, alt in GALLERY
+    for name, cap in EVENT_PHOTOS
+)
+posts_html = "\n".join(
+    f"""      <a class="card post-card" href="{url}" target="_blank" rel="noopener">
+        <img src="assets/img/events/{name}.jpg" alt="{cap}" loading="lazy">
+        <div><strong>{cap}</strong><span>فتح المنشور ←</span></div>
+      </a>"""
+    for name, cap, url in PHOTO_POSTS
 )
 
-MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "مقتطفات من كلمات المدرب وورش العمل والفعاليات الميدانية.")}
-
-    <h2 class="section-title">الفيديو</h2>
-    <section class="split">
-      <div class="card" style="padding:12px">
-        <div class="video-stage" data-src="" data-poster="assets/img/stage-speaker.jpg">
-          <img class="poster" src="assets/img/stage-speaker.jpg" alt="المدرب عدي الهمزاني يقدم كلمة على المسرح" width="1000" height="667">
-          <button class="play-overlay" type="button" aria-label="تشغيل الفيديو: كلمة المدرب في ملتقى التطوير المهني">
-            <span class="play-btn" aria-hidden="true"></span>
-          </button>
-        </div>
-        <h3 style="margin:12px 4px 2px;font-size:18px">كلمة المدرب في ملتقى التطوير المهني</h3>
-        <p class="video-note" aria-live="polite"></p>
-      </div>
-      <div class="pl-list">
-        <div class="card pl-item" style="margin-bottom:12px"><h3 style="font-size:17px">كلمة ملتقى التطوير المهني — الرياض <small class="muted">(04:20)</small></h3></div>
-        <div class="card pl-item" style="margin-bottom:12px"><h3 style="font-size:17px">مقتطفات ورشة القيادة التنفيذية — القصيم <small class="muted">(02:45)</small></h3></div>
-        <div class="card pl-item"><h3 style="font-size:17px">لقاء تعريفي عن الحقائب التخصصية <small class="muted">(06:10)</small></h3></div>
-      </div>
-    </section>
+MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "صور من الورش والفعاليات، ومنشوراتي وفيديوهاتي على يوتيوب وX وتيليجرام.")}
 
     <h2 class="section-title">فيديوهات على يوتيوب</h2>
     <section class="yt-list">
@@ -522,108 +548,119 @@ MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "مقت�
       <a class="card yt-item" href="https://youtu.be/A-2FyJjQt3Y" target="_blank" rel="noopener"><strong>مشاركة أبناء الوطن لإنجاح الحملة الوطنية للحرب على المخدرات</strong><small>3:08</small><span>مشاهدة على يوتيوب ←</span></a>
     </section>
 
-    <h2 class="section-title">معرض الصور والفعاليات الميدانية</h2>
-    <section class="gallery">
+    <h2 class="section-title">منشورات ومشاركات</h2>
+    <section class="posts-grid">
+{posts_html}
+    </section>
+
+    <h2 class="section-title">معرض الصور</h2>
+    <section class="gallery ev-gallery">
 {gallery_html}
-      <figure>
-        <div class="soon">{icon("camera", "icon-sm")}<span>المزيد من الصور قريباً</span></div>
-        <figcaption>برنامج الغطاء النباتي الميداني</figcaption>
-      </figure>
     </section>
 """
-page("media.html", "media", "الصور والفيديو", "فيديوهات ومعرض صور لورش العمل والفعاليات والمؤتمرات التي شارك فيها المدرب عدي الهمزاني.", MEDIA)
+page("media.html", "media", "الصور والفيديو", "صور ومنشورات وفيديوهات من ورش العمل والفعاليات التي شارك فيها المدرب عدي الهمزاني.", MEDIA)
 
 
 # ---------------------------------------------------------------- Files
-FILE_ITEMS = [
-    ("cv", "file", "الملف التعريفي والسيرة الذاتية للمدرب المستشار (CV)", "نبذة مهنية شاملة والاعتمادات • 12 صفحة • 2.4 ميجابايت", "assets/files/cv-odai-alhamzani.pdf"),
-    ("guides", "book", "دليل الحقائب التدريبية والخدمات الاستشارية 2026", "يشمل 14 حقيبة تدريبية بمحاورها • 3.1 ميجابايت", "assets/files/training-catalog-2026.pdf"),
-    ("thanks", "trophy", "ملف الإنجازات وخطابات الشكر الرسمية", "توثيق الشهادات التقديرية من الجهات • 4.0 ميجابايت", "assets/files/thanks-letters.pdf"),
-]
-files_tabs = [("all", "جميع الملفات"), ("cv", "السيرة والاعتمادات"), ("guides", "أدلة الحقائب"), ("thanks", "خطابات الشكر")]
-files_tabs_html = "\n".join(
-    f'      <button class="tab" type="button" role="tab" data-filter="{k}" aria-selected="{"true" if k == "all" else "false"}">{v}</button>'
-    for k, v in files_tabs
-)
-files_html = "\n".join(
-    f"""    <article class="file-row" data-file-item data-cat="{cat}">
-      {icon(ic)}
-      <div>
-        <h3>{title}</h3>
-        <p class="meta">{meta}</p>
-      </div>
-      <div class="file-actions">
-        <a class="btn btn-navy btn-sm" href="{src}" target="_blank" rel="noopener">معاينة</a>
-        <a class="btn btn-gold btn-sm" href="{src}" download>تحميل PDF</a>
-      </div>
-    </article>"""
-    for cat, ic, title, meta, src in FILE_ITEMS
-)
+MEDIA_NOTE = ""
+FILES = f"""{page_head("مكتبة الملفات", "مكتبة الملفات", "السيرة الذاتية وأدلة الحقائب وخطابات الشكر، ستُضاف هنا بصيغة PDF فور استلامها.")}
 
-FILES = f"""{page_head("مكتبة الملفات", "مكتبة الملفات", "السيرة الذاتية وأدلة الحقائب وخطابات الشكر، للمعاينة أو التحميل بصيغة PDF.")}
-
-    <div class="tabs" role="tablist" aria-label="تصفية الملفات" data-scope="files">
-{files_tabs_html}
-    </div>
-
-{files_html}
-    <p class="empty" data-empty="files" hidden>لا توجد ملفات في هذا التصنيف حالياً.</p>
-"""
-page("files.html", "files", "مكتبة الملفات", "تحميل السيرة الذاتية وأدلة الحقائب التدريبية وخطابات الشكر بصيغة PDF.", FILES)
-
-
-# ---------------------------------------------------------------- Evaluations
-EVAL = f"""{page_head("تقييم العملاء", "تقييم العملاء للمدرب والدورات", "رأيك يصنع الفرق — شاركنا تقييمك لنواصل تطوير برامجنا وخدماتنا.")}
-
-    <section class="split">
-      <form class="card form" data-form="evaluation" novalidate>
-        <h2 style="font-size:22px">قيّم المدرب والدورة التي حضرتها</h2>
-        <div class="field">
-          <label for="client_name">الاسم الكامل (اختياري) والجهة</label>
-          <input id="client_name" name="client_name" type="text" maxlength="120" autocomplete="name" placeholder="مثال: أحمد السالم — جهة العمل">
-        </div>
-        <div class="field">
-          <label for="course">الدورة التي حضرتها</label>
-          <select id="course" name="course" required>
-            <option value="" disabled selected>اختر الدورة</option>
-            <option value="plant">تنمية الغطاء النباتي</option>
-            <option value="leadership">القيادة التنفيذية وبناء الفرق</option>
-            <option value="kits">إعداد وتصميم الحقائب</option>
-            <option value="other">دورة أخرى</option>
-          </select>
-        </div>
-{stars_field("1. أسلوب المدرب وإلمامه العلمي", "instructor_rating", "r1")}
-{stars_field("2. محتوى الدورة وفائدتها العملية", "content_rating", "r2")}
-        <div class="field">
-          <label for="comment">رأيك وتجربتك مع المدرب والدورة <span class="hint">(اختياري)</span></label>
-          <textarea id="comment" name="comment" maxlength="1000" placeholder="اكتب رأيك وتجربتك مع المدرب والدورة..."></textarea>
-        </div>
-        <p class="hint" style="margin:0">يُراجع المدرب التقييم قبل نشره للعامة.</p>
-        <div class="form-msg" hidden></div>
-        <div><button class="btn btn-gold" type="submit" data-label="إرسال التقييم">إرسال التقييم</button></div>
-      </form>
-
-      <div>
-        <div class="card" style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <div>
-            <p class="muted" style="margin:0">متوسط الرضا العام</p>
-            <div class="rating-big" dir="ltr" data-count="4.9" data-decimals="1" data-suffix=" / 5" aria-label="4.9 من 5">4.9 / 5</div>
-            <div class="stars-ro" aria-hidden="true">★★★★★</div>
-          </div>
-          <p class="muted" style="margin:0">بناءً على 640 تقييماً موثقاً.</p>
-        </div>
-        <figure class="card review-quote" style="margin:0 0 16px">
-          <blockquote style="margin:0">"دورة تطبيقية ثرية، وأسلوب عدي في التبسيط وإشراك المتدربين ممتاز."</blockquote>
-          <footer>أحمد السالم (الغطاء النباتي)</footer>
-        </figure>
-        <figure class="card review-quote" style="margin:0">
-          <blockquote style="margin:0">"استفدنا كثيراً من المحاور العملية ودراسة الحالات الواقعية."</blockquote>
-          <footer>سارة القحطاني (القيادة التنفيذية)</footer>
-        </figure>
-      </div>
+    <section class="card" style="text-align:center;padding:32px">
+      <h2 style="font-size:22px">الملفات قيد الإعداد</h2>
+      <p class="muted">السيرة الذاتية وأدلة الحقائب وخطابات الشكر لم تُرفع بعد إلى الموقع. للحصول عليها الآن تواصل معنا.</p>
+      <div class="cta-row" style="justify-content:center"><a class="btn btn-navy" href="contact.html">طلب الملفات</a></div>
     </section>
 """
-page("evaluations.html", "evaluations", "تقييم العملاء", "شارك تقييمك للمدرب عدي الهمزاني ولبرامجه التدريبية، وتابع آراء العملاء الموثقة.", EVAL)
+page("files.html", "files", "مكتبة الملفات", "مكتبة الملفات الخاصة بالمدرب عدي الهمزاني، ستُضاف قريباً.", FILES)
+
+
+# ---------------------------------------------------------------- Evaluations (surveys)
+COURSES = ["أخصائي صحة وسلامة مهنية", "إدارة الفعاليات", "إدارة المشاريع الاحترافية PMP", "بناء الشراكات والتحالفات الاستراتيجية", "استراتيجية طلب التبرعات وفق الإجراءات النظامية", "كتابة المراسلات الإدارية", "الاستثمار الاجتماعي", "كيف تجتاز المقابلات الشخصية بتميز", "التطوع الوطني وصناعة المبادرات", "فن التعامل مع السائح", "قيادة الفرق التطوعية", "القائد المبادر", "أساسيات الوعي المالي", "إدارة الأزمات والمخاطر", "مهارات وقائية للوطن", "مهارات التعامل مع الضغوطات", "فن التأثير والإقناع", "كيف تبدأ مشروعك", "مهارات الترافع في المحاكم", "الإبداع في حل المشكلات", "إدارة الجودة الشاملة TQM", "مسرعات الأعمال والذكاء الاصطناعي", "حوكمة القطاع غير الربحي", "المهارات الأمنية لرجال الأمن", "التحليل المالي واتخاذ القرار", "إدارة سلاسل الإمداد والتوريد", "مهارات التواصل الفعال", "التسويق الرقمي", "المساعد الإداري المحترف", "خدمة العملاء الاحترافية", "إدارة الموارد البشرية", "الأمن السيبراني", "إدارة الأزمات والكوارث", "إدارة المخاطر في المشاريع الناشئة", "إتقان التسوق الإلكتروني", "دراسة الجدوى للمشاريع الناشئة", "تصميم المبادرات والمشاريع", "صناعة القائد الملهم", "الإلقاء البارع وفن التأثير", "الاحترافية في إدارة الأعمال", "قياس الأثر المهني", "الوعي المالي والاستثمار ومكافحة الاحتيال المالي", "كيف تختار تخصصك الجامعي", "الأمن الفكري", "الجوانب القانونية لرائد الأعمال", "الملكية الفكرية", "أساسيات الحماية والأمن السيبراني", "هندسة الكلام", "الذكاء الاجتماعي", "مهارات أخصائي الحماية الاجتماعية", "أسس الابتكار", "تطبيق معايير الجودة", "المبيعات والتسويق وخدمة العملاء", "بناء رحلة العميل", "كن خبيرًا", "بناء الولاء", "السلامة والصحة المهنية", "تدريب المدربين"]
+
+
+def sel(name, label, options, required=False, placeholder="اختر"):
+    req = " required" if required else ""
+    opts = "".join(f'<option value="{o}">{o}</option>' for o in options)
+    hint = "" if required else ' <span class="hint">(اختياري)</span>'
+    return f"""        <div class="field">
+          <label for="{name}">{label}{hint}</label>
+          <select id="{name}" name="{name}"{req}>
+            <option value="" disabled selected>{placeholder}</option>
+            {opts}
+          </select>
+        </div>"""
+
+
+def txt(name, label, long=False, required=False, maxlen=500):
+    hint = "" if required else ' <span class="hint">(اختياري)</span>'
+    if long:
+        return f"""        <div class="field">
+          <label for="{name}">{label}{hint}</label>
+          <textarea id="{name}" name="{name}" maxlength="{maxlen}"></textarea>
+        </div>"""
+    req = " required" if required else ""
+    return f"""        <div class="field">
+          <label for="{name}">{label}{hint}</label>
+          <input id="{name}" name="{name}" type="text" maxlength="120"{req}>
+        </div>"""
+
+
+LEVEL5 = ["ممتازة", "جيد جدًا", "جيد", "متوسط", "ضعيف"]
+COURSE_SURVEY = f"""      <form class="card form survey" data-form="course_survey" novalidate>
+        <h2 style="font-size:22px">استبانة تقييم الدورة والمدرب</h2>
+        <p class="muted" style="margin:0 0 8px">الحقول المعلَّمة بنجمة إجبارية. قسم القاعة اختياري لمن تدرّب عن بُعد.</p>
+{txt("client_name", "الاسم")}
+{sel("course", "اسم الدورة *", COURSES, required=True, placeholder="اختر الدورة")}
+        <h3 class="sub-title">تقييم المحتوى</h3>
+{sel("goals", "هل كانت أهداف الدورة واضحة ومحددة؟ *", ["نعم، واضحة جدًا", "إلى حد ما", "لا، غير واضح"], required=True)}
+{sel("benefit", "مدى استفادتك من المعلومات والمهارات *", ["استفدت كثيرًا", "استفدت بشكل جيد", "استفدت قليلًا", "لم أستفد"], required=True)}
+{sel("content_quality", "كيف تقيّم جودة محتوى الدورة؟ *", ["ممتاز", "جيد جدًا", "جيد", "متوسط", "ضعيف"], required=True)}
+        <h3 class="sub-title">تقييم القاعة التدريبية</h3>
+{sel("hall", "ما مدى كفاية التجهيزات في القاعة التدريبية؟", ["ممتازة", "جيد", "مقبولة", "ضعيف"])}
+{txt("hall_notes", "ملاحظات أو اقتراحات عن القاعة", long=True)}
+        <h3 class="sub-title">تقييم المدرب</h3>
+{sel("coverage", "ما مدى تغطية المدرب للدورة؟ *", LEVEL5, required=True)}
+{sel("delivery", "ما مدى فعالية المدرب في إيصال المعلومة؟ *", LEVEL5, required=True)}
+{sel("responsiveness", "ما درجة تجاوب المدرب مع الأسئلة والتفاعل مع المتدربين؟ *", LEVEL5, required=True)}
+{sel("tools", "ما مدى استخدام المدرب للأدوات التدريبية والعرض التقديمي؟ *", LEVEL5, required=True)}
+{sel("punctuality", "ما مدى التزام المدرب بالوقت وتنظيم وقت التدريب؟ *", LEVEL5, required=True)}
+        <h3 class="sub-title">التقييم العام</h3>
+{sel("recommend", "هل تنصح غيرك بالتدريب معنا؟ *", ["نعم", "لا"], required=True)}
+{sel("repeat", "هل ترغب بتكرار هذه التجربة مرة أخرى؟ *", ["نعم", "لا"], required=True)}
+{txt("opinion", "رأيك بشكل عام حول التدريب", long=True)}
+{txt("recommendations", "توصيات لتحسين الأداء التدريبي", long=True)}
+{txt("future_courses", "اقتراحات لدورات مستقبلية أو مواضيع ترغب بالتدرب عليها", long=True)}
+        <div class="form-msg" hidden></div>
+        <div><button class="btn btn-gold" type="submit" data-label="إرسال الاستبانة">إرسال الاستبانة</button></div>
+      </form>"""
+
+SITE_SURVEY = f"""      <form class="card form survey" data-form="site_survey" novalidate>
+        <h2 style="font-size:22px">استبانة الموقع ومشاركة العملاء</h2>
+        <p class="muted" style="margin:0 0 8px">لكل زائر أو عميل. لا تُنشر أي مشاركة إلا بموافقتك وبعد مراجعتها.</p>
+{txt("visitor_name", "الاسم")}
+{sel("role", "ما صفتك؟ *", ["متدرب سابق", "مهتم بالتدريب", "ممثل جهة", "زائر"], required=True)}
+{sel("heard_from", "كيف عرفت عنا؟", ["منصة X", "تيليجرام", "واتساب", "يوتيوب", "توصية من شخص", "جهة أو جمعية", "أخرى"])}
+{sel("site_ease", "ما مدى سهولة استخدام الموقع؟ *", LEVEL5, required=True)}
+{sel("found", "هل وجدت ما تبحث عنه؟ *", ["نعم", "إلى حد ما", "لا"], required=True)}
+{sel("course_info", "ما مدى وضوح معلومات الدورات وطريقة التسجيل؟ *", LEVEL5, required=True)}
+{sel("reply_speed", "كيف تقيّم سرعة الرد والتواصل معك؟ *", LEVEL5 + ["لم أتواصل"], required=True)}
+{sel("format", "ما طريقة التدريب المفضلة لديك؟", ["حضوري", "عن بعد", "كلاهما"])}
+{sel("overall", "تقييمك العام لتجربتك معنا (من 1 إلى 5) *", ["1", "2", "3", "4", "5"], required=True)}
+{txt("improve", "ما الذي تقترح تحسينه؟", long=True)}
+{txt("testimony", "شاركنا رأيك أو تجربتك", long=True)}
+{sel("consent", "هل توافق على نشر مشاركتك في الموقع؟", ["نعم، باسمي", "نعم، بدون اسمي", "لا"])}
+        <div class="form-msg" hidden></div>
+        <div><button class="btn btn-navy" type="submit" data-label="إرسال الاستبانة">إرسال الاستبانة</button></div>
+      </form>"""
+
+EVAL = f"""{page_head("الاستبيانات", "شاركنا رأيك", "استبانتان: الأولى لتقييم الدورة والمدرب، والثانية لتقييم الموقع والخدمة. ملاحظاتك تساعدنا على التطوير.")}
+
+    <div class="survey-grid">
+{COURSE_SURVEY}
+{SITE_SURVEY}
+    </div>
+"""
+page("evaluations.html", "evaluations", "الاستبيانات", "استبانة تقييم الدورة والمدرب، واستبانة الموقع ومشاركة العملاء.", EVAL)
 
 
 # ---------------------------------------------------------------- Contact
@@ -655,11 +692,6 @@ CONTACT = f"""    <section class="ct-hero" aria-labelledby="ct-title">
       <a class="ct-ch" href="tel:+966503174572">
         <span class="ct-ch-ico ico-call" aria-hidden="true">{SVG_PHONE}</span>
         <span class="ct-ch-body"><small>اتصال مباشر</small><strong>اتصل الآن</strong><span dir="ltr">0503174572</span></span>
-        <span class="ct-ch-go" aria-hidden="true">←</span>
-      </a>
-      <a class="ct-ch" href="mailto:Adysaid@gmail.com">
-        <span class="ct-ch-ico ico-mail" aria-hidden="true">{SVG_MAIL}</span>
-        <span class="ct-ch-body"><small>البريد الرسمي</small><strong>أرسل بريداً</strong><span dir="ltr">Adysaid@gmail.com</span></span>
         <span class="ct-ch-go" aria-hidden="true">←</span>
       </a>
     </section>
@@ -706,11 +738,6 @@ CONTACT = f"""    <section class="ct-hero" aria-labelledby="ct-title">
           <a href="https://x.com/adyhmzany" target="_blank" rel="noopener"><strong>منصة X</strong><span dir="ltr">@adyhmzany</span></a>
           <a href="https://t.me/Adysaid4" target="_blank" rel="noopener"><strong>تيليجرام</strong><span dir="ltr">@Adysaid4</span></a>
           <span class="ct-follow-note">قناة يوتيوب: «عدي سعيد الهمزاني»</span>
-        </div>
-        <div class="ct-hours">
-          <span class="ct-kicker">ساعات العمل</span>
-          <strong class="ct-days">الأحد إلى الخميس</strong>
-          <span class="ct-time">9 ص – 8 م</span>
         </div>
         <div class="ct-next">
           <h3>ماذا يحدث بعد الإرسال؟</h3>
