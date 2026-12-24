@@ -546,6 +546,7 @@ MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "صور 
     <section class="yt-list">
       <a class="card yt-item" href="https://youtu.be/EGMaTxNJb2Q" target="_blank" rel="noopener"><strong>جانب من مداخلة الأستاذ عدي الهمزاني للحديث عن جهود المتطوعين بمنطقة حائل</strong><span>مشاهدة على يوتيوب ←</span></a>
       <a class="card yt-item" href="https://youtu.be/A-2FyJjQt3Y" target="_blank" rel="noopener"><strong>مشاركة أبناء الوطن لإنجاح الحملة الوطنية للحرب على المخدرات</strong><small>3:08</small><span>مشاهدة على يوتيوب ←</span></a>
+      <a class="card yt-item" href="https://www.youtube.com/watch?v=_fJ4Kri_Edg" target="_blank" rel="noopener"><strong>جانب من مداخلة الأستاذ عدي الهمزاني في مبادرة تلاق</strong><span>مشاهدة على يوتيوب ←</span></a>
     </section>
 
     <h2 class="section-title">منشورات ومشاركات</h2>
