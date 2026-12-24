@@ -723,3 +723,20 @@
 .news .news-img { aspect-ratio: 4 / 5; height: auto; background: #0b1d33; }
 .news .news-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .main .yt-home { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+/* ---------- Redesign v6: شريط صور أفقي في الرئيسية ---------- */
+.main .photo-strip { margin: 12px 0 8px; }
+.main .photo-track {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px 4px 14px; scrollbar-width: thin; scrollbar-color: var(--gold-btn, #c9a24a) #e7edf6;
+  -webkit-overflow-scrolling: touch;
+}
+.main .photo-track::-webkit-scrollbar { height: 8px; }
+.main .photo-track::-webkit-scrollbar-track { background: #e7edf6; border-radius: 99px; }
+.main .photo-track::-webkit-scrollbar-thumb { background: var(--gold-btn, #c9a24a); border-radius: 99px; }
+.main .ps-item { flex: 0 0 auto; width: 260px; margin: 0; scroll-snap-align: start; }
+.main .ps-item img { width: 100%; height: 340px; object-fit: cover; border-radius: 18px; display: block; box-shadow: 0 10px 24px rgba(11,45,85,.12); }
+.main .ps-item figcaption { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--navy, #0b2d55); line-height: 1.6; }
+.main .ps-hint { margin: 0; font-size: 13px; color: var(--muted, #5b6b82); font-weight: 700; }
+@media (min-width: 900px) { .main .ps-item { width: 300px; } .main .ps-item img { height: 380px; } }
+@media (max-width: 899px) { .main .survey .btn[type="submit"] { margin-bottom: 96px; } }
