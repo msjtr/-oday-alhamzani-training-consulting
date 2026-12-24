@@ -178,7 +178,7 @@ NEWS = [
 ]
 NEWS_HOME = "\n".join(
     f"""      <article class="news-card">
-        <a class="news-img" href="media.html#news"><img src="assets/img/events/{name}.jpg" alt="{title}" loading="lazy"></a>
+        <a class="news-img" href="{url}" target="_blank" rel="noopener" aria-label="فتح المنشور على X"><img src="assets/img/events/{name}.jpg" alt="{title}" loading="lazy"></a>
         <div class="news-body">
           <span class="news-tag">{tag}</span>
           <h3>{title}</h3>
@@ -233,6 +233,17 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
     </div>
     <section class="news" id="news" aria-label="آخر المستجدات">
 {NEWS_HOME}
+    </section>
+
+    <div class="hv-head">
+      <div>
+        <span class="hv-kicker">فيديوهات</span>
+        <h2 class="section-title">من قناتي على يوتيوب</h2>
+      </div>
+      <a class="hv-more" href="media.html">كل الفيديوهات ←</a>
+    </div>
+    <section class="yt-embeds yt-home" aria-label="فيديوهات يوتيوب">
+{YT_HTML}
     </section>
 
     <div class="hv-head">
