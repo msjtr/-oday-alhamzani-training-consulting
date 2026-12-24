@@ -111,13 +111,12 @@ def shell(active, page_title, body):
       <span>© 2026 جميع الحقوق محفوظة</span>
     </div>
     <nav class="footer-social" aria-label="حسابات عدي الهمزاني">
-      <a href="https://x.com/adyhmzany" target="_blank" rel="noopener">منصة X</a>
-      <a href="https://t.me/Adysaid4" target="_blank" rel="noopener">تيليجرام</a>
-      <span>يوتيوب: قناة «عدي سعيد الهمزاني»</span>
+      <a class="soc-chip" href="https://x.com/adyhmzany" target="_blank" rel="noopener"><span class="soc-ico">X</span>منصة X</a>
+      <a class="soc-chip" href="https://t.me/Adysaid4" target="_blank" rel="noopener"><span class="soc-ico">TG</span>تيليجرام</a>
+      <a class="soc-chip" href="https://www.youtube.com/channel/UCNLAtv4GLw_fgfK8kRBd4ZQ" target="_blank" rel="noopener"><span class="soc-ico">▶</span>يوتيوب</a>
     </nav>
     <div class="footer-dev">
-      <span>تصميم وتطوير وتشغيل</span>
-      <a href="#" data-terra-link>منصة تيرا للخدمات المتكاملة</a>
+      <span>تصميم وتطوير وتشغيل: منصة تيرا للخدمات المتكاملة</span>
     </div>
   </footer>
 </main>
@@ -167,6 +166,35 @@ def stars_field(label, name, hint_id):
 
 
 # ---------------------------------------------------------------- Home
+YOUTUBE = [
+    ("EGMaTxNJb2Q", "جانب من مداخلة الأستاذ عدي الهمزاني للحديث عن جهود المتطوعين بمنطقة حائل"),
+    ("A-2FyJjQt3Y", "مشاركة أبناء الوطن لإنجاح الحملة الوطنية للحرب على المخدرات"),
+    ("_fJ4Kri_Edg", "جانب من مداخلة الأستاذ عدي الهمزاني في مبادرة تلاق"),
+]
+NEWS = [
+    ("social-investment-post", "دورة «الاستثمار الاجتماعي» مع وزارة الموارد البشرية وغرفة حائل", "منشور على X", "https://x.com/adyhmzany/status/1999235317304283319"),
+    ("jood-award-news", "تكريم جمعية جود حائل بحضور أمير المنطقة", "خبر", "https://x.com/Aenalhagegah"),
+    ("jood-award-post", "تكريم جمعية جود حائل في اليوم العالمي للتطوع 2025", "منشور", "https://x.com/Aenalhagegah"),
+]
+NEWS_HOME = "\n".join(
+    f"""      <article class="news-card">
+        <a class="news-img" href="media.html#news"><img src="assets/img/events/{name}.jpg" alt="{title}" loading="lazy"></a>
+        <div class="news-body">
+          <span class="news-tag">{tag}</span>
+          <h3>{title}</h3>
+          <a class="news-go" href="{url}" target="_blank" rel="noopener">اقرأ المنشور على X ←</a>
+        </div>
+      </article>"""
+    for name, title, tag, url in NEWS
+)
+YT_HTML = "\n".join(
+    f"""      <figure class="yt-card">
+        <div class="yt-frame"><iframe src="https://www.youtube.com/embed/{vid}" title="{title}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <figcaption>{title}</figcaption>
+      </figure>"""
+    for vid, title in YOUTUBE
+)
+
 HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
       <div class="hero-text">
         <span class="eyebrow">مدرب معتمد ومستشار</span>
@@ -203,25 +231,8 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
       </div>
       <a class="hv-more" href="media.html">كل المنشورات ←</a>
     </div>
-    <section class="news" aria-label="آخر المستجدات">
-      <a class="news-card news-feature" href="https://x.com/humanhail1/status/2105939030609166756" target="_blank" rel="noopener">
-        <span class="news-tag">أكتوبر 2026</span>
-        <h3>تكريم 60 مدرباً أتموا دورة تدريب المدربين TOT بقيادة عدي</h3>
-        <p>جمعية حائل للتنمية البشرية.</p>
-        <span class="news-go">رابط المنشور ←</span>
-      </a>
-      <a class="news-card" href="https://x.com/adyhmzany/status/2121186065109135727" target="_blank" rel="noopener">
-        <span class="news-tag">نوفمبر 2026</span>
-        <h3>لقاء «ما لا تقوله الكتب» ضمن برنامج كنز الحكمة</h3>
-        <p>جمعية اعتبار.</p>
-        <span class="news-go">رابط المنشور ←</span>
-      </a>
-      <a class="news-card" href="https://x.com/nashatt23/status/2049068578511405215" target="_blank" rel="noopener">
-        <span class="news-tag">أبريل 2026</span>
-        <h3>ورشة الصحة والسلامة المهنية</h3>
-        <p>جمعية نشاط.</p>
-        <span class="news-go">رابط المنشور ←</span>
-      </a>
+    <section class="news" id="news" aria-label="آخر المستجدات">
+{NEWS_HOME}
     </section>
 
     <div class="hv-head">
@@ -517,6 +528,11 @@ EVENT_PHOTOS = [
     ("jood-award-ceremony", "تكريم جمعية جود حائل في اليوم العالمي للتطوع 2025"),
     ("eid-greeting", "تهنئة عيد الأضحى المبارك 1447"),
     ("telegram-qr", "رمز QR لقناة التيليجرام"),
+    ("portrait-ghutra", "المدرب عدي الهمزاني — بالغترة"),
+    ("portrait-shmagh", "المدرب عدي الهمزاني — بالشماغ"),
+    ("social-investment-post", "منشور: دورة الاستثمار الاجتماعي مع وزارة الموارد البشرية وغرفة حائل"),
+    ("jood-award-post", "منشور: تكريم جمعية جود حائل في اليوم العالمي للتطوع 2025"),
+    ("jood-award-news", "خبر: تكريم جمعية جود حائل بحضور أمير المنطقة"),
 ]
 PHOTO_POSTS = [
     ("social-investment-post", "منشور X: دورة «الاستثمار الاجتماعي» مع وزارة الموارد البشرية وغرفة حائل", "https://x.com/adyhmzany/status/1999235317304283319"),
@@ -542,16 +558,14 @@ posts_html = "\n".join(
 
 MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "صور من الورش والفعاليات، ومنشوراتي وفيديوهاتي على يوتيوب وX وتيليجرام.")}
 
-    <h2 class="section-title">فيديوهات على يوتيوب</h2>
-    <section class="yt-list">
-      <a class="card yt-item" href="https://youtu.be/EGMaTxNJb2Q" target="_blank" rel="noopener"><strong>جانب من مداخلة الأستاذ عدي الهمزاني للحديث عن جهود المتطوعين بمنطقة حائل</strong><span>مشاهدة على يوتيوب ←</span></a>
-      <a class="card yt-item" href="https://youtu.be/A-2FyJjQt3Y" target="_blank" rel="noopener"><strong>مشاركة أبناء الوطن لإنجاح الحملة الوطنية للحرب على المخدرات</strong><small>3:08</small><span>مشاهدة على يوتيوب ←</span></a>
-      <a class="card yt-item" href="https://www.youtube.com/watch?v=_fJ4Kri_Edg" target="_blank" rel="noopener"><strong>جانب من مداخلة الأستاذ عدي الهمزاني في مبادرة تلاق</strong><span>مشاهدة على يوتيوب ←</span></a>
+    <h2 class="section-title">فيديوهات</h2>
+    <section class="yt-embeds" aria-label="فيديوهات يوتيوب">
+{YT_HTML}
     </section>
 
-    <h2 class="section-title">منشورات ومشاركات</h2>
-    <section class="posts-grid">
-{posts_html}
+    <h2 class="section-title" id="news">منشورات وأخبار</h2>
+    <section class="news news-page" aria-label="المنشورات والأخبار">
+{NEWS_HOME}
     </section>
 
     <h2 class="section-title">معرض الصور</h2>
