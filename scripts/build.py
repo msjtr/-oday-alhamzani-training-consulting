@@ -128,6 +128,7 @@ def shell(active, page_title, body):
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/motion.js"></script>
+<script src="assets/js/carousel.js"></script>
 </body>
 </html>
 """
@@ -231,7 +232,7 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
       </div>
       <a class="hv-more" href="media.html">كل المنشورات ←</a>
     </div>
-    <section class="news" id="news" aria-label="آخر المستجدات">
+    <section class="news car" id="news" data-carousel aria-label="آخر المستجدات">
 {NEWS_HOME}
     </section>
 
@@ -242,7 +243,7 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
       </div>
       <a class="hv-more" href="media.html">كل الفيديوهات ←</a>
     </div>
-    <section class="yt-embeds yt-home" aria-label="فيديوهات يوتيوب">
+    <section class="yt-embeds yt-home car" data-carousel aria-label="فيديوهات يوتيوب">
 {YT_HTML}
     </section>
 
@@ -254,7 +255,7 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
       <a class="hv-more" href="media.html">المعرض الكامل ←</a>
     </div>
     <section class="photo-strip" aria-label="صور من الميدان">
-      <div class="photo-track">
+      <div class="photo-track" data-carousel>
         <figure class="ps-item">
           <img src="assets/img/events/presenting.jpg" alt="المدرب أثناء التقديم" loading="lazy">
           <figcaption>المدرب أثناء التقديم</figcaption>
@@ -589,12 +590,12 @@ posts_html = "\n".join(
 MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "صور من الورش والفعاليات، ومنشوراتي وفيديوهاتي على يوتيوب وX وتيليجرام.")}
 
     <h2 class="section-title">فيديوهات</h2>
-    <section class="yt-embeds" aria-label="فيديوهات يوتيوب">
+    <section class="yt-embeds car" data-carousel aria-label="فيديوهات يوتيوب">
 {YT_HTML}
     </section>
 
     <h2 class="section-title" id="news">منشورات وأخبار</h2>
-    <section class="news news-page" aria-label="المنشورات والأخبار">
+    <section class="news news-page car" data-carousel aria-label="المنشورات والأخبار">
 {NEWS_HOME}
     </section>
 

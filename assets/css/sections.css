@@ -753,3 +753,30 @@
 }
 .main .yt-frame { border-radius: 0; }
 @media (min-width: 900px) { .main .yt-home, .main .yt-embeds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Redesign v8: شرائح أفقية تتحرك تلقائياً مع مسار تحتها ---------- */
+.main .car {
+  display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 6px 4px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  grid-template-columns: none;
+}
+.main .car::-webkit-scrollbar { display: none; }
+.main .car > * { flex: 0 0 auto; scroll-snap-align: start; margin: 0; }
+.main .news.car > .news-card { width: 300px; }
+.main .yt-embeds.car > .yt-card { width: 340px; }
+.main .photo-track > .ps-item { width: 340px; }
+@media (min-width: 900px) {
+  .main .news.car > .news-card { width: 340px; }
+  .main .yt-embeds.car > .yt-card { width: 380px; }
+  .main .photo-track > .ps-item { width: 420px; }
+}
+.main .car-bar {
+  position: relative; height: 4px; margin: 6px 4px 0; border-radius: 99px; background: #dfe7f2; overflow: hidden;
+}
+.main .car-bar span {
+  position: absolute; top: 0; bottom: 0; border-radius: 99px;
+  background: linear-gradient(90deg, var(--gold-btn, #c9a24a), var(--navy, #0b2d55));
+  transition: width .3s ease, inset-inline-start .3s ease;
+}
+.main .photo-track { padding-bottom: 4px; }
+.main .ps-hint { margin-top: 2px; }
