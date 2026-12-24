@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بوابة الدخول | عدي الهمزاني للتدريب والتطوير</title>
+<meta name="description" content="بوابة الدخول للموظفين والمشرفين والمتدربين، مع استعادة كلمة المرور وإنشاء حساب جديد.">
+<meta name="theme-color" content="#0b2d55">
+<meta property="og:title" content="بوابة الدخول | عدي بن سعيد الهمزاني — مدرب ومستشار">
+<meta property="og:description" content="بوابة الدخول للموظفين والمشرفين والمتدربين، مع استعادة كلمة المرور وإنشاء حساب جديد.">
+<meta property="og:image" content="assets/logo/logo-480.png">
+<meta property="og:locale" content="ar_SA">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-panel l"></div>
+  <div class="splash-panel r"></div>
+  <div class="splash-inner">
+    <img class="splash-logo" src="assets/logo/logo.png" alt="" width="953" height="452">
+    <span class="splash-line"></span>
+    <span class="splash-hi">أهلاً بك</span>
+  </div>
+</div>
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+<header class="topbar">
+  <a href="index.html" aria-label="الرئيسية"><img src="assets/logo/logo-240.png" alt="عدي الهمزاني للتدريب والتطوير" width="240" height="114"></a>
+  <button class="menu-btn" type="button" aria-controls="drawer" aria-expanded="false" aria-label="فتح القائمة"><span class="bars" aria-hidden="true"></span>القائمة</button>
+</header>
+<div class="scrim" aria-hidden="true"></div>
+
+<aside class="sidebar" id="drawer" aria-label="القائمة الرئيسية">
+  <div class="drawer-head"><button class="drawer-close" type="button">إغلاق ✕</button></div>
+  <a class="brand" href="index.html"><img src="assets/logo/logo-240.png" alt="عدي الهمزاني للتدريب والتطوير" width="240" height="114"></a>
+  <nav aria-label="التنقل الرئيسي">
+    <ul class="nav-list">
+        <li style="--i:0"><a href="index.html"><img class="icon-sm" src="assets/icons/home.png" alt="" width="240" height="240" loading="lazy"><span>الرئيسية</span></a></li>
+        <li style="--i:1"><a href="about.html"><img class="icon-sm" src="assets/icons/target.png" alt="" width="240" height="240" loading="lazy"><span>من نحن</span></a></li>
+        <li style="--i:2"><a href="services.html"><img class="icon-sm" src="assets/icons/book.png" alt="" width="240" height="240" loading="lazy"><span>الخدمات والبرامج</span></a></li>
+        <li style="--i:3"><a href="media.html"><img class="icon-sm" src="assets/icons/play.png" alt="" width="240" height="240" loading="lazy"><span>الصور والفيديو</span></a></li>
+        <li style="--i:4"><a href="files.html"><img class="icon-sm" src="assets/icons/file.png" alt="" width="240" height="240" loading="lazy"><span>مكتبة الملفات</span></a></li>
+        <li style="--i:5"><a href="evaluations.html"><img class="icon-sm" src="assets/icons/star.png" alt="" width="240" height="240" loading="lazy"><span>تقييم العملاء</span></a></li>
+        <li style="--i:6"><a href="contact.html"><img class="icon-sm" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy"><span>مركز التواصل</span></a></li>
+    </ul>
+  </nav>
+</aside>
+
+<main id="main" class="main">
+  <div class="container">
+    <header class="pg-hero">
+      <div class="pg-hero-text">
+        <span class="eyebrow">بوابة الدخول</span>
+        <h1>مرحباً بك في البوابة</h1>
+        <p>بوابة واحدة للموظفين والمشرفين والمتدربين. اختر نوع حسابك ثم سجّل الدخول.</p>
+      </div>
+      <span class="pg-hero-mark" aria-hidden="true"><img src="assets/logo/emblem-192.png" alt="" width="192" height="192"></span>
+    </header>
+
+    <section class="auth-wrap">
+      <div class="card auth-card">
+        <div class="role-tabs" role="tablist" aria-label="نوع الحساب">
+          <button type="button" role="tab" aria-selected="true" data-role="staff">موظف</button>
+          <button type="button" role="tab" aria-selected="false" data-role="supervisor">مشرف</button>
+          <button type="button" role="tab" aria-selected="false" data-role="trainee">متدرب</button>
+        </div>
+
+        <div class="auth-panel" data-panel="login">
+          <h2 class="auth-title">تسجيل الدخول</h2>
+          <form class="auth-form" id="login-form" novalidate>
+            <div class="field"><label for="l-email">البريد الإلكتروني أو رقم الهوية</label><input id="l-email" name="id" type="text" autocomplete="username" required></div>
+            <div class="field"><label for="l-pass">كلمة المرور</label><input id="l-pass" name="password" type="password" autocomplete="current-password" required></div>
+            <button class="btn btn-gold" type="submit">دخول</button>
+          </form>
+          <div class="auth-links">
+            <button type="button" class="link-btn" data-go="reset">نسيت كلمة المرور؟</button>
+            <button type="button" class="link-btn" data-go="signup">إنشاء حساب جديد</button>
+          </div>
+        </div>
+
+        <div class="auth-panel" data-panel="signup" hidden>
+          <h2 class="auth-title">إنشاء حساب جديد</h2>
+          <form class="auth-form" id="signup-form" novalidate>
+            <div class="field"><label for="s-name">الاسم الكامل</label><input id="s-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="s-email">البريد الإلكتروني</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="s-phone">رقم الجوال</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="s-pass">كلمة المرور</label><input id="s-pass" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
+            <button class="btn btn-gold" type="submit">إنشاء الحساب</button>
+          </form>
+          <div class="auth-links"><button type="button" class="link-btn" data-go="login">لدي حساب، تسجيل الدخول</button></div>
+        </div>
+
+        <div class="auth-panel" data-panel="reset" hidden>
+          <h2 class="auth-title">استعادة كلمة المرور</h2>
+          <p class="muted">أدخل بريدك الإلكتروني المسجل، وسنرسل لك رابطاً لإعادة التعيين.</p>
+          <form class="auth-form" id="reset-form" novalidate>
+            <div class="field"><label for="r-email">البريد الإلكتروني</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+            <button class="btn btn-gold" type="submit">إرسال رابط الاستعادة</button>
+          </form>
+          <div class="auth-links"><button type="button" class="link-btn" data-go="login">العودة لتسجيل الدخول</button></div>
+        </div>
+
+        <p class="form-msg auth-msg" id="auth-msg" role="status" hidden></p>
+      </div>
+      <p class="auth-note">الإصدار 1.1.0 · خدمة الحسابات قيد الربط، وستُفعَّل الدخول الفعلي عند تحديد مزود الحسابات.</p>
+    </section>
+
+<script>
+(function () {
+  var role = "staff";
+  var msg = document.getElementById("auth-msg");
+  function show(text) { msg.textContent = text; msg.hidden = false; }
+  function panel(name) {
+    document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== name; });
+    msg.hidden = true;
+  }
+  document.querySelectorAll("[data-role]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      role = b.getAttribute("data-role");
+      document.querySelectorAll("[data-role]").forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
+    });
+  });
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { panel(b.getAttribute("data-go")); });
+  });
+  var names = { staff: "الموظف", supervisor: "المشرف", trainee: "المتدرب" };
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { this.reportValidity(); return; }
+    show("خدمة الحسابات لم تُربط بعد. لا يمكن دخول " + names[role] + " حتى يتم ربطها.");
+  });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { this.reportValidity(); return; }
+    show("تم استلام طلب إنشاء الحساب. خدمة الحسابات لم تُربط بعد، وسنخبرك عند تفعيلها.");
+  });
+  document.getElementById("reset-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { this.reportValidity(); return; }
+    show("تم استلام طلب الاستعادة. خدمة الحسابات لم تُربط بعد، ولن يُرسل بريد حتى تُفعَّل.");
+  });
+})();
+</script>
+
+  </div>
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <strong>عدي الهمزاني للتدريب والتطوير</strong>
+      <span>© 2026 جميع الحقوق محفوظة</span>
+    </div>
+    <nav class="footer-social" aria-label="حسابات عدي الهمزاني">
+      <a class="soc-chip" href="https://x.com/adyhmzany" target="_blank" rel="noopener"><span class="soc-ico">X</span>منصة X</a>
+      <a class="soc-chip" href="https://t.me/Adysaid4" target="_blank" rel="noopener"><span class="soc-ico">TG</span>تيليجرام</a>
+      <a class="soc-chip" href="https://www.youtube.com/channel/UCNLAtv4GLw_fgfK8kRBd4ZQ" target="_blank" rel="noopener"><span class="soc-ico">▶</span>يوتيوب</a>
+    </nav>
+    <div class="footer-dev">
+      <span>تصميم وتطوير وتشغيل: منصة تيرا للخدمات المتكاملة</span>
+    </div>
+    <div class="footer-version">
+      <span>الإصدار 1.1.0</span>
+      <a href="login.html">بوابة الدخول</a>
+    </div>
+  </footer>
+</main>
+
+<nav class="bottomnav" aria-label="التنقل السريع">
+  <a href="index.html"><img src="assets/icons/home.png" alt="" width="24" height="24">الرئيسية</a>
+  <a href="services.html"><img src="assets/icons/book.png" alt="" width="24" height="24">البرامج</a>
+  <a href="evaluations.html"><img src="assets/icons/star.png" alt="" width="24" height="24">التقييم</a>
+  <a href="contact.html"><img src="assets/icons/chat.png" alt="" width="24" height="24">تواصل</a>
+</nav>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/carousel.js"></script>
+</body>
+</html>
