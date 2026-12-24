@@ -835,3 +835,23 @@
 .main .auth-split { margin-top: 22px; }
 .main .auth-card input:invalid, .main .auth-card input:invalid:focus { box-shadow: none; border-color: var(--line, #dbe4f0); }
 .main .auth-card input:user-invalid { border-color: #c2412d; box-shadow: 0 0 0 3px rgba(194,65,45,.15); }
+
+/* ---------- Redesign v13: بوابة الدخول في الترويسة فقط ---------- */
+.portal-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-btn, #c9a24a), #e8b94f); color: var(--navy, #0b2d55) !important;
+  font-weight: 900; font-size: 15px; text-decoration: none !important; white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(201,162,74,.35), inset 0 1px 0 rgba(255,255,255,.5);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.portal-btn svg { width: 18px; height: 18px; flex: none; }
+.portal-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(201,162,74,.45); }
+.portal-side { margin: 6px 14px 14px; justify-content: center; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.top-actions .portal-btn { padding: 8px 12px; font-size: 13px; }
+.top-actions .portal-btn span { display: inline; }
+@media (max-width: 380px) { .top-actions .portal-btn span { display: none; } }
+.footer-version { display: none !important; }
+.main .auth-ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold-btn, #c9a24a), #e8b94f); color: var(--navy, #0b2d55); box-shadow: 0 10px 22px rgba(201,162,74,.35); }
+.main .auth-ico svg { width: 26px; height: 26px; }
+.main .hero-text .ver-chip { align-self: flex-start; margin-top: 4px; }
