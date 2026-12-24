@@ -9,7 +9,7 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "1.1.0"  # رقم الإصدار: يُرفع مع كل نسخة جديدة
+VERSION = "1.1.1"  # رقم الإصدار: يُرفع مع كل نسخة جديدة
 
 NAV = [
     ("index.html", "الرئيسية", "home", "index"),
@@ -615,27 +615,19 @@ page("media.html", "media", "الصور والفيديو", "صور ومنشور�
 # ---------------------------------------------------------------- Login portal
 LOGIN_JS = """<script>
 (function () {
-  var role = "staff";
   var msg = document.getElementById("auth-msg");
   function show(text) { msg.textContent = text; msg.hidden = false; }
   function panel(name) {
     document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== name; });
     msg.hidden = true;
   }
-  document.querySelectorAll("[data-role]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      role = b.getAttribute("data-role");
-      document.querySelectorAll("[data-role]").forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
-    });
-  });
   document.querySelectorAll("[data-go]").forEach(function (b) {
     b.addEventListener("click", function () { panel(b.getAttribute("data-go")); });
   });
-  var names = { staff: "الموظف", supervisor: "المشرف", trainee: "المتدرب" };
   document.getElementById("login-form").addEventListener("submit", function (e) {
     e.preventDefault();
     if (!this.checkValidity()) { this.reportValidity(); return; }
-    show("خدمة الحسابات لم تُربط بعد. لا يمكن دخول " + names[role] + " حتى يتم ربطها.");
+    show("خدمة الحسابات لم تُربط بعد، ولا يمكن الدخول حتى يتم ربطها.");
   });
   document.getElementById("signup-form").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -649,20 +641,14 @@ LOGIN_JS = """<script>
   });
 })();
 </script>"""
-LOGIN = f"""{page_head("بوابة الدخول", "مرحباً بك في البوابة", "بوابة واحدة للموظفين والمشرفين والمتدربين. اختر نوع حسابك ثم سجّل الدخول.")}
+LOGIN = f"""{page_head("بوابة الدخول", "مرحباً بك في البوابة", "ادخل برقم جوالك أو بريدك الإلكتروني. يحصل كل حساب على رقم مستخدم مستقل يميّزه.")}
 
     <section class="auth-wrap">
       <div class="card auth-card">
-        <div class="role-tabs" role="tablist" aria-label="نوع الحساب">
-          <button type="button" role="tab" aria-selected="true" data-role="staff">موظف</button>
-          <button type="button" role="tab" aria-selected="false" data-role="supervisor">مشرف</button>
-          <button type="button" role="tab" aria-selected="false" data-role="trainee">متدرب</button>
-        </div>
-
         <div class="auth-panel" data-panel="login">
           <h2 class="auth-title">تسجيل الدخول</h2>
           <form class="auth-form" id="login-form" novalidate>
-            <div class="field"><label for="l-email">البريد الإلكتروني أو رقم الهوية</label><input id="l-email" name="id" type="text" autocomplete="username" required></div>
+            <div class="field"><label for="l-email">رقم الجوال أو البريد الإلكتروني</label><input id="l-email" name="id" type="text" autocomplete="username" inputmode="email" required></div>
             <div class="field"><label for="l-pass">كلمة المرور</label><input id="l-pass" name="password" type="password" autocomplete="current-password" required></div>
             <button class="btn btn-gold" type="submit">دخول</button>
           </form>
@@ -674,6 +660,7 @@ LOGIN = f"""{page_head("بوابة الدخول", "مرحباً بك في الب
 
         <div class="auth-panel" data-panel="signup" hidden>
           <h2 class="auth-title">إنشاء حساب جديد</h2>
+          <p class="muted">بعد التسجيل يُمنح حسابك رقم مستخدم مستقل يميّزك في البوابة.</p>
           <form class="auth-form" id="signup-form" novalidate>
             <div class="field"><label for="s-name">الاسم الكامل</label><input id="s-name" name="name" type="text" autocomplete="name" required></div>
             <div class="field"><label for="s-email">البريد الإلكتروني</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
@@ -686,9 +673,9 @@ LOGIN = f"""{page_head("بوابة الدخول", "مرحباً بك في الب
 
         <div class="auth-panel" data-panel="reset" hidden>
           <h2 class="auth-title">استعادة كلمة المرور</h2>
-          <p class="muted">أدخل بريدك الإلكتروني المسجل، وسنرسل لك رابطاً لإعادة التعيين.</p>
+          <p class="muted">أدخل رقم جوالك أو بريدك المسجل، وسنرسل لك رابطاً لإعادة التعيين.</p>
           <form class="auth-form" id="reset-form" novalidate>
-            <div class="field"><label for="r-email">البريد الإلكتروني</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="r-email">رقم الجوال أو البريد الإلكتروني</label><input id="r-email" name="id" type="text" autocomplete="username" required></div>
             <button class="btn btn-gold" type="submit">إرسال رابط الاستعادة</button>
           </form>
           <div class="auth-links"><button type="button" class="link-btn" data-go="login">العودة لتسجيل الدخول</button></div>
