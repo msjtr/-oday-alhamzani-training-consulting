@@ -135,10 +135,13 @@ def page(filename, active, title, desc, body):
 
 
 def page_head(eyebrow, h1, lead):
-    return f"""    <header class="page-head">
-      <span class="eyebrow">{eyebrow}</span>
-      <h1>{h1}</h1>
-      <p>{lead}</p>
+    return f"""    <header class="pg-hero">
+      <div class="pg-hero-text">
+        <span class="eyebrow">{eyebrow}</span>
+        <h1>{h1}</h1>
+        <p>{lead}</p>
+      </div>
+      <span class="pg-hero-mark" aria-hidden="true"><img src="assets/logo/emblem-192.png" alt="" width="192" height="192"></span>
     </header>"""
 
 
@@ -491,10 +494,10 @@ MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "مقت�
         <h3 style="margin:12px 4px 2px;font-size:18px">كلمة المدرب في ملتقى التطوير المهني</h3>
         <p class="video-note" aria-live="polite"></p>
       </div>
-      <div>
-        <div class="card" style="margin-bottom:12px"><h3 style="font-size:17px">1. كلمة ملتقى التطوير المهني — الرياض <small class="muted">(04:20)</small></h3></div>
-        <div class="card" style="margin-bottom:12px"><h3 style="font-size:17px">2. مقتطفات ورشة القيادة التنفيذية — القصيم <small class="muted">(02:45)</small></h3></div>
-        <div class="card"><h3 style="font-size:17px">3. لقاء تعريفي عن الحقائب التخصصية <small class="muted">(06:10)</small></h3></div>
+      <div class="pl-list">
+        <div class="card pl-item" style="margin-bottom:12px"><h3 style="font-size:17px">كلمة ملتقى التطوير المهني — الرياض <small class="muted">(04:20)</small></h3></div>
+        <div class="card pl-item" style="margin-bottom:12px"><h3 style="font-size:17px">مقتطفات ورشة القيادة التنفيذية — القصيم <small class="muted">(02:45)</small></h3></div>
+        <div class="card pl-item"><h3 style="font-size:17px">لقاء تعريفي عن الحقائب التخصصية <small class="muted">(06:10)</small></h3></div>
       </div>
     </section>
 
