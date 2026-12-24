@@ -41,3 +41,9 @@ python3 scripts/build.py
 
 ## النشر
 الموقع ملفات ثابتة متوافقة مع GitHub Pages (يوجد `.nojekyll`).
+
+## فرع النشر المعتمد (الوحيد)
+- **الفرع المعتمد للنشر:** `claude/magical-carson-ia2zrx`. موقع GitHub Pages يُبنى منه، وكل التعديلات تُرفع عليه مباشرة.
+- لا تُنشأ فروع عمل أخرى للموقع. أي فرع مكرر يُحذف فوراً.
+- بعد أي تعديل في `scripts/build.py` أو `assets/` شغّل `python3 scripts/build.py` قبل الرفع، حتى تكون صفحات HTML محدّثة.
+- الرابط المنشور: https://msjtr.github.io/-oday-alhamzani-training-consulting/

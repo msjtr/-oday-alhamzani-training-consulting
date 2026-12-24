@@ -181,35 +181,95 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
       </div>
     </section>
 
-    <section class="stats" aria-label="أرقام من المسيرة">
-      <div class="stat">{icon("book")}<div><strong data-count="84" data-prefix="+">+84</strong><span>برنامج تدريبي مختص</span></div></div>
-      <div class="stat">{icon("people")}<div><strong data-count="35">35</strong><span>جهة في التميز التطوعي</span></div></div>
-      <div class="stat">{icon("calendar")}<div><strong data-count="10987.5" data-decimals="1">10987.5</strong><span>ساعة تطوعية</span></div></div>
-      <div class="stat">{icon("trophy")}<div><strong data-count="2023" data-plain="1">2023</strong><span>جائزة التميز البيني</span></div></div>
+    <section class="kpi-band" aria-label="أرقام من المسيرة">
+      <div class="kpi"><strong data-count="84" data-prefix="+">+84</strong><span>برنامج تدريبي مختص</span></div>
+      <div class="kpi"><strong data-count="35">35</strong><span>جهة في التميز التطوعي</span></div>
+      <div class="kpi"><strong data-count="10987.5" data-decimals="1">10987.5</strong><span>ساعة تطوعية</span></div>
+      <div class="kpi"><strong data-count="2023" data-plain="1">2023</strong><span>جائزة التميز البيني</span></div>
     </section>
 
-    <span class="hv-kicker">نظرة سريعة على المسيرة</span>
-    <h2 class="section-title">تأهيل أكاديمي، وخبرة ميدانية</h2>
-    <section class="bento" aria-label="نظرة سريعة على المسيرة">
-      <a class="bento-card bento-lg" href="about.html#timeline">
-        <div class="bento-ico">{icon("file")}</div>
-        <h3>المؤهلات والخبرات</h3>
-        <p>دكتوراه (باحث) في إدارة الأعمال، وماجستير في القانون بمرتبة الشرف الأولى، وخبرات إدارية وتدريبية متعددة في الجامعات والمراكز الوطنية.</p>
-        <div class="bento-stack"><span>إدارة أعمال</span><span>قانون</span><span>استشارات اجتماعية</span></div>
-        <span class="bento-more">خط سير المسيرة ←</span>
+    <div class="hv-head">
+      <div>
+        <span class="hv-kicker">المستجدات</span>
+        <h2 class="section-title">آخر الإنجازات والفعاليات</h2>
+      </div>
+      <a class="hv-more" href="about.html#achievements">كل الإنجازات ←</a>
+    </div>
+    <section class="news" aria-label="آخر المستجدات">
+      <a class="news-card news-feature" href="about.html#achievements">
+        <span class="news-tag">تكريم</span>
+        <h3>جائزة الأمير عبدالعزيز بن سعد للتميز البيني</h3>
+        <p>الفوز بالجائزة عام 2023، إضافة إلى جائزة التميز التطوعي 2022 لدى 35 جهة.</p>
+        <span class="news-go">اقرأ التفاصيل ←</span>
       </a>
-      <a class="bento-card bento-gold" href="services.html">
-        <div class="bento-ico">{icon("book")}</div>
-        <h3>الخدمات والبرامج</h3>
-        <p>برامج تدريبية متخصصة، وحقائب مصممة حسب احتياج كل جهة وكل فريق.</p>
-        <span class="bento-more">استعرض البرامج ←</span>
+      <a class="news-card" href="media.html">
+        <span class="news-tag">فعالية</span>
+        <h3>ورشة تأهيل الكوادر — بريدة</h3>
+        <p>ورشة تدريبية بمشاركة متدربين من عدة جهات.</p>
+        <span class="news-go">شاهد الصور ←</span>
       </a>
-      <a class="bento-card" href="about.html#achievements">
-        <div class="bento-ico">{icon("trophy")}</div>
-        <h3>الإنجازات</h3>
-        <p>جائزة التميز التطوعي 2022، وجائزة الأمير عبدالعزيز بن سعد للتميز البيني 2023.</p>
-        <span class="bento-more">كل الإنجازات ←</span>
+      <a class="news-card" href="media.html">
+        <span class="news-tag">فعالية</span>
+        <h3>مؤتمر القيادة — الرياض</h3>
+        <p>كلمة المدرب في منصة مؤتمر القيادة.</p>
+        <span class="news-go">شاهد الصور ←</span>
       </a>
+    </section>
+
+    <div class="hv-head">
+      <div>
+        <span class="hv-kicker">من الميدان</span>
+        <h2 class="section-title">صور وفيديو من الفعاليات</h2>
+      </div>
+      <a class="hv-more" href="media.html">المعرض الكامل ←</a>
+    </div>
+    <section class="mosaic" aria-label="معرض مختصر">
+      <a class="mo mo-video" href="media.html">
+        <img src="assets/img/stage-speaker.jpg" alt="المدرب عدي الهمزاني يقدم كلمة على المسرح" width="1000" height="667" loading="lazy">
+        <span class="mo-play" aria-hidden="true"></span>
+        <span class="mo-cap">كلمة المدرب في ملتقى التطوير المهني</span>
+      </a>
+      <a class="mo" href="media.html">
+        <img src="assets/img/meeting-room.jpg" alt="ورشة تأهيل الكوادر في بريدة" width="1376" height="768" loading="lazy">
+        <span class="mo-cap">ورشة تأهيل الكوادر — بريدة</span>
+      </a>
+    </section>
+
+    <div class="hv-head">
+      <div>
+        <span class="hv-kicker">البرامج</span>
+        <h2 class="section-title">ماذا نقدّم؟</h2>
+      </div>
+      <a class="hv-more" href="services.html">كل البرامج ←</a>
+    </div>
+    <section class="svc-grid" aria-label="الخدمات">
+      <a class="svc" href="services.html#plant">
+        {icon("book", "svc-ico")}
+        <h3>تنمية الغطاء النباتي والاستدامة</h3>
+        <small>15 ساعة • حضوري / ميداني</small>
+      </a>
+      <a class="svc" href="services.html#leadership">
+        {icon("trophy", "svc-ico")}
+        <h3>القيادة التنفيذية وبناء الفرق</h3>
+        <small>10 ساعات • قيادات وإدارات</small>
+      </a>
+      <a class="svc" href="services.html#kits">
+        {icon("file", "svc-ico")}
+        <h3>إعداد وتصميم الحقائب التدريبية</h3>
+        <small>خدمة مخصصة للجهات والشركات</small>
+      </a>
+    </section>
+
+    <div class="hv-head">
+      <div>
+        <span class="hv-kicker">آراء المتدربين</span>
+        <h2 class="section-title">ماذا قالوا عن البرامج؟</h2>
+      </div>
+      <a class="hv-more" href="evaluations.html">شارك تقييمك ←</a>
+    </div>
+    <section class="quotes" aria-label="آراء المتدربين">
+      <figure class="qt"><blockquote>دورة تطبيقية ثرية، وأسلوب عدي في التبسيط وإشراك المتدربين ممتاز.</blockquote></figure>
+      <figure class="qt"><blockquote>استفدنا كثيراً من المحاور العملية ودراسة الحالات الواقعية.</blockquote></figure>
     </section>
 
     <h2 class="section-title">منهجيتي في العمل</h2>
@@ -220,7 +280,7 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
       <li class="hv-step"><span class="hv-step-n">٤</span><div><h3>قياس الأثر</h3><p>نقيس ما تغيّر بعد التدريب، ونتابع النتائج مع الجهة المستفيدة.</p></div></li>
     </ol>
 
-    <section class="hv-quote" aria-label="شعار وتواصل">
+    <section class="hv-quote" aria-label="تواصل">
       <div>
         <p class="hv-quote-text">«الأثر الحقيقي هو المقياس الوحيد لنجاح أي تدريب.»</p>
         <span class="hv-quote-by">عدي الهمزاني</span>
