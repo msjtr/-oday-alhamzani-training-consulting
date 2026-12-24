@@ -110,6 +110,11 @@ def shell(active, page_title, body):
       <strong>عدي الهمزاني للتدريب والتطوير</strong>
       <span>© 2026 جميع الحقوق محفوظة</span>
     </div>
+    <nav class="footer-social" aria-label="حسابات عدي الهمزاني">
+      <a href="https://x.com/adyhmzany" target="_blank" rel="noopener">منصة X</a>
+      <a href="https://t.me/Adysaid4" target="_blank" rel="noopener">تيليجرام</a>
+      <span>يوتيوب: قناة «عدي سعيد الهمزاني»</span>
+    </nav>
     <div class="footer-dev">
       <span>تصميم وتطوير وتشغيل</span>
       <a href="#" data-terra-link>منصة تيرا للخدمات المتكاملة</a>
@@ -381,6 +386,16 @@ ABOUT = f"""{page_head("من نحن", "عدي بن سعيد الهمزاني", "
     </div>
 
     <h2 class="section-title" id="achievements">الإنجازات</h2>
+    <h2 class="section-title" id="events">مشاركات ومناسبات</h2>
+    <ol class="timeline">
+      <li class="tl-item"><span class="tl-year">نوفمبر 2026</span><div><h4>لقاء «ما لا تقوله الكتب» ضمن برنامج كنز الحكمة</h4><p>جمعية اعتبار · <a href="https://x.com/adyhmzany/status/2121186065109135727" target="_blank" rel="noopener">رابط المنشور</a></p></div></li>
+      <li class="tl-item"><span class="tl-year">أكتوبر 2026</span><div><h4>تكريم 60 مدرباً أتموا دورة تدريب المدربين TOT بقيادة عدي</h4><p>جمعية حائل للتنمية البشرية · <a href="https://x.com/humanhail1/status/2105939030609166756" target="_blank" rel="noopener">رابط المنشور</a></p></div></li>
+      <li class="tl-item"><span class="tl-year">أبريل 2026</span><div><h4>ورشة الصحة والسلامة المهنية</h4><p>جمعية نشاط · <a href="https://x.com/nashatt23/status/2049068578511405215" target="_blank" rel="noopener">رابط المنشور</a></p></div></li>
+      <li class="tl-item"><span class="tl-year">ديسمبر 2025</span><div><h4>دورة الاستثمار الاجتماعي</h4><p>مع فرع وزارة الموارد البشرية وغرفة حائل · <a href="https://x.com/adyhmzany/status/1999235317304283319" target="_blank" rel="noopener">رابط المنشور</a></p></div></li>
+      <li class="tl-item"><span class="tl-year">سبتمبر 2025</span><div><h4>ورشة «التطوع الوطني وصناعة المبادرات»</h4><p>هيئة المكتبات · بيت الثقافة بحائل · <a href="https://sldp.moc.gov.sa/ar-SA/EventListing/EventDetail?id=238446&amp;libraryId=%7BF89CD406-D755-42BF-A62E-9687E0C7041A%7D" target="_blank" rel="noopener">تفاصيل الفعالية</a></p></div></li>
+      <li class="tl-item"><span class="tl-year">مايو 2024</span><div><h4>ماجستير القانون بامتياز مع مرتبة الشرف الأولى</h4><p>جامعة حائل · <a href="https://x.com/adyhmzany/status/1793571120987459786" target="_blank" rel="noopener">رابط المنشور</a></p></div></li>
+    </ol>
+
     <section class="achv-band">
       <div class="achv-grid">
         <article class="achv-item"><span class="achv-num" data-count="84" data-prefix="+">+84</span><h3>برنامج تدريبي</h3><p>برامج تدريبية متخصصة في مجالات متعددة.</p></article>
@@ -499,6 +514,12 @@ MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "مقت�
         <div class="card pl-item" style="margin-bottom:12px"><h3 style="font-size:17px">مقتطفات ورشة القيادة التنفيذية — القصيم <small class="muted">(02:45)</small></h3></div>
         <div class="card pl-item"><h3 style="font-size:17px">لقاء تعريفي عن الحقائب التخصصية <small class="muted">(06:10)</small></h3></div>
       </div>
+    </section>
+
+    <h2 class="section-title">فيديوهات على يوتيوب</h2>
+    <section class="yt-list">
+      <a class="card yt-item" href="https://youtu.be/EGMaTxNJb2Q" target="_blank" rel="noopener"><strong>جانب من مداخلة الأستاذ عدي الهمزاني للحديث عن جهود المتطوعين بمنطقة حائل</strong><span>مشاهدة على يوتيوب ←</span></a>
+      <a class="card yt-item" href="https://youtu.be/A-2FyJjQt3Y" target="_blank" rel="noopener"><strong>مشاركة أبناء الوطن لإنجاح الحملة الوطنية للحرب على المخدرات</strong><small>3:08</small><span>مشاهدة على يوتيوب ←</span></a>
     </section>
 
     <h2 class="section-title">معرض الصور والفعاليات الميدانية</h2>
@@ -680,6 +701,12 @@ CONTACT = f"""    <section class="ct-hero" aria-labelledby="ct-title">
       </form>
 
       <aside class="ct-side">
+        <div class="ct-follow">
+          <span class="ct-kicker">تابعنا</span>
+          <a href="https://x.com/adyhmzany" target="_blank" rel="noopener"><strong>منصة X</strong><span dir="ltr">@adyhmzany</span></a>
+          <a href="https://t.me/Adysaid4" target="_blank" rel="noopener"><strong>تيليجرام</strong><span dir="ltr">@Adysaid4</span></a>
+          <span class="ct-follow-note">قناة يوتيوب: «عدي سعيد الهمزاني»</span>
+        </div>
         <div class="ct-hours">
           <span class="ct-kicker">ساعات العمل</span>
           <strong class="ct-days">الأحد إلى الخميس</strong>
