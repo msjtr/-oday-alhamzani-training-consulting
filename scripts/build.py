@@ -9,7 +9,7 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "1.1.3"  # رقم الإصدار: يُرفع مع كل نسخة جديدة
+VERSION = "1.1.4"  # رقم الإصدار: يُرفع مع كل نسخة جديدة
 
 NAV = [
     ("index.html", "الرئيسية", "home", "index"),
@@ -104,6 +104,7 @@ def shell(active, page_title, body):
 {nav_items}
     </ul>
   </nav>
+  <p class="side-version">الإصدار {VERSION}</p>
 </aside>
 
 <main id="main" class="main">
@@ -123,6 +124,7 @@ def shell(active, page_title, body):
     <div class="footer-dev">
       <span>تصميم وتطوير وتشغيل: منصة تيرا للخدمات المتكاملة</span>
     </div>
+    <p class="footer-version">الإصدار {VERSION}</p>
   </footer>
 </main>
 
@@ -210,7 +212,6 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
           <a class="btn btn-gold" href="about.html">تعرّف على مسيرته</a>
           <a class="btn btn-outline-light" href="services.html">استعرض البرامج</a>
         </div>
-        <span class="ver-chip">الإصدار {VERSION}</span>
         <ul class="hv-tags" aria-label="مجالات التخصص">
           <li>الإدارة</li><li>القانون</li><li>التنمية الاجتماعية</li><li>التطوع المؤسسي</li>
         </ul>

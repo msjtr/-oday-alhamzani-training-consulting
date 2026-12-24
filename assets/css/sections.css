@@ -851,7 +851,10 @@
 .top-actions .portal-btn { padding: 8px 12px; font-size: 13px; }
 .top-actions .portal-btn span { display: inline; }
 @media (max-width: 380px) { .top-actions .portal-btn span { display: none; } }
-.footer-version { display: none !important; }
 .main .auth-ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold-btn, #c9a24a), #e8b94f); color: var(--navy, #0b2d55); box-shadow: 0 10px 22px rgba(201,162,74,.35); }
 .main .auth-ico svg { width: 26px; height: 26px; }
 .main .hero-text .ver-chip { align-self: flex-start; margin-top: 4px; }
+
+/* ---------- Redesign v14: رقم الإصدار أسفل الصفحة وأسفل القائمة ---------- */
+.footer-version { margin: 14px 0 0; text-align: center; font-size: 13px; font-weight: 800; color: var(--muted, #5b6b82); letter-spacing: .3px; }
+.side-version { margin: auto 0 0; padding: 14px 22px 4px; font-size: 13px; font-weight: 800; color: var(--muted, #5b6b82); }
