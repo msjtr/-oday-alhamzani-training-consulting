@@ -786,3 +786,8 @@
 .main .ev-gallery.car > .ev-fig img { height: 220px; }
 @media (min-width: 900px) { .main .ev-gallery.car > .ev-fig { width: 340px; } .main .ev-gallery.car > .ev-fig img { height: 250px; } }
 .main .ev-gallery.car { padding-bottom: 4px; }
+
+/* ---------- Redesign v10: مساحة أقل أسفل الصفحة على الجوال ---------- */
+@media (max-width: 899px) {
+  .main { padding-bottom: calc(var(--bottombar) + 16px); }
+}
