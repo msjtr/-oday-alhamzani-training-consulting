@@ -600,7 +600,7 @@ MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "صور 
     </section>
 
     <h2 class="section-title">معرض الصور</h2>
-    <section class="gallery ev-gallery">
+    <section class="gallery ev-gallery car" data-carousel aria-label="معرض الصور">
 {gallery_html}
     </section>
 """

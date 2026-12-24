@@ -780,3 +780,9 @@
 }
 .main .photo-track { padding-bottom: 4px; }
 .main .ps-hint { margin-top: 2px; }
+
+/* ---------- Redesign v9: معرض الصور في صفحة الوسائط شرائح أفقية ---------- */
+.main .ev-gallery.car > .ev-fig { width: 300px; }
+.main .ev-gallery.car > .ev-fig img { height: 220px; }
+@media (min-width: 900px) { .main .ev-gallery.car > .ev-fig { width: 340px; } .main .ev-gallery.car > .ev-fig img { height: 250px; } }
+.main .ev-gallery.car { padding-bottom: 4px; }
