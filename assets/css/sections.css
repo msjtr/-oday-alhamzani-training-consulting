@@ -807,3 +807,31 @@
 .main .auth-note { margin: 0; text-align: center; color: var(--muted, #5b6b82); font-size: 13px; font-weight: 700; }
 .footer-version { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--muted, #5b6b82); }
 .footer-version a { color: var(--navy, #0b2d55); font-weight: 800; }
+
+/* ---------- Redesign v12: بوابة دخول أنيقة + شارة الإصدار ---------- */
+.ver-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+  background: #fff6df; border: 1px solid #ecd9a4; color: #6b4a00; font-size: 13px; font-weight: 800; letter-spacing: .2px;
+}
+.ver-chip-light { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); color: #fff; }
+.main .auth-split { display: grid; gap: 18px; max-width: 980px; margin: 0 auto; }
+@media (min-width: 900px) { .main .auth-split { grid-template-columns: 1fr 1.05fr; align-items: stretch; } }
+.main .auth-side {
+  background: linear-gradient(160deg, var(--navy, #0b2d55), #123d70); color: #e7eef9; border-radius: 22px;
+  padding: 30px 28px; display: grid; gap: 14px; align-content: start; box-shadow: 0 18px 40px rgba(11,45,85,.18);
+}
+.main .auth-side-title { margin: 6px 0 0; font-size: 26px; color: #fff; }
+.main .auth-side p { margin: 0; line-height: 1.9; color: #cfdcef; }
+.main .auth-points { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.main .auth-points li { position: relative; padding-inline-start: 26px; font-weight: 700; color: #fff; }
+.main .auth-points li::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--gold-btn, #c9a24a);
+}
+.main .auth-split .auth-card { box-shadow: 0 18px 40px rgba(11,45,85,.10); border: 1px solid #e3eaf4; }
+.main .auth-split .auth-note { grid-column: 1 / -1; }
+.main .auth-card .auth-form .field input { height: 50px; }
+.main .auth-side .ver-chip { justify-self: start; }
+.main .auth-split { margin-top: 22px; }
+.main .auth-card input:invalid, .main .auth-card input:invalid:focus { box-shadow: none; border-color: var(--line, #dbe4f0); }
+.main .auth-card input:user-invalid { border-color: #c2412d; box-shadow: 0 0 0 3px rgba(194,65,45,.15); }

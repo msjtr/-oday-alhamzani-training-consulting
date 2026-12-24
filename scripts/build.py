@@ -9,7 +9,7 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "1.1.1"  # رقم الإصدار: يُرفع مع كل نسخة جديدة
+VERSION = "1.1.2"  # رقم الإصدار: يُرفع مع كل نسخة جديدة
 
 NAV = [
     ("index.html", "الرئيسية", "home", "index"),
@@ -210,6 +210,7 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
           <a class="btn btn-gold" href="about.html">تعرّف على مسيرته</a>
           <a class="btn btn-outline-light" href="services.html">استعرض البرامج</a>
         </div>
+        <span class="ver-chip">الإصدار {VERSION}</span>
         <ul class="hv-tags" aria-label="مجالات التخصص">
           <li>الإدارة</li><li>القانون</li><li>التنمية الاجتماعية</li><li>التطوع المؤسسي</li>
         </ul>
@@ -643,7 +644,17 @@ LOGIN_JS = """<script>
 </script>"""
 LOGIN = f"""{page_head("بوابة الدخول", "مرحباً بك في البوابة", "ادخل برقم جوالك أو بريدك الإلكتروني. يحصل كل حساب على رقم مستخدم مستقل يميّزه.")}
 
-    <section class="auth-wrap">
+    <section class="auth-split">
+      <aside class="auth-side">
+        <span class="ver-chip ver-chip-light">الإصدار {VERSION}</span>
+        <h2 class="auth-side-title">بوابة الأعضاء</h2>
+        <p>سجّل دخولك لمتابعة برامجك وحسابك. يُمنح كل حساب رقم مستخدم مستقل يميّزك.</p>
+        <ul class="auth-points">
+          <li>الدخول برقم الجوال أو البريد</li>
+          <li>رقم مستخدم خاص بك</li>
+          <li>استعادة كلمة المرور في دقيقة</li>
+        </ul>
+      </aside>
       <div class="card auth-card">
         <div class="auth-panel" data-panel="login">
           <h2 class="auth-title">تسجيل الدخول</h2>
@@ -683,7 +694,7 @@ LOGIN = f"""{page_head("بوابة الدخول", "مرحباً بك في الب
 
         <p class="form-msg auth-msg" id="auth-msg" role="status" hidden></p>
       </div>
-      <p class="auth-note">الإصدار {VERSION} · خدمة الحسابات قيد الربط، وستُفعَّل الدخول الفعلي عند تحديد مزود الحسابات.</p>
+      <p class="auth-note">خدمة الحسابات قيد الربط، وسيُفعَّل الدخول الفعلي عند تحديد مزود الحسابات.</p>
     </section>
 
 {LOGIN_JS}
