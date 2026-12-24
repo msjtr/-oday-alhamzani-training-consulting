@@ -720,6 +720,6 @@
 .footer-dev span { font-size: 14px; color: var(--muted, #5b6b82); }
 
 /* ---------- Redesign v5: صور المنشورات كاملة، وفيديوهات الرئيسية ---------- */
-.news .news-img { aspect-ratio: auto; height: 220px; background: #0b1d33; display: flex; align-items: center; justify-content: center; }
-.news .news-img img { width: 100%; height: 100%; object-fit: contain; }
+.news .news-img { aspect-ratio: 4 / 5; height: auto; background: #0b1d33; }
+.news .news-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .main .yt-home { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
