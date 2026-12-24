@@ -19,6 +19,7 @@
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/sections.css">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
@@ -56,37 +57,44 @@
 
 <main id="main" class="main">
   <div class="container">
-    <header class="page-head">
-      <span class="eyebrow">مركز التواصل</span>
-      <h1>تواصل معنا</h1>
-      <p>اختر الأسهل لك: رسالة فورية على واتساب، أو اتصال مباشر، أو نموذج طلب تفصيلي.</p>
-    </header>
-
-    <section class="channels" aria-label="قنوات التواصل">
-      <a class="channel channel-wa" href="https://wa.me/966503174572" target="_blank" rel="noopener">
-        <img class="channel-icon" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy">
-        <span class="channel-title">واتساب</span>
-        <span class="channel-sub">رد فوري على استفساراتك</span>
-        <span class="channel-cta">راسلنا الآن ←</span>
-      </a>
-      <a class="channel channel-call" href="tel:+966503174572">
-        <img class="channel-icon" src="assets/icons/phone.png" alt="" width="240" height="240" loading="lazy">
-        <span class="channel-title">اتصال مباشر</span>
-        <span class="channel-sub" dir="ltr">0503174572</span>
-        <span class="channel-cta">اتصل الآن ←</span>
-      </a>
-      <a class="channel channel-mail" href="mailto:Adysaid@gmail.com">
-        <img class="channel-icon" src="assets/icons/calendar.png" alt="" width="240" height="240" loading="lazy">
-        <span class="channel-title">البريد الرسمي</span>
-        <span class="channel-sub" dir="ltr">Adysaid@gmail.com</span>
-        <span class="channel-cta">أرسل بريداً ←</span>
+    <section class="ct-hero" aria-labelledby="ct-title">
+      <div class="ct-hero-text">
+        <span class="eyebrow">مركز التواصل</span>
+        <h1 id="ct-title">نسعد <span class="ct-accent">بتواصلك</span></h1>
+        <p>اختر الأسهل لك: رسالة فورية على واتساب، أو اتصال مباشر، أو نموذج طلب تفصيلي يصل إلى فريق المدرب.</p>
+      </div>
+      <a class="ct-hero-wa" href="https://wa.me/966503174572" target="_blank" rel="noopener">
+        <span class="ct-hero-wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9.5L5 20.5V16.5H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg></span>
+        <span class="ct-hero-wa-body"><strong>راسلنا على واتساب</strong><small>رد فوري على استفساراتك</small></span>
+        <span class="ct-hero-wa-go" aria-hidden="true">←</span>
       </a>
     </section>
 
-    <section class="contact-grid">
-      <form class="card form contact-form" data-form="contact" novalidate>
-        <h2 class="block-title">أرسل طلبك</h2>
-        <div class="form-row">
+    <section class="ct-channels" aria-label="قنوات التواصل">
+      <a class="ct-ch" href="https://wa.me/966503174572" target="_blank" rel="noopener">
+        <span class="ct-ch-ico ico-wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9.5L5 20.5V16.5H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg></span>
+        <span class="ct-ch-body"><small>واتساب</small><strong>رسالة فورية</strong><span dir="ltr">0503174572</span></span>
+        <span class="ct-ch-go" aria-hidden="true">←</span>
+      </a>
+      <a class="ct-ch" href="tel:+966503174572">
+        <span class="ct-ch-ico ico-call" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.2l1.6 4.2-2 1.4a11 11 0 0 0 6.6 6.6l1.4-2L20 15.8V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/></svg></span>
+        <span class="ct-ch-body"><small>اتصال مباشر</small><strong>اتصل الآن</strong><span dir="ltr">0503174572</span></span>
+        <span class="ct-ch-go" aria-hidden="true">←</span>
+      </a>
+      <a class="ct-ch" href="mailto:Adysaid@gmail.com">
+        <span class="ct-ch-ico ico-mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 6.8l8.2 6 8.2-6"/></svg></span>
+        <span class="ct-ch-body"><small>البريد الرسمي</small><strong>أرسل بريداً</strong><span dir="ltr">Adysaid@gmail.com</span></span>
+        <span class="ct-ch-go" aria-hidden="true">←</span>
+      </a>
+    </section>
+
+    <section class="ct-grid">
+      <form class="ct-form" data-form="contact" novalidate>
+        <header class="ct-form-head">
+          <h2>أرسل طلبك</h2>
+          <p>املأ النموذج وسيتواصل معك فريق المدرب في أقرب وقت.</p>
+        </header>
+        <div class="ct-row">
           <div class="field">
             <label for="name">الاسم الكامل أو اسم الجهة</label>
             <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="مثال: عبدالله الشمري — شركة ...">
@@ -111,24 +119,23 @@
           <textarea id="message" name="message" required maxlength="2000" placeholder="اكتب باختصار ما تحتاجه، وعدد المتدربين إن أمكن..."></textarea>
         </div>
         <div class="form-msg" hidden></div>
-        <div class="form-actions">
-          <button class="btn btn-navy" type="submit" data-label="إرسال الطلب">إرسال الطلب</button>
-          
+        <div class="ct-actions">
+          <button class="btn btn-navy ct-submit" type="submit" data-label="إرسال الطلب">إرسال الطلب</button>
         </div>
       </form>
 
-      <aside class="contact-side">
-        <div class="card hours-card">
-          <h3 class="block-title">ساعات العمل</h3>
-          <p class="hours-main">الأحد إلى الخميس</p>
-          <p class="hours-time">9 ص – 8 م</p>
+      <aside class="ct-side">
+        <div class="ct-hours">
+          <span class="ct-kicker">ساعات العمل</span>
+          <strong class="ct-days">الأحد إلى الخميس</strong>
+          <span class="ct-time">9 ص – 8 م</span>
         </div>
-        <div class="card steps-card">
-          <h3 class="block-title">ماذا يحدث بعد الإرسال؟</h3>
-          <ol class="steps">
-            <li><span>1</span> تصلنا رسالتك فوراً.</li>
-            <li><span>2</span> يراجع المدرب طلبك.</li>
-            <li><span>3</span> يتواصل معك فريق المدرب في أقرب وقت.</li>
+        <div class="ct-next">
+          <h3>ماذا يحدث بعد الإرسال؟</h3>
+          <ol>
+            <li><span>1</span><div><b>تصلنا رسالتك فوراً</b><small>تُحفظ الطلبات وتُرسل إلى فريق المدرب.</small></div></li>
+            <li><span>2</span><div><b>يراجع المدرب طلبك</b><small>لفهم احتياجك بدقة قبل الرد.</small></div></li>
+            <li><span>3</span><div><b>يتواصل معك الفريق</b><small>في أقرب وقت عبر الجوال أو البريد.</small></div></li>
           </ol>
         </div>
       </aside>

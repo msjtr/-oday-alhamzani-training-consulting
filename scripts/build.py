@@ -54,6 +54,7 @@ def head(title, desc):
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/sections.css">
 </head>
 """
 
@@ -161,13 +162,17 @@ def stars_field(label, name, hint_id):
 HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
       <div class="hero-text">
         <span class="eyebrow">مدرب معتمد ومستشار</span>
-        <h1 id="hero-title">عدي بن سعيد الهمزاني</h1>
-        <p>خبير في المجال الإداري والقانوني والاجتماعي، يقدّم البرامج التدريبية المتخصصة والحقائب المصممة حسب احتياج كل جهة.</p>
+        <h1 id="hero-title">عدي بن سعيد <span class="hv-accent">الهمزاني</span></h1>
+        <p class="hv-lead">خبير في المجال الإداري والقانوني والاجتماعي، يقدّم البرامج التدريبية المتخصصة والحقائب المصممة حسب احتياج كل جهة.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="about.html">تعرّف على مسيرته</a>
+          <a class="btn btn-outline-light" href="services.html">استعرض البرامج</a>
         </div>
+        <ul class="hv-tags" aria-label="مجالات التخصص">
+          <li>الإدارة</li><li>القانون</li><li>التنمية الاجتماعية</li><li>التطوع المؤسسي</li>
+        </ul>
       </div>
-      <div class="hero-portrait" aria-hidden="false">
+      <div class="hero-portrait">
         <span class="float-icon fi-1"><img src="assets/icons/book.png" alt=""></span>
         <span class="float-icon fi-2"><img src="assets/icons/trophy.png" alt=""></span>
         <span class="float-icon fi-3"><img src="assets/icons/star.png" alt=""></span>
@@ -183,23 +188,44 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
       <div class="stat">{icon("trophy")}<div><strong data-count="2023" data-plain="1">2023</strong><span>جائزة التميز البيني</span></div></div>
     </section>
 
-    <h2 class="section-title">نظرة سريعة</h2>
-    <section class="grid grid-3">
-      <a class="card card-accent-navy teaser" href="about.html#timeline">
-        <div class="card-head">{icon("file")}<h3>المؤهلات والخبرات</h3></div>
-        <p class="muted">دكتوراه (باحث) في إدارة الأعمال، وماجستير في القانون بمرتبة الشرف الأولى، وخبرات إدارية وتدريبية متعددة.</p>
-        <span class="teaser-more">خط سير المسيرة ←</span>
+    <span class="hv-kicker">نظرة سريعة على المسيرة</span>
+    <h2 class="section-title">تأهيل أكاديمي، وخبرة ميدانية</h2>
+    <section class="bento" aria-label="نظرة سريعة على المسيرة">
+      <a class="bento-card bento-lg" href="about.html#timeline">
+        <div class="bento-ico">{icon("file")}</div>
+        <h3>المؤهلات والخبرات</h3>
+        <p>دكتوراه (باحث) في إدارة الأعمال، وماجستير في القانون بمرتبة الشرف الأولى، وخبرات إدارية وتدريبية متعددة في الجامعات والمراكز الوطنية.</p>
+        <div class="bento-stack"><span>إدارة أعمال</span><span>قانون</span><span>استشارات اجتماعية</span></div>
+        <span class="bento-more">خط سير المسيرة ←</span>
       </a>
-      <a class="card card-accent-gold teaser" href="services.html">
-        <div class="card-head">{icon("book")}<h3>الخدمات والبرامج</h3></div>
-        <p class="muted">برامج تدريبية متخصصة، وحقائب مصممة حسب احتياج كل جهة وكل فريق.</p>
-        <span class="teaser-more">استعرض البرامج ←</span>
+      <a class="bento-card bento-gold" href="services.html">
+        <div class="bento-ico">{icon("book")}</div>
+        <h3>الخدمات والبرامج</h3>
+        <p>برامج تدريبية متخصصة، وحقائب مصممة حسب احتياج كل جهة وكل فريق.</p>
+        <span class="bento-more">استعرض البرامج ←</span>
       </a>
-      <a class="card card-accent-navy teaser" href="about.html#achievements">
-        <div class="card-head">{icon("trophy")}<h3>الإنجازات</h3></div>
-        <p class="muted">جائزة التميز التطوعي 2022، وجائزة الأمير عبدالعزيز بن سعد للتميز البيني 2023.</p>
-        <span class="teaser-more">كل الإنجازات ←</span>
+      <a class="bento-card" href="about.html#achievements">
+        <div class="bento-ico">{icon("trophy")}</div>
+        <h3>الإنجازات</h3>
+        <p>جائزة التميز التطوعي 2022، وجائزة الأمير عبدالعزيز بن سعد للتميز البيني 2023.</p>
+        <span class="bento-more">كل الإنجازات ←</span>
       </a>
+    </section>
+
+    <h2 class="section-title">منهجيتي في العمل</h2>
+    <ol class="hv-steps" aria-label="مراحل العمل">
+      <li class="hv-step"><span class="hv-step-n">١</span><div><h3>تشخيص الاحتياج</h3><p>نبدأ بفهم الواقع ومعرفة الفجوة قبل تصميم أي برنامج.</p></div></li>
+      <li class="hv-step"><span class="hv-step-n">٢</span><div><h3>تصميم الحقيبة</h3><p>حقيبة تدريبية مصممة حسب احتياج كل جهة وفئة مستهدفة.</p></div></li>
+      <li class="hv-step"><span class="hv-step-n">٣</span><div><h3>التنفيذ التفاعلي</h3><p>تعلّم بالتطبيق والحوار والتجارب العملية، بعيداً عن المحاضرات الجامدة.</p></div></li>
+      <li class="hv-step"><span class="hv-step-n">٤</span><div><h3>قياس الأثر</h3><p>نقيس ما تغيّر بعد التدريب، ونتابع النتائج مع الجهة المستفيدة.</p></div></li>
+    </ol>
+
+    <section class="hv-quote" aria-label="شعار وتواصل">
+      <div>
+        <p class="hv-quote-text">«الأثر الحقيقي هو المقياس الوحيد لنجاح أي تدريب.»</p>
+        <span class="hv-quote-by">عدي الهمزاني</span>
+      </div>
+      <a class="btn btn-navy" href="contact.html">تواصل معنا</a>
     </section>
 """
 page("index.html", "index", "الرئيسية", "عدي بن سعيد الهمزاني — مدرب ومستشار للتدريب والتطوير. برامج تدريبية متخصصة وحقائب احترافية للقيادات والفرق.", HOME)
@@ -517,33 +543,50 @@ page("evaluations.html", "evaluations", "تقييم العملاء", "شارك �
 
 
 # ---------------------------------------------------------------- Contact
-CONTACT = f"""{page_head("مركز التواصل", "تواصل معنا", "اختر الأسهل لك: رسالة فورية على واتساب، أو اتصال مباشر، أو نموذج طلب تفصيلي.")}
+# أيقونات SVG واضحة لقنوات التواصل (مستقلة عن صور الأيقونات)
+SVG_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9.5L5 20.5V16.5H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg>'
+SVG_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.2l1.6 4.2-2 1.4a11 11 0 0 0 6.6 6.6l1.4-2L20 15.8V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/></svg>'
+SVG_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 6.8l8.2 6 8.2-6"/></svg>'
 
-    <section class="channels" aria-label="قنوات التواصل">
-      <a class="channel channel-wa" href="https://wa.me/966503174572" target="_blank" rel="noopener">
-        {icon("chat", "channel-icon")}
-        <span class="channel-title">واتساب</span>
-        <span class="channel-sub">رد فوري على استفساراتك</span>
-        <span class="channel-cta">راسلنا الآن ←</span>
-      </a>
-      <a class="channel channel-call" href="tel:+966503174572">
-        {icon("phone", "channel-icon")}
-        <span class="channel-title">اتصال مباشر</span>
-        <span class="channel-sub" dir="ltr">0503174572</span>
-        <span class="channel-cta">اتصل الآن ←</span>
-      </a>
-      <a class="channel channel-mail" href="mailto:Adysaid@gmail.com">
-        {icon("calendar", "channel-icon")}
-        <span class="channel-title">البريد الرسمي</span>
-        <span class="channel-sub" dir="ltr">Adysaid@gmail.com</span>
-        <span class="channel-cta">أرسل بريداً ←</span>
+
+CONTACT = f"""    <section class="ct-hero" aria-labelledby="ct-title">
+      <div class="ct-hero-text">
+        <span class="eyebrow">مركز التواصل</span>
+        <h1 id="ct-title">نسعد <span class="ct-accent">بتواصلك</span></h1>
+        <p>اختر الأسهل لك: رسالة فورية على واتساب، أو اتصال مباشر، أو نموذج طلب تفصيلي يصل إلى فريق المدرب.</p>
+      </div>
+      <a class="ct-hero-wa" href="https://wa.me/966503174572" target="_blank" rel="noopener">
+        <span class="ct-hero-wa-ico" aria-hidden="true">{SVG_CHAT}</span>
+        <span class="ct-hero-wa-body"><strong>راسلنا على واتساب</strong><small>رد فوري على استفساراتك</small></span>
+        <span class="ct-hero-wa-go" aria-hidden="true">←</span>
       </a>
     </section>
 
-    <section class="contact-grid">
-      <form class="card form contact-form" data-form="contact" novalidate>
-        <h2 class="block-title">أرسل طلبك</h2>
-        <div class="form-row">
+    <section class="ct-channels" aria-label="قنوات التواصل">
+      <a class="ct-ch" href="https://wa.me/966503174572" target="_blank" rel="noopener">
+        <span class="ct-ch-ico ico-wa" aria-hidden="true">{SVG_CHAT}</span>
+        <span class="ct-ch-body"><small>واتساب</small><strong>رسالة فورية</strong><span dir="ltr">0503174572</span></span>
+        <span class="ct-ch-go" aria-hidden="true">←</span>
+      </a>
+      <a class="ct-ch" href="tel:+966503174572">
+        <span class="ct-ch-ico ico-call" aria-hidden="true">{SVG_PHONE}</span>
+        <span class="ct-ch-body"><small>اتصال مباشر</small><strong>اتصل الآن</strong><span dir="ltr">0503174572</span></span>
+        <span class="ct-ch-go" aria-hidden="true">←</span>
+      </a>
+      <a class="ct-ch" href="mailto:Adysaid@gmail.com">
+        <span class="ct-ch-ico ico-mail" aria-hidden="true">{SVG_MAIL}</span>
+        <span class="ct-ch-body"><small>البريد الرسمي</small><strong>أرسل بريداً</strong><span dir="ltr">Adysaid@gmail.com</span></span>
+        <span class="ct-ch-go" aria-hidden="true">←</span>
+      </a>
+    </section>
+
+    <section class="ct-grid">
+      <form class="ct-form" data-form="contact" novalidate>
+        <header class="ct-form-head">
+          <h2>أرسل طلبك</h2>
+          <p>املأ النموذج وسيتواصل معك فريق المدرب في أقرب وقت.</p>
+        </header>
+        <div class="ct-row">
           <div class="field">
             <label for="name">الاسم الكامل أو اسم الجهة</label>
             <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="مثال: عبدالله الشمري — شركة ...">
@@ -568,24 +611,23 @@ CONTACT = f"""{page_head("مركز التواصل", "تواصل معنا", "اخ
           <textarea id="message" name="message" required maxlength="2000" placeholder="اكتب باختصار ما تحتاجه، وعدد المتدربين إن أمكن..."></textarea>
         </div>
         <div class="form-msg" hidden></div>
-        <div class="form-actions">
-          <button class="btn btn-navy" type="submit" data-label="إرسال الطلب">إرسال الطلب</button>
-          
+        <div class="ct-actions">
+          <button class="btn btn-navy ct-submit" type="submit" data-label="إرسال الطلب">إرسال الطلب</button>
         </div>
       </form>
 
-      <aside class="contact-side">
-        <div class="card hours-card">
-          <h3 class="block-title">ساعات العمل</h3>
-          <p class="hours-main">الأحد إلى الخميس</p>
-          <p class="hours-time">9 ص – 8 م</p>
+      <aside class="ct-side">
+        <div class="ct-hours">
+          <span class="ct-kicker">ساعات العمل</span>
+          <strong class="ct-days">الأحد إلى الخميس</strong>
+          <span class="ct-time">9 ص – 8 م</span>
         </div>
-        <div class="card steps-card">
-          <h3 class="block-title">ماذا يحدث بعد الإرسال؟</h3>
-          <ol class="steps">
-            <li><span>1</span> تصلنا رسالتك فوراً.</li>
-            <li><span>2</span> يراجع المدرب طلبك.</li>
-            <li><span>3</span> يتواصل معك فريق المدرب في أقرب وقت.</li>
+        <div class="ct-next">
+          <h3>ماذا يحدث بعد الإرسال؟</h3>
+          <ol>
+            <li><span>1</span><div><b>تصلنا رسالتك فوراً</b><small>تُحفظ الطلبات وتُرسل إلى فريق المدرب.</small></div></li>
+            <li><span>2</span><div><b>يراجع المدرب طلبك</b><small>لفهم احتياجك بدقة قبل الرد.</small></div></li>
+            <li><span>3</span><div><b>يتواصل معك الفريق</b><small>في أقرب وقت عبر الجوال أو البريد.</small></div></li>
           </ol>
         </div>
       </aside>
