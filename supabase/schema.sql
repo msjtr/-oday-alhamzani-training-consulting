@@ -243,7 +243,7 @@ begin
     update private.visitors set last_seen = now() where sid = p_sid;
     if prev < hr then insert into private.visit_hours values (hr, 1) on conflict (h) do update set n = private.visit_hours.n + 1; end if;
   end if;
-  select least(greatest(coalesce((value->>'win')::int, 5), 1), 30) into w from public.settings where key = 'visitors';
+  select least(greatest(coalesce((value->>'win')::int, 5), 1), 1440) into w from public.settings where key = 'visitors';
   return json_build_object('now', (select count(*) from private.visitors where last_seen > now() - make_interval(mins => coalesce(w, 5))), 'total', (select count(*) from private.visitors));
 end $$;
 create or replace function public.admin_visit_hours() returns int[]
