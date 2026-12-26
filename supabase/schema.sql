@@ -437,3 +437,180 @@ select v.kind, v.section, v.title, v.data::jsonb, v.sort from (values
   ('kits', 'جاهزة', 'حقيبة القيادة وبناء الفرق', '{"i":"leadership","d":"للقيادات والإدارات: إدارة الفرق واتخاذ القرار وتحويل الأهداف إلى نتائج تُقاس."}', 20),
   ('kits', 'حسب الطلب', 'حقيبة تُصمم لجهتك', '{"i":"gear","d":"نبدأ باحتياج جهتك، ثم نصمم المحتوى والتمارين وأداة القياس المناسبة لها."}', 30)
 ) v(kind, section, title, data, sort) where not exists (select 1 from public.items);
+
+-- ===== الإصدار 3: كل محتوى الموقع يُدار من لوحة الإدارة =====
+do $m$ declare c text; begin
+  for c in select conname from pg_constraint where conrelid = 'public.sections'::regclass and contype = 'c' and pg_get_constraintdef(oid) like '%photos%' loop execute format('alter table public.sections drop constraint %I', c); end loop;
+  for c in select conname from pg_constraint where conrelid in ('public.settings'::regclass) and contype = 'c' and pg_get_constraintdef(oid) like '%pg_column_size%' loop execute format('alter table public.settings drop constraint %I', c); end loop;
+  for c in select conname from pg_constraint where conrelid = 'public.items'::regclass and contype = 'c' and pg_get_constraintdef(oid) like '%pg_column_size%' loop execute format('alter table public.items drop constraint %I', c); end loop;
+end $m$;
+alter table public.sections drop constraint if exists sections_kind_ok;
+alter table public.sections add constraint sections_kind_ok check (kind in ('photos','videos','posts','files','courses','kits','nums','deck','road','exp','creds','wins','certs','steps','press','social','parts','qcourse','qsite'));
+alter table public.sections add column if not exists visible boolean not null default true;
+alter table public.sections add column if not exists data jsonb not null default '{}';
+alter table public.settings drop constraint if exists settings_size;
+alter table public.settings add constraint settings_size check (pg_column_size(value) <= 30000);
+alter table public.items drop constraint if exists items_data_ok;
+alter table public.items add constraint items_data_ok check (jsonb_typeof(data) = 'object' and pg_column_size(data) <= 20000);
+drop policy if exists "public read" on public.settings;
+create policy "public read" on public.settings for select to anon, authenticated using (key not like 'admin%');
+alter table public.registrations add column if not exists reply text check (char_length(reply) <= 1500);
+alter table public.contact_messages add column if not exists reply text check (char_length(reply) <= 1500);
+create table if not exists public.admin_notes (ref text primary key check (char_length(ref) <= 60), note text not null check (char_length(note) <= 600));
+alter table public.admin_notes enable row level security;
+revoke all on public.admin_notes from anon, authenticated;
+grant select, insert, update, delete on public.admin_notes to authenticated;
+drop policy if exists "admin all" on public.admin_notes;
+create policy "admin all" on public.admin_notes for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+-- أسئلة الاستبانة قابلة للتعديل والإخفاء، وإجابات الأسئلة الجديدة تُحفظ في extra
+do $m$ declare r record; begin
+  for r in select table_name t, column_name c from information_schema.columns where table_schema = 'public' and table_name in ('course_surveys','site_surveys') and is_nullable = 'NO' and column_name not in ('id','created_at','is_approved') loop
+    execute format('alter table public.%I alter column %I drop not null', r.t, r.c); end loop;
+end $m$;
+alter table public.course_surveys add column if not exists extra jsonb check (jsonb_typeof(extra) = 'object' and pg_column_size(extra) <= 12000);
+alter table public.site_surveys add column if not exists extra jsonb check (jsonb_typeof(extra) = 'object' and pg_column_size(extra) <= 12000);
+grant insert (extra) on public.course_surveys to anon, authenticated;
+grant insert (extra) on public.site_surveys to anon, authenticated;
+create or replace function public.admin_set_admin(p_user uuid, p_on boolean) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not private.is_admin() or p_user = (select auth.uid()) then raise exception 'not allowed' using errcode = '42501'; end if;
+  if p_on then insert into private.admins (user_id) select u.id from auth.users u join public.profiles p on p.id = u.id where u.id = p_user and u.email_confirmed_at is not null and p.active on conflict do nothing;
+  if not found and not exists (select 1 from private.admins where user_id = p_user) then raise exception 'account not confirmed' using errcode = '42501'; end if;
+  else delete from private.admins where user_id = p_user; end if;
+end $$;
+revoke all on function public.admin_set_admin(uuid, boolean) from public, anon;
+grant execute on function public.admin_set_admin(uuid, boolean) to authenticated;
+-- المحتوى الأول لكل صفحة، يُضاف مرة واحدة لكل نوع
+with s(kind,name,sort,data) as (values
+  ('nums','عام',1,'{}'::jsonb),
+  ('deck','عام',1,'{}'::jsonb),
+  ('road','عام',1,'{}'::jsonb),
+  ('exp','عام',1,'{}'::jsonb),
+  ('creds','عام',1,'{}'::jsonb),
+  ('wins','عام',1,'{}'::jsonb),
+  ('certs','عام',1,'{}'::jsonb),
+  ('steps','عام',1,'{}'::jsonb),
+  ('press','عام',1,'{}'::jsonb),
+  ('social','عام',1,'{}'::jsonb),
+  ('parts','عام',1,'{}'::jsonb),
+  ('qcourse','بياناتك',1,'{"i": "person"}'::jsonb),
+  ('qcourse','المحتوى',2,'{"i": "idea"}'::jsonb),
+  ('qcourse','القاعة',3,'{"i": "home"}'::jsonb),
+  ('qcourse','المدرب',4,'{"i": "courses"}'::jsonb),
+  ('qcourse','رأيك العام',5,'{"i": "survey-site"}'::jsonb),
+  ('qsite','عنك',1,'{"i": "person"}'::jsonb),
+  ('qsite','تجربة الموقع',2,'{"i": "survey-site"}'::jsonb),
+  ('qsite','الدورات والمحتوى',3,'{"i": "courses"}'::jsonb),
+  ('qsite','التواصل والرضا',4,'{"i": "messages"}'::jsonb),
+  ('qsite','مشاركتك',5,'{"i": "opinions"}'::jsonb)),
+ fresh as (select distinct kind from s where kind not in (select kind from public.sections)),
+ a as (insert into public.sections (kind,name,sort,data) select s.* from s join fresh using (kind) returning kind,name)
+select count(*) from a;
+insert into public.items (kind,section,title,data,sort)
+select v.* from (values
+  ('nums','عام','برنامج تدريبي','{"n": "+84", "i": "courses", "img": "img/e/social-1.webp", "d": "برامج مختصة في الإدارة والقانون والتطوع والسلامة", "b": "تصفّح الدورات", "go": "courses"}'::jsonb,10),
+  ('nums','عام','جهة في التميز التطوعي','{"n": "35", "i": "volunteer", "img": "img/e/ncnp-2.webp", "d": "تأسيس وحدات التطوع وتطوير فرقها مع الجهات غير الربحية", "b": "شاهد الورش", "go": "media-photos"}'::jsonb,20),
+  ('nums','عام','ساعة تطوعية','{"n": "10,987", "i": "timeline", "img": "img/e/env-1.webp", "d": "عمل ميداني في مبادرات البيئة والمجتمع بمنطقة حائل", "b": "اقرأ المنشورات", "go": "media-posts"}'::jsonb,30),
+  ('nums','عام','جائزة التميز البيئي','{"n": "2023", "i": "trophy", "img": "img/e/award.webp", "d": "تسلّمها من أمير منطقة حائل", "b": "كل الإنجازات", "go": "about-wins"}'::jsonb,40),
+  ('deck','عام','يقدّم دورة الاستثمار الاجتماعي','{"img": "img/e/social-1.webp"}'::jsonb,10),
+  ('deck','عام','ورشة تفعيل الفرق التطوعية','{"img": "img/e/ncnp-1.webp"}'::jsonb,20),
+  ('deck','عام','لقاء «ما لا تقوله الكتب»','{"img": "img/e/etbar.webp"}'::jsonb,30),
+  ('deck','عام','ورشة المركز الوطني للقطاع غير الربحي','{"img": "img/e/ncnp-3.webp"}'::jsonb,40),
+  ('deck','عام','التخرج من الزمالة السعودية','{"img": "img/e/zamala-2.webp"}'::jsonb,50),
+  ('deck','عام','توقيع الشراكة مع جامعة حائل','{"img": "img/e/jood-uoh-1.webp"}'::jsonb,60),
+  ('deck','عام','مستشار في فعالية «خذ الشور»','{"img": "img/e/khudh.webp"}'::jsonb,70),
+  ('road','عام','بكالوريوس دعوة وإعلام','{"y": "1417هـ", "i": "mosque", "d": "جامعة الإمام محمد بن سعود الإسلامية"}'::jsonb,10),
+  ('road','عام','ماجستير إدارة أعمال','{"y": "1432هـ", "i": "kits", "d": "جامعة الملك عبدالعزيز"}'::jsonb,20),
+  ('road','عام','دبلوم عالٍ في المحاماة','{"y": "1440هـ", "i": "law", "d": "جامعة حائل"}'::jsonb,30),
+  ('road','عام','تأسيس وحدة التطوع','{"y": "1441هـ", "i": "volunteer", "d": "جمعية سفانة الصحية بحائل", "img": "img/e/safana.webp"}'::jsonb,40),
+  ('road','عام','ماجستير القانون','{"y": "1445هـ", "i": "courses", "d": "جامعة حائل، مرتبة الشرف الأولى", "img": "img/e/master.webp"}'::jsonb,50),
+  ('road','عام','الزمالة السعودية للاستثمار الاجتماعي','{"y": "1446هـ", "i": "impact", "d": "جامعة الملك سعود، الدفعة الأولى", "img": "img/e/zamala-1.webp"}'::jsonb,60),
+  ('road','عام','دكتوراه إدارة أعمال (باحث)','{"y": "1446هـ", "i": "book", "d": "القاهرة"}'::jsonb,70),
+  ('road','عام','تكريم 60 مدربًا في TOT','{"y": "1448هـ", "i": "medal", "d": "جمعية حائل للتنمية البشرية", "img": "img/e/tot-1.webp"}'::jsonb,80),
+  ('exp','عام','مدير إدارة كلية الشريعة والقانون','{"d": "جامعة حائل", "i": "build"}'::jsonb,10),
+  ('exp','عام','مدرب مشارك في البورد الدولي','{"d": "عمادة الجودة والتطوير بجامعة حائل", "i": "medal"}'::jsonb,20),
+  ('exp','عام','مستشار إدامة لتأسيس وحدات التطوع','{"d": "جامعة الملك فهد للبترول والمعادن", "i": "volunteer"}'::jsonb,30),
+  ('exp','عام','خبير التنمية وتقييم الأثر','{"d": "المركز الوطني", "i": "impact"}'::jsonb,40),
+  ('exp','عام','ميسّر الاستشارة الاجتماعية','{"d": "المركز الوطني غير الربحي", "i": "opinions"}'::jsonb,50),
+  ('exp','عام','عضو مجلس بلدي حائل','{"d": "6 سنوات", "i": "school"}'::jsonb,60),
+  ('exp','عام','إمام وخطيب جامع السيف بصباية','{"d": "25 سنة · سابقاً", "i": "mosque"}'::jsonb,70),
+  ('exp','عام','التدريس','{"d": "4 سنوات", "i": "book"}'::jsonb,80),
+  ('creds','عام','مدرب معتمد لتنمية السياحة','{"d": "الهيئة العليا للسياحة", "i": "car"}'::jsonb,10),
+  ('creds','عام','مدرب مدربين معتمد','{"d": "مركز صناعة السياحة", "i": "kits"}'::jsonb,20),
+  ('creds','عام','مدرب مدربين معتمد','{"d": "المؤسسة العامة للتدريب التقني والمهني", "i": "tech"}'::jsonb,30),
+  ('creds','عام','مدرب معتمد للمسؤولية المجتمعية','{"d": "الرخصة الدولية للمسؤولية الاجتماعية", "i": "volunteer"}'::jsonb,40),
+  ('creds','عام','أخصائي موارد بشرية','{"d": "معهد الإدارة العامة بالرياض", "i": "users"}'::jsonb,50),
+  ('wins','عام','جائزة التميز البيئي','{"y": "2023", "img": "img/e/award.webp"}'::jsonb,10),
+  ('wins','عام','مقيّم معتمد للبرامج التنموية ENAP','{"y": "2023", "img": "img/e/enap-1.webp"}'::jsonb,20),
+  ('wins','عام','تكريم مؤسسة الديوانية','{"y": "2023", "img": "img/e/diwaniya.webp"}'::jsonb,30),
+  ('wins','عام','تكريم دورة الاستثمار الاجتماعي','{"y": "2025", "img": "img/e/social-2.webp"}'::jsonb,40),
+  ('wins','عام','تكريم اعتماد برنامج الشريعة والقانون','{"y": "2024", "img": "img/e/accred-2.webp"}'::jsonb,50),
+  ('wins','عام','تكريم مجلس شباب حائل','{"y": "2021", "img": "img/e/youth-2.webp"}'::jsonb,60),
+  ('wins','عام','شكر جمعية نشاط','{"y": "2026", "img": "img/e/nashat-3.webp"}'::jsonb,70),
+  ('certs','عام','شهادة ENAP','{"y": "2023", "i": "impact", "img": "img/e/enap-2.webp"}'::jsonb,10),
+  ('certs','عام','شهادة عمادة شؤون الطلاب','{"y": "2024", "i": "school", "img": "img/e/uoh-thanks.webp"}'::jsonb,20),
+  ('certs','عام','شكر جمعية حائل للتنمية البشرية','{"y": "2023", "i": "opinions", "img": "img/e/interview-thanks.webp"}'::jsonb,30),
+  ('certs','عام','شكر مبادرة تحقيق أمنية','{"y": "2023", "i": "volunteer", "img": "img/e/wish-thanks.webp"}'::jsonb,40),
+  ('certs','عام','شكر مبادرة تلاق','{"y": "2023", "i": "users", "img": "img/e/talaq.webp"}'::jsonb,50),
+  ('certs','عام','درع المجلس البلدي','{"y": "2020", "i": "build", "img": "img/e/council.webp"}'::jsonb,60),
+  ('steps','عام','تشخيص الاحتياج','{"d": "فهم الواقع ومعرفة الفجوة.", "i": "idea"}'::jsonb,10),
+  ('steps','عام','تصميم الحقيبة','{"d": "محتوى مصمم لكل جهة وفئة.", "i": "kits"}'::jsonb,20),
+  ('steps','عام','التنفيذ التفاعلي','{"d": "تطبيق وحوار وتجارب عملية.", "i": "courses"}'::jsonb,30),
+  ('steps','عام','قياس الأثر','{"d": "ما الذي تغيّر بعد التدريب.", "i": "impact"}'::jsonb,40),
+  ('press','عام','مبادرة «بيئتنا مستقبلنا» في نسختها الثالثة، وعدي مشرفها العام','{"by": "وكالة الأنباء السعودية", "d": "2024", "u": "https://www.spa.gov.sa/N2058895"}'::jsonb,10),
+  ('press','عام','تدشين المبادرة البيئية التطوعية بحائل','{"by": "صحيفة عاجل", "d": "2024", "u": "https://ajel.sa/local/5szs8q506t"}'::jsonb,20),
+  ('press','عام','وجبات إفطار للصائمين عند إشارات حائل، بفريق يرأسه عدي','{"by": "صحيفة سبق", "d": "2023", "u": "https://sabq.org/saudia/jqub0ltv90"}'::jsonb,30),
+  ('press','عام','مبادرة «فطوركم يوصلكم»، وعدي مشرفها بمنطقة حائل','{"by": "صحيفة سبق", "d": "2021", "u": "https://sabq.org/saudia/b6jgyr"}'::jsonb,40),
+  ('press','عام','دورة إسعافات أولية لخمسين أسرة مع جمعية جود','{"by": "جريدة الرياض", "d": "2021", "u": "https://www.alriyadh.com/1867209"}'::jsonb,50),
+  ('press','عام','جمعية جود تطرح 139 فرصة تطوعية','{"by": "جريدة المدينة", "d": "2020", "u": "https://www.al-madina.com/article/710371/"}'::jsonb,60),
+  ('press','عام','أول مستشار لتأسيس وحدات التطوع بمنطقة حائل','{"by": "سعودي نيوز", "d": "2020", "u": "https://sanews.sa/13853600/"}'::jsonb,70),
+  ('social','عام','واتساب','{"b": "whatsapp", "d": "0503174572", "u": "https://wa.me/966503174572"}'::jsonb,10),
+  ('social','عام','تيليجرام: التسجيل في الدورات','{"b": "telegram", "d": "@Adysaid4", "u": "https://t.me/Adysaid4"}'::jsonb,20),
+  ('social','عام','منصة X','{"b": "x", "d": "@adyhmzany", "u": "https://x.com/adyhmzany"}'::jsonb,30),
+  ('social','عام','قناة يوتيوب','{"b": "youtube", "d": "قناة عدي الهمزاني", "u": "https://www.youtube.com/channel/UCNLAtv4GLw_fgfK8kRBd4ZQ"}'::jsonb,40),
+  ('social','عام','البريد','{"b": "gmail", "d": "Adysaid@gmail.com", "u": "mailto:Adysaid@gmail.com"}'::jsonb,50),
+  ('parts','عام','دليل المدرب','{"i": "courses"}'::jsonb,10),
+  ('parts','عام','دليل المتدرب','{"i": "files"}'::jsonb,20),
+  ('parts','عام','العرض التقديمي','{"i": "video"}'::jsonb,30),
+  ('parts','عام','التمارين وأداة القياس','{"i": "survey-course"}'::jsonb,40),
+  ('qcourse','بياناتك','الاسم','{"key": "name", "ty": "text", "rq": 0}'::jsonb,10),
+  ('qcourse','بياناتك','اسم الدورة','{"key": "course", "ty": "course", "rq": 1}'::jsonb,20),
+  ('qcourse','المحتوى','هل كانت أهداف الدورة واضحة ومحددة؟','{"key": "goals", "ty": "choice", "op": ["نعم، واضحة جدًا", "إلى حد ما", "لا، غير واضح"], "rq": 1}'::jsonb,30),
+  ('qcourse','المحتوى','مدى استفادتك من المعلومات والمهارات المكتسبة في الدورة','{"key": "benefit", "ty": "choice", "op": ["استفدت كثيرًا", "استفدت بشكل جيد", "استفدت قليلًا", "لم أستفد"], "rq": 1}'::jsonb,40),
+  ('qcourse','المحتوى','كيف تقيم جودة محتوى الدورة؟','{"key": "quality", "ty": "choice", "op": ["ممتاز", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 1}'::jsonb,50),
+  ('qcourse','القاعة','ما مدى كفاية التجهيزات المتوفرة في القاعة التدريبية؟','{"key": "hall", "ty": "choice", "op": ["ممتازة", "جيد", "مقبولة", "ضعيف"], "rq": 0}'::jsonb,60),
+  ('qcourse','القاعة','هل لديك أي ملاحظات أو اقتراحات بخصوص القاعة التدريبية؟','{"key": "hall_notes", "ty": "long", "rq": 0}'::jsonb,70),
+  ('qcourse','المدرب','ما مدى تغطية المدرب للدورة؟','{"key": "coverage", "ty": "choice", "op": ["ممتازة", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 1}'::jsonb,80),
+  ('qcourse','المدرب','ما مدى فعالية المدرب في إيصال المعلومة؟','{"key": "delivery", "ty": "choice", "op": ["ممتازة", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 1}'::jsonb,90),
+  ('qcourse','المدرب','ما درجة تجاوب المدرب من حيث الإجابة على الأسئلة والاستفسارات والتفاعل مع المتدربين؟','{"key": "resp", "ty": "choice", "op": ["ممتازة", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 1}'::jsonb,100),
+  ('qcourse','المدرب','ما مدى استخدام المدرب للأدوات التدريبية المتوفرة، العرض التقديمي وغيرها؟','{"key": "tools", "ty": "choice", "op": ["ممتازة", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 1}'::jsonb,110),
+  ('qcourse','المدرب','ما مدى التزام المدرب بالوقت؟ وتنظيم وقت التدريب؟','{"key": "time", "ty": "choice", "op": ["ممتازة", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 1}'::jsonb,120),
+  ('qcourse','رأيك العام','هل تنصح غيرك بالتدريب معنا؟','{"key": "rec", "ty": "choice", "op": ["نعم", "لا"], "rq": 1}'::jsonb,130),
+  ('qcourse','رأيك العام','هل ترغب بتكرار هذه التجربة مرة أخرى؟','{"key": "again", "ty": "choice", "op": ["نعم", "لا"], "rq": 1}'::jsonb,140),
+  ('qcourse','رأيك العام','رأيك بشكل عام حول التدريب؟','{"key": "opinion", "ty": "long", "rq": 0}'::jsonb,150),
+  ('qcourse','رأيك العام','توصيات لتحسين الأداء التدريبي','{"key": "advice", "ty": "long", "rq": 0}'::jsonb,160),
+  ('qcourse','رأيك العام','اقتراحاتك لدورات مستقبلية أو مواضيع ترغب التدرب عليها؟','{"key": "future", "ty": "long", "rq": 0}'::jsonb,170),
+  ('qsite','عنك','الاسم','{"key": "name", "ty": "text", "rq": 0}'::jsonb,10),
+  ('qsite','عنك','ما صفتك؟','{"key": "role", "ty": "choice", "op": ["متدرب سابق", "مهتم بالتدريب", "ممثل جهة", "زائر"], "rq": 1}'::jsonb,20),
+  ('qsite','عنك','كيف عرفت عنا؟','{"key": "from", "ty": "choice", "op": ["منصة X", "تيليجرام", "واتساب", "يوتيوب", "توصية من شخص", "جهة أو جمعية", "أخرى"], "rq": 0}'::jsonb,30),
+  ('qsite','عنك','ما الجهاز الذي تتصفح منه؟','{"key": "device", "ty": "choice", "op": ["الجوال", "الكمبيوتر", "الجهاز اللوحي"], "rq": 0}'::jsonb,40),
+  ('qsite','تجربة الموقع','ما مدى سهولة استخدام الموقع؟','{"key": "ease", "ty": "choice", "op": ["ممتاز", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 1}'::jsonb,50),
+  ('qsite','تجربة الموقع','كيف تقيم تصميم الموقع وألوانه؟','{"key": "design", "ty": "choice", "op": ["ممتاز", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 1}'::jsonb,60),
+  ('qsite','تجربة الموقع','كيف تقيم سرعة فتح الصفحات؟','{"key": "speed", "ty": "choice", "op": ["ممتاز", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 0}'::jsonb,70),
+  ('qsite','تجربة الموقع','ما مدى وضوح الخط وسهولة القراءة؟','{"key": "read", "ty": "choice", "op": ["ممتاز", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 0}'::jsonb,80),
+  ('qsite','تجربة الموقع','هل وجدت ما تبحث عنه؟','{"key": "found", "ty": "choice", "op": ["نعم", "إلى حد ما", "لا"], "rq": 1}'::jsonb,90),
+  ('qsite','الدورات والمحتوى','ما مدى وضوح معلومات الدورات وطريقة التسجيل؟','{"key": "info", "ty": "choice", "op": ["ممتاز", "جيد جدًا", "جيد", "متوسط", "ضعيف"], "rq": 1}'::jsonb,100),
+  ('qsite','الدورات والمحتوى','هل تفاصيل الدورة كافية لتقرر التسجيل؟','{"key": "detail", "ty": "choice", "op": ["كافية جدًا", "كافية", "تحتاج معلومات أكثر"], "rq": 0}'::jsonb,110),
+  ('qsite','الدورات والمحتوى','كيف تقيم الصور والفيديوهات في الموقع؟','{"key": "media", "ty": "choice", "op": ["ممتاز", "جيد جدًا", "جيد", "متوسط", "ضعيف", "لم أشاهدها"], "rq": 0}'::jsonb,120),
+  ('qsite','الدورات والمحتوى','ما القسم الأكثر فائدة لك؟','{"key": "best", "ty": "choice", "op": ["الدورات", "عن عدي", "الحقائب", "الوسائط", "الملفات"], "rq": 0}'::jsonb,130),
+  ('qsite','الدورات والمحتوى','ما طريقة التدريب المفضلة لديك؟','{"key": "format", "ty": "choice", "op": ["حضوري", "عن بعد", "كلاهما"], "rq": 0}'::jsonb,140),
+  ('qsite','التواصل والرضا','كيف تقيم سرعة الرد والتواصل معك؟','{"key": "reply", "ty": "choice", "op": ["ممتاز", "جيد جدًا", "جيد", "متوسط", "ضعيف", "لم أتواصل"], "rq": 1}'::jsonb,150),
+  ('qsite','التواصل والرضا','هل تنوي التسجيل في دورة قريبًا؟','{"key": "again", "ty": "choice", "op": ["نعم", "ربما", "لا"], "rq": 0}'::jsonb,160),
+  ('qsite','التواصل والرضا','هل تنصح غيرك بزيارة الموقع؟','{"key": "recommend", "ty": "choice", "op": ["نعم بالتأكيد", "ربما", "لا"], "rq": 1}'::jsonb,170),
+  ('qsite','التواصل والرضا','ما تقييمك العام لتجربتك معنا؟','{"key": "overall", "ty": "stars", "rq": 1}'::jsonb,180),
+  ('qsite','مشاركتك','ما أكثر شيء أعجبك؟','{"key": "like", "ty": "long", "rq": 0}'::jsonb,190),
+  ('qsite','مشاركتك','ما الذي تقترح تحسينه؟','{"key": "improve", "ty": "long", "rq": 0}'::jsonb,200),
+  ('qsite','مشاركتك','شاركنا رأيك أو تجربتك','{"key": "story", "ty": "long", "rq": 0}'::jsonb,210),
+  ('qsite','مشاركتك','هل توافق على نشر مشاركتك في الموقع؟','{"key": "consent", "ty": "choice", "op": ["نعم، باسمي", "نعم، بدون اسمي", "لا"], "rq": 0}'::jsonb,220)) v(kind,section,title,data,sort)
+where not exists (select 1 from public.items i where i.kind = v.kind);

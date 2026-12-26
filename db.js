@@ -16,11 +16,13 @@ const adopt=d=>saveSes({a:d.access_token,r:d.refresh_token,x:Date.now()+(+d.expi
 async function tok(){if(!ses)return null;if(ses.x-Date.now()>60000)return ses.a;
   refP??=raw('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:ses.r}}).then(adopt).catch(e=>{if(e.status>=400&&e.status<500)saveSes(null);throw e}).finally(()=>refP=null);
   await refP;return ses.a}
-const rest=async(path,o={})=>raw('/rest/v1/'+path,{...o,token:await tok()});
+// عدّاد الحفظ: يمنع قراءة قديمة من أن تغطي تعديلًا أحدث منها
+let WR=0;
+const rest=async(path,o={})=>{const w=o.method&&!path.startsWith('rpc/');if(w)WR++;try{return await raw('/rest/v1/'+path,{...o,token:await tok()})}finally{if(w)WR++}};
 const DB={
   has:()=>!!ses,uid:()=>ses?.id,
   get:q=>rest(q),add:(t,row,back)=>rest(t,{method:'POST',body:row,headers:{Prefer:back?'return=representation':'return=minimal'}}),
-  set:(q,row)=>rest(q,{method:'PATCH',body:row,headers:{Prefer:'return=minimal'}}),del:q=>rest(q,{method:'DELETE',headers:{Prefer:'return=minimal'}}),
+  put:(t,row,key)=>rest(t+'?on_conflict='+key,{method:'POST',body:row,headers:{Prefer:'resolution=merge-duplicates,return=minimal'}}),set:(q,row)=>rest(q,{method:'PATCH',body:row,headers:{Prefer:'return=minimal'}}),del:q=>rest(q,{method:'DELETE',headers:{Prefer:'return=minimal'}}),
   rpc:(f,a={})=>rest('rpc/'+f,{method:'POST',body:a}),
   async login(email,password,remember){keepIn=remember;adopt(await raw('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}}))},
   async signup(email,password,data){const d=await raw('/auth/v1/signup',{method:'POST',body:{email,password,data}});if(d?.access_token){keepIn=true;adopt(d);return true}return false},
