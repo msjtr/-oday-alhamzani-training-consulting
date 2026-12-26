@@ -3700,3 +3700,4 @@ img.car,.orb img.oi{transition:none!important}
 @supports not (height:100dvh){#dev{height:100vh}}
 .ad .tx small{display:block}input[type=file].in{max-width:100%;min-width:0}.add form{min-width:0}.btn.sm{flex-shrink:0}.rdh .btn{white-space:nowrap;padding-inline:14px}
 @container (max-width:350px){.rdh h2{font-size:16px}.card.h{flex-wrap:wrap}}
+.xf{max-width:550px;margin-inline:auto}
