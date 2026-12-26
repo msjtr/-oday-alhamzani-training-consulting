@@ -31,5 +31,7 @@ const DB={
   password:async password=>raw('/auth/v1/user',{method:'PUT',body:{password},token:await tok()}),
   async logout(){try{await raw('/auth/v1/logout',{method:'POST',token:await tok()})}catch(e){}saveSes(null)},
   async upload(bucket,path,file){await raw(`/storage/v1/object/${bucket}/${path}`,{method:'POST',body:file,headers:{'Content-Type':file.type||'application/octet-stream','x-upsert':'true','cache-control':'max-age=31536000'},token:await tok()});return`${DB_URL}/storage/v1/object/public/${bucket}/${path}`},
+  // رفع مع نسبة التقدم وإمكانية الإلغاء
+  async send(bucket,path,file,on,ctl){const t=await tok();return new Promise((ok,no)=>{const x=new XMLHttpRequest();if(ctl)ctl.stop=()=>x.abort();x.open('POST',`${DB_URL}/storage/v1/object/${bucket}/${path}`);for(const [k,v] of Object.entries({apikey:DB_KEY,Authorization:'Bearer '+t,'Content-Type':file.type||'application/octet-stream','x-upsert':'true','cache-control':'max-age=31536000'}))x.setRequestHeader(k,v);x.upload.onprogress=e=>e.lengthComputable&&on?.(e.loaded/e.total);x.onload=()=>x.status<300?ok(`${DB_URL}/storage/v1/object/public/${bucket}/${path}`):no(Object.assign(new Error('HTTP '+x.status),{status:x.status}));x.onerror=()=>no(new Error('net'));x.onabort=()=>no(Object.assign(new Error('stop'),{code:'stop'}));x.send(file)})},
   file:async(bucket,path)=>raw(`/storage/v1/object/authenticated/${bucket}/${path}`,{token:await tok(),blob:true}),
   unfile:async(bucket,path)=>raw(`/storage/v1/object/${bucket}/${path}`,{method:'DELETE',token:await tok()})};
