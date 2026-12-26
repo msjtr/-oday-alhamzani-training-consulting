@@ -75,3 +75,5 @@
 .main .survey .btn[type="submit"] { margin-bottom: 0; }
 .main .soc-ico { color: #fff; }
 .splash-hi .ch { margin-inline: 4px; }
+.sidebar { scrollbar-width: none; }
+@media (min-width: 1024px) and (max-height: 720px) { .sidebar { padding-block: 14px; gap: 8px; } .sidebar .brand img { width: 130px; } .sidebar .nav-list a { padding-block: 5px; } }

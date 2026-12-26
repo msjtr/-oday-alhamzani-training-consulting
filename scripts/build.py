@@ -9,7 +9,7 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "1.2.0"  # رقم الإصدار: يُرفع مع كل نسخة جديدة
+VERSION = "1.2.1"  # رقم الإصدار: يُرفع مع كل نسخة جديدة
 
 SITE = "https://msjtr.github.io/-oday-alhamzani-training-consulting/"
 
