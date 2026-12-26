@@ -1,0 +1,2 @@
+Alexandria font: SIL Open Font License 1.1 (https://openfontlicense.org). Copyright The Alexandria Project Authors.
+Icon glyphs: Phosphor Icons, MIT License (https://phosphoricons.com). Brand glyphs: Simple Icons, CC0.
