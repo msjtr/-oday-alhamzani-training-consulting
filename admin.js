@@ -36,7 +36,7 @@ async function loadAdmin(){if(admB)return;admB=1;try{const sg=()=>JSON.stringify
   S.regs=r.map(mapReg);S.msgs=m.map(x=>({id:x.id,name:x.sender_name,phone:x.phone,text:x.message,st:x.is_handled?'done':'new',at:x.created_at}));S.resp={course:c.map(x=>back('course',x)),site:t.map(x=>back('site',x))};S.users=u.map(x=>({id:x.id,name:x.name||x.email,mail:x.email,phone:x.phone,type:x.admin?'مشرف':'متدرب',on:x.active}));S.hours=h||[];
   if(b!==sg()&&route()[0]==='admin'&&!$('#view').contains(document.activeElement?.closest?.('input,textarea,select')))redraw()}catch(e){if(e.status===401){S.role='';S.user=null;go('portal')}else toast('تعذر تحديث البيانات. تأكد من الإنترنت')}finally{admB=0}}
 const find=v=>{const i=v.indexOf(':'),k=v.slice(0,i),id=v.slice(i+1);return[k,S.it[k].findIndex(x=>x.id==id)]};
-const DATA={photos:['img'],videos:['img','file','u','d','l'],posts:['d','v','by','h','im','u'],files:['file','k'],courses:['g','c'],kits:['i','d']};
+const DATA={photos:['img'],videos:['img','file','u','d','l','p','ext'],posts:['d','v','by','h','im','u'],files:['file','k'],courses:['g','c'],kits:['i','d']};
 const toRow=(k,x)=>({kind:k,section:x.s,title:x.t.slice(0,1200),visible:x.on!==false,sort:x.sort??-Date.now(),data:Object.fromEntries(DATA[k].filter(f=>x[f]!==undefined&&x[f]!=='').map(f=>[f,x[f]]))});
 async function push(k,x){x={on:true,s:asec(k),...x};const [r]=await DB.add('items',toRow(k,x),1);S.it[k].unshift(fromRow(r));S.f['a_'+k]=''}
 const saveVs=()=>DB.set('settings?key=eq.visitors',{value:S.vs}).then(()=>toast('حُفظ')).catch(fail);

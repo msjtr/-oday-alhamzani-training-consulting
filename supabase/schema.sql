@@ -72,7 +72,7 @@ create table if not exists public.items (
 );
 create index if not exists items_kind_sort on public.items (kind, sort);
 create table if not exists public.settings (key text primary key check (char_length(key) <= 40), value jsonb not null check (pg_column_size(value) <= 4000));
-insert into public.settings values ('visitors', '{"on":1,"tot":1,"every":2,"win":5,"min":3}') on conflict do nothing;
+insert into public.settings values ('visitors', '{"on":1,"tot":1,"every":2,"win":5,"min":1}') on conflict do nothing;
 
 -- ===== التسجيل في الدورات =====
 create table if not exists public.registrations (
