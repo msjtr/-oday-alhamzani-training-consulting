@@ -8,25 +8,24 @@
 <meta name="theme-color" content="#0b2d55">
 <meta property="og:title" content="مركز التواصل | عدي بن سعيد الهمزاني — مدرب ومستشار">
 <meta property="og:description" content="تواصل مع المدرب عدي الهمزاني عبر واتساب أو الهاتف أو البريد، أو أرسل طلب خدمة أو استشارة.">
-<meta property="og:image" content="assets/logo/logo-480.png">
+<meta property="og:image" content="https://msjtr.github.io/-oday-alhamzani-training-consulting/assets/logo/logo-480.png">
 <meta property="og:locale" content="ar_SA">
 <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/motion.css">
-<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/style.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/motion.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/sections.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/v2.css?v=1.2.0">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-panel l"></div>
   <div class="splash-panel r"></div>
   <div class="splash-inner">
-    <img class="splash-logo" src="assets/logo/logo.png" alt="" width="953" height="452">
+    <img class="splash-logo" src="assets/logo/logo.webp" alt="" width="953" height="452">
     <span class="splash-line"></span>
     <span class="splash-hi">أهلاً بك</span>
   </div>
@@ -57,7 +56,7 @@
         <li style="--i:6"><a href="contact.html" aria-current="page"><img class="icon-sm" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy"><span>مركز التواصل</span></a></li>
     </ul>
   </nav>
-  <p class="side-version">الإصدار 1.1.4</p>
+  <p class="side-version">الإصدار 1.2.0</p>
 </aside>
 
 <main id="main" class="main">
@@ -70,7 +69,7 @@
       </div>
       <a class="ct-hero-wa" href="https://wa.me/966503174572" target="_blank" rel="noopener">
         <span class="ct-hero-wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9.5L5 20.5V16.5H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg></span>
-        <span class="ct-hero-wa-body"><strong>راسلنا على واتساب</strong><small>رد فوري على استفساراتك</small></span>
+        <span class="ct-hero-wa-body"><strong>راسلنا على واتساب</strong><small>للاستفسار والحجز</small></span>
         <span class="ct-hero-wa-go" aria-hidden="true">←</span>
       </a>
     </section>
@@ -118,6 +117,7 @@
           <label for="message">تفاصيل الطلب</label>
           <textarea id="message" name="message" required maxlength="2000" placeholder="اكتب باختصار ما تحتاجه، وعدد المتدربين إن أمكن..."></textarea>
         </div>
+        <div class="hp" aria-hidden="true"><label>اترك هذه الخانة فارغة<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div class="form-msg" hidden></div>
         <div class="ct-actions">
           <button class="btn btn-navy ct-submit" type="submit" data-label="إرسال الطلب">إرسال الطلب</button>
@@ -134,7 +134,7 @@
         <div class="ct-next">
           <h3>ماذا يحدث بعد الإرسال؟</h3>
           <ol>
-            <li><span>1</span><div><b>تصلنا رسالتك فوراً</b><small>تُحفظ الطلبات وتُرسل إلى فريق المدرب.</small></div></li>
+            <li><span>1</span><div><b>تصلنا رسالتك فوراً</b><small>تُحفظ الطلبات ويطّلع عليها فريق المدرب.</small></div></li>
             <li><span>2</span><div><b>يراجع المدرب طلبك</b><small>لفهم احتياجك بدقة قبل الرد.</small></div></li>
             <li><span>3</span><div><b>يتواصل معك الفريق</b><small>في أقرب وقت عبر الجوال أو البريد.</small></div></li>
           </ol>
@@ -156,7 +156,7 @@
     <div class="footer-dev">
       <span>تصميم وتطوير وتشغيل: منصة تيرا للخدمات المتكاملة</span>
     </div>
-    <p class="footer-version">الإصدار 1.1.4</p>
+    <p class="footer-version">الإصدار 1.2.0</p>
   </footer>
 </main>
 
@@ -167,9 +167,10 @@
   <a href="contact.html" aria-current="page"><img src="assets/icons/chat.png" alt="" width="24" height="24">تواصل</a>
 </nav>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/motion.js"></script>
-<script src="assets/js/carousel.js"></script>
+<script src="assets/js/config.js?v=1.2.0"></script>
+<script src="assets/js/api.js?v=1.2.0"></script>
+<script src="assets/js/main.js?v=1.2.0"></script>
+<script src="assets/js/motion.js?v=1.2.0"></script>
+<script src="assets/js/carousel.js?v=1.2.0"></script>
 </body>
 </html>

@@ -8,25 +8,24 @@
 <meta name="theme-color" content="#0b2d55">
 <meta property="og:title" content="الصور والفيديو | عدي بن سعيد الهمزاني — مدرب ومستشار">
 <meta property="og:description" content="صور ومنشورات وفيديوهات من ورش العمل والفعاليات التي شارك فيها المدرب عدي الهمزاني.">
-<meta property="og:image" content="assets/logo/logo-480.png">
+<meta property="og:image" content="https://msjtr.github.io/-oday-alhamzani-training-consulting/assets/logo/logo-480.png">
 <meta property="og:locale" content="ar_SA">
 <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/motion.css">
-<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/style.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/motion.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/sections.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/v2.css?v=1.2.0">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-panel l"></div>
   <div class="splash-panel r"></div>
   <div class="splash-inner">
-    <img class="splash-logo" src="assets/logo/logo.png" alt="" width="953" height="452">
+    <img class="splash-logo" src="assets/logo/logo.webp" alt="" width="953" height="452">
     <span class="splash-line"></span>
     <span class="splash-hi">أهلاً بك</span>
   </div>
@@ -57,7 +56,7 @@
         <li style="--i:6"><a href="contact.html"><img class="icon-sm" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy"><span>مركز التواصل</span></a></li>
     </ul>
   </nav>
-  <p class="side-version">الإصدار 1.1.4</p>
+  <p class="side-version">الإصدار 1.2.0</p>
 </aside>
 
 <main id="main" class="main">
@@ -72,7 +71,11 @@
     </header>
 
     <h2 class="section-title">فيديوهات</h2>
-    <section class="yt-embeds car" data-carousel aria-label="فيديوهات يوتيوب">
+    <section class="yt-embeds car" data-carousel aria-label="الفيديوهات">
+      <figure class="yt-card">
+        <div class="yt-frame"><video controls preload="none" playsinline poster="assets/video/seasonal-tourism-interview.jpg"><source src="assets/video/seasonal-tourism-interview.mp4" type="video/mp4"></video></div>
+        <figcaption>لقاء عدي الهمزاني مع قناة الإخبارية في ملتقى السياحة الموسمية بحائل</figcaption>
+      </figure>
       <figure class="yt-card">
         <div class="yt-frame"><iframe src="https://www.youtube.com/embed/EGMaTxNJb2Q" title="جانب من مداخلة الأستاذ عدي الهمزاني للحديث عن جهود المتطوعين بمنطقة حائل" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
         <figcaption>جانب من مداخلة الأستاذ عدي الهمزاني للحديث عن جهود المتطوعين بمنطقة حائل</figcaption>
@@ -90,7 +93,7 @@
     <h2 class="section-title" id="news">منشورات وأخبار</h2>
     <section class="news news-page car" data-carousel aria-label="المنشورات والأخبار">
       <article class="news-card">
-        <a class="news-img" href="https://x.com/adyhmzany/status/1999235317304283319" target="_blank" rel="noopener" aria-label="فتح المنشور على X"><img src="assets/img/events/social-investment-post.jpg" alt="دورة «الاستثمار الاجتماعي» مع وزارة الموارد البشرية وغرفة حائل" loading="lazy"></a>
+        <a class="news-img" href="https://x.com/adyhmzany/status/1999235317304283319" target="_blank" rel="noopener" aria-label="دورة «الاستثمار الاجتماعي» مع وزارة الموارد البشرية وغرفة حائل"><img src="assets/img/events/social-investment-post.jpg" alt="دورة «الاستثمار الاجتماعي» مع وزارة الموارد البشرية وغرفة حائل" loading="lazy"></a>
         <div class="news-body">
           <span class="news-tag">منشور على X</span>
           <h3>دورة «الاستثمار الاجتماعي» مع وزارة الموارد البشرية وغرفة حائل</h3>
@@ -98,30 +101,36 @@
         </div>
       </article>
       <article class="news-card">
-        <a class="news-img" href="https://x.com/Aenalhagegah" target="_blank" rel="noopener" aria-label="فتح المنشور على X"><img src="assets/img/events/jood-award-news.jpg" alt="تكريم جمعية جود حائل بحضور أمير المنطقة" loading="lazy"></a>
+        <a class="news-img" href="https://x.com/Aenalhagegah" target="_blank" rel="noopener" aria-label="تكريم جمعية جود حائل بحضور أمير المنطقة"><img src="assets/img/events/jood-award-news.jpg" alt="تكريم جمعية جود حائل بحضور أمير المنطقة" loading="lazy"></a>
         <div class="news-body">
           <span class="news-tag">خبر</span>
           <h3>تكريم جمعية جود حائل بحضور أمير المنطقة</h3>
-          <a class="news-go" href="https://x.com/Aenalhagegah" target="_blank" rel="noopener">اقرأ المنشور على X ←</a>
+          <a class="news-go" href="https://x.com/Aenalhagegah" target="_blank" rel="noopener">حساب صحيفة عين الحقيقة على X ←</a>
         </div>
       </article>
       <article class="news-card">
-        <a class="news-img" href="https://x.com/Aenalhagegah" target="_blank" rel="noopener" aria-label="فتح المنشور على X"><img src="assets/img/events/jood-award-post.jpg" alt="تكريم جمعية جود حائل في اليوم العالمي للتطوع 2025" loading="lazy"></a>
+        <a class="news-img" href="https://x.com/Aenalhagegah" target="_blank" rel="noopener" aria-label="تكريم جمعية جود حائل في اليوم العالمي للتطوع 2025"><img src="assets/img/events/jood-award-post.jpg" alt="تكريم جمعية جود حائل في اليوم العالمي للتطوع 2025" loading="lazy"></a>
         <div class="news-body">
           <span class="news-tag">منشور</span>
           <h3>تكريم جمعية جود حائل في اليوم العالمي للتطوع 2025</h3>
-          <a class="news-go" href="https://x.com/Aenalhagegah" target="_blank" rel="noopener">اقرأ المنشور على X ←</a>
+          <a class="news-go" href="https://x.com/Aenalhagegah" target="_blank" rel="noopener">حساب صحيفة عين الحقيقة على X ←</a>
         </div>
       </article>
     </section>
 
     <h2 class="section-title">معرض الصور</h2>
-    <section class="gallery ev-gallery car" data-carousel aria-label="معرض الصور">
+    <section class="gallery ev-gallery car" data-carousel data-db-images aria-label="معرض الصور">
       <figure class="ev-fig">
         <button class="thumb" type="button" data-lightbox="assets/img/events/workshop-room.jpg" data-caption="قاعة ورشة مع المدرب عدي الهمزاني" data-alt="قاعة ورشة مع المدرب عدي الهمزاني" aria-label="تكبير: قاعة ورشة مع المدرب عدي الهمزاني">
           <img src="assets/img/events/workshop-room.jpg" alt="قاعة ورشة مع المدرب عدي الهمزاني" loading="lazy">
         </button>
         <figcaption>قاعة ورشة مع المدرب عدي الهمزاني</figcaption>
+      </figure>
+      <figure class="ev-fig">
+        <button class="thumb" type="button" data-lightbox="assets/img/events/partnerships-workshop.jpg" data-caption="ورشة بناء الشراكات والتحالفات" data-alt="ورشة بناء الشراكات والتحالفات" aria-label="تكبير: ورشة بناء الشراكات والتحالفات">
+          <img src="assets/img/events/partnerships-workshop.jpg" alt="ورشة بناء الشراكات والتحالفات" loading="lazy">
+        </button>
+        <figcaption>ورشة بناء الشراكات والتحالفات</figcaption>
       </figure>
       <figure class="ev-fig">
         <button class="thumb" type="button" data-lightbox="assets/img/events/pmp-group.jpg" data-caption="صورة جماعية — دورة إدارة المشاريع الاحترافية PMP" data-alt="صورة جماعية — دورة إدارة المشاريع الاحترافية PMP" aria-label="تكبير: صورة جماعية — دورة إدارة المشاريع الاحترافية PMP">
@@ -233,6 +242,88 @@
       </figure>
     </section>
 
+    <h2 class="section-title" id="posters">لقاءات ودورات</h2>
+    <p class="muted poster-note">ملصقات لقاءات ودورات سابقة للتوثيق، ومواعيد التسجيل فيها منتهية.</p>
+    <section class="posters" aria-label="ملصقات اللقاءات والدورات">
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/ai-basics.jpg" data-caption="أساسيات الذكاء الاصطناعي — جمعية حائل للتنمية البشرية" data-alt="ملصق أساسيات الذكاء الاصطناعي، جمعية حائل للتنمية البشرية" aria-label="تكبير ملصق: أساسيات الذكاء الاصطناعي"><img src="assets/img/posters/ai-basics.jpg" alt="ملصق أساسيات الذكاء الاصطناعي، جمعية حائل للتنمية البشرية" loading="lazy"></button>
+        <figcaption><strong>أساسيات الذكاء الاصطناعي</strong><small>جمعية حائل للتنمية البشرية</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/what-books-dont-say.jpg" data-caption="ما لا تقوله الكتب — جمعية اعتبار · بيت الثقافة" data-alt="ملصق ما لا تقوله الكتب، جمعية اعتبار · بيت الثقافة" aria-label="تكبير ملصق: ما لا تقوله الكتب"><img src="assets/img/posters/what-books-dont-say.jpg" alt="ملصق ما لا تقوله الكتب، جمعية اعتبار · بيت الثقافة" loading="lazy"></button>
+        <figcaption><strong>ما لا تقوله الكتب</strong><small>جمعية اعتبار · بيت الثقافة</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/pmp-center.jpg" data-caption="إدارة المشاريع الاحترافية PMP — مركز التنمية الاجتماعية بحائل" data-alt="ملصق إدارة المشاريع الاحترافية PMP، مركز التنمية الاجتماعية بحائل" aria-label="تكبير ملصق: إدارة المشاريع الاحترافية PMP"><img src="assets/img/posters/pmp-center.jpg" alt="ملصق إدارة المشاريع الاحترافية PMP، مركز التنمية الاجتماعية بحائل" loading="lazy"></button>
+        <figcaption><strong>إدارة المشاريع الاحترافية PMP</strong><small>مركز التنمية الاجتماعية بحائل</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/safety-nashat.jpg" data-caption="ورشة الصحة والسلامة المهنية — جمعية نشاط" data-alt="ملصق ورشة الصحة والسلامة المهنية، جمعية نشاط" aria-label="تكبير ملصق: ورشة الصحة والسلامة المهنية"><img src="assets/img/posters/safety-nashat.jpg" alt="ملصق ورشة الصحة والسلامة المهنية، جمعية نشاط" loading="lazy"></button>
+        <figcaption><strong>ورشة الصحة والسلامة المهنية</strong><small>جمعية نشاط</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/social-investment.jpg" data-caption="الاستثمار الاجتماعي — غرفة حائل ووزارة الموارد البشرية" data-alt="ملصق الاستثمار الاجتماعي، غرفة حائل ووزارة الموارد البشرية" aria-label="تكبير ملصق: الاستثمار الاجتماعي"><img src="assets/img/posters/social-investment.jpg" alt="ملصق الاستثمار الاجتماعي، غرفة حائل ووزارة الموارد البشرية" loading="lazy"></button>
+        <figcaption><strong>الاستثمار الاجتماعي</strong><small>غرفة حائل ووزارة الموارد البشرية</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/social-investment-invite.jpg" data-caption="دعوة ورشة الاستثمار الاجتماعي — فرع وزارة الموارد البشرية بحائل" data-alt="ملصق دعوة ورشة الاستثمار الاجتماعي، فرع وزارة الموارد البشرية بحائل" aria-label="تكبير ملصق: دعوة ورشة الاستثمار الاجتماعي"><img src="assets/img/posters/social-investment-invite.jpg" alt="ملصق دعوة ورشة الاستثمار الاجتماعي، فرع وزارة الموارد البشرية بحائل" loading="lazy"></button>
+        <figcaption><strong>دعوة ورشة الاستثمار الاجتماعي</strong><small>فرع وزارة الموارد البشرية بحائل</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/partnerships.jpg" data-caption="بناء الشراكات والتحالفات الاستراتيجية — الجامعة العربية المفتوحة" data-alt="ملصق بناء الشراكات والتحالفات الاستراتيجية، الجامعة العربية المفتوحة" aria-label="تكبير ملصق: بناء الشراكات والتحالفات الاستراتيجية"><img src="assets/img/posters/partnerships.jpg" alt="ملصق بناء الشراكات والتحالفات الاستراتيجية، الجامعة العربية المفتوحة" loading="lazy"></button>
+        <figcaption><strong>بناء الشراكات والتحالفات الاستراتيجية</strong><small>الجامعة العربية المفتوحة</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/tqm.jpg" data-caption="إدارة الجودة الشاملة TQM — الجامعة العربية المفتوحة" data-alt="ملصق إدارة الجودة الشاملة TQM، الجامعة العربية المفتوحة" aria-label="تكبير ملصق: إدارة الجودة الشاملة TQM"><img src="assets/img/posters/tqm.jpg" alt="ملصق إدارة الجودة الشاملة TQM، الجامعة العربية المفتوحة" loading="lazy"></button>
+        <figcaption><strong>إدارة الجودة الشاملة TQM</strong><small>الجامعة العربية المفتوحة</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/digital-marketing.jpg" data-caption="التسويق الرقمي — الجامعة العربية المفتوحة وهدف" data-alt="ملصق التسويق الرقمي، الجامعة العربية المفتوحة وهدف" aria-label="تكبير ملصق: التسويق الرقمي"><img src="assets/img/posters/digital-marketing.jpg" alt="ملصق التسويق الرقمي، الجامعة العربية المفتوحة وهدف" loading="lazy"></button>
+        <figcaption><strong>التسويق الرقمي</strong><small>الجامعة العربية المفتوحة وهدف</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/sales-marketing.jpg" data-caption="المهارات الأساسية للمبيعات والتسويق — الجامعة العربية المفتوحة" data-alt="ملصق المهارات الأساسية للمبيعات والتسويق، الجامعة العربية المفتوحة" aria-label="تكبير ملصق: المهارات الأساسية للمبيعات والتسويق"><img src="assets/img/posters/sales-marketing.jpg" alt="ملصق المهارات الأساسية للمبيعات والتسويق، الجامعة العربية المفتوحة" loading="lazy"></button>
+        <figcaption><strong>المهارات الأساسية للمبيعات والتسويق</strong><small>الجامعة العربية المفتوحة</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/financial-awareness.jpg" data-caption="رحلة بنكي للوعي المالي — بنك الرياض والمركز الوطني للمسؤولية والدراسات" data-alt="ملصق رحلة بنكي للوعي المالي، بنك الرياض والمركز الوطني للمسؤولية والدراسات" aria-label="تكبير ملصق: رحلة بنكي للوعي المالي"><img src="assets/img/posters/financial-awareness.jpg" alt="ملصق رحلة بنكي للوعي المالي، بنك الرياض والمركز الوطني للمسؤولية والدراسات" loading="lazy"></button>
+        <figcaption><strong>رحلة بنكي للوعي المالي</strong><small>بنك الرياض والمركز الوطني للمسؤولية والدراسات</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/volunteering-library.jpg" data-caption="التطوع الوطني وصناعة المبادرات — بيت الثقافة · مكتبة حائل العامة" data-alt="ملصق التطوع الوطني وصناعة المبادرات، بيت الثقافة · مكتبة حائل العامة" aria-label="تكبير ملصق: التطوع الوطني وصناعة المبادرات"><img src="assets/img/posters/volunteering-library.jpg" alt="ملصق التطوع الوطني وصناعة المبادرات، بيت الثقافة · مكتبة حائل العامة" loading="lazy"></button>
+        <figcaption><strong>التطوع الوطني وصناعة المبادرات</strong><small>بيت الثقافة · مكتبة حائل العامة</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/volunteering-college.jpg" data-caption="التطوع الوطني وصناعة المبادرات — كلية الشريعة والقانون بجامعة حائل" data-alt="ملصق التطوع الوطني وصناعة المبادرات، كلية الشريعة والقانون بجامعة حائل" aria-label="تكبير ملصق: التطوع الوطني وصناعة المبادرات"><img src="assets/img/posters/volunteering-college.jpg" alt="ملصق التطوع الوطني وصناعة المبادرات، كلية الشريعة والقانون بجامعة حائل" loading="lazy"></button>
+        <figcaption><strong>التطوع الوطني وصناعة المبادرات</strong><small>كلية الشريعة والقانون بجامعة حائل</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/volunteering-jeel.jpg" data-caption="التطوع الوطني وصناعة المبادرات — فريق جيل وأمل" data-alt="ملصق التطوع الوطني وصناعة المبادرات، فريق جيل وأمل" aria-label="تكبير ملصق: التطوع الوطني وصناعة المبادرات"><img src="assets/img/posters/volunteering-jeel.jpg" alt="ملصق التطوع الوطني وصناعة المبادرات، فريق جيل وأمل" loading="lazy"></button>
+        <figcaption><strong>التطوع الوطني وصناعة المبادرات</strong><small>فريق جيل وأمل</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/environment.jpg" data-caption="بيئتنا مستقبلنا — جمعية جود وجمعية حائل للتنمية البشرية" data-alt="ملصق بيئتنا مستقبلنا، جمعية جود وجمعية حائل للتنمية البشرية" aria-label="تكبير ملصق: بيئتنا مستقبلنا"><img src="assets/img/posters/environment.jpg" alt="ملصق بيئتنا مستقبلنا، جمعية جود وجمعية حائل للتنمية البشرية" loading="lazy"></button>
+        <figcaption><strong>بيئتنا مستقبلنا</strong><small>جمعية جود وجمعية حائل للتنمية البشرية</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/pmp-millennium.jpg" data-caption="إدارة المشاريع الاحترافية PMP — فندق ملينيوم" data-alt="ملصق إدارة المشاريع الاحترافية PMP، فندق ملينيوم" aria-label="تكبير ملصق: إدارة المشاريع الاحترافية PMP"><img src="assets/img/posters/pmp-millennium.jpg" alt="ملصق إدارة المشاريع الاحترافية PMP، فندق ملينيوم" loading="lazy"></button>
+        <figcaption><strong>إدارة المشاريع الاحترافية PMP</strong><small>فندق ملينيوم</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/king-abdulaziz.jpg" data-caption="سيرة الملك عبدالعزيز — لقاء وثائقي" data-alt="ملصق سيرة الملك عبدالعزيز، لقاء وثائقي" aria-label="تكبير ملصق: سيرة الملك عبدالعزيز"><img src="assets/img/posters/king-abdulaziz.jpg" alt="ملصق سيرة الملك عبدالعزيز، لقاء وثائقي" loading="lazy"></button>
+        <figcaption><strong>سيرة الملك عبدالعزيز</strong><small>لقاء وثائقي</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/nafi-invite.jpg" data-caption="دعوة حفل اليوم العالمي للتطوع — مركز نافع · مؤسسة الأميرة العنود" data-alt="ملصق دعوة حفل اليوم العالمي للتطوع، مركز نافع · مؤسسة الأميرة العنود" aria-label="تكبير ملصق: دعوة حفل اليوم العالمي للتطوع"><img src="assets/img/posters/nafi-invite.jpg" alt="ملصق دعوة حفل اليوم العالمي للتطوع، مركز نافع · مؤسسة الأميرة العنود" loading="lazy"></button>
+        <figcaption><strong>دعوة حفل اليوم العالمي للتطوع</strong><small>مركز نافع · مؤسسة الأميرة العنود</small></figcaption>
+      </figure>
+      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/deaf-invite.jpg" data-caption="دعوة قيلة الصم وضعاف السمع — جمعية الصم وضعاف السمع بحائل" data-alt="ملصق دعوة قيلة الصم وضعاف السمع، جمعية الصم وضعاف السمع بحائل" aria-label="تكبير ملصق: دعوة قيلة الصم وضعاف السمع"><img src="assets/img/posters/deaf-invite.jpg" alt="ملصق دعوة قيلة الصم وضعاف السمع، جمعية الصم وضعاف السمع بحائل" loading="lazy"></button>
+        <figcaption><strong>دعوة قيلة الصم وضعاف السمع</strong><small>جمعية الصم وضعاف السمع بحائل</small></figcaption>
+      </figure>
+    </section>
+    <div class="cta-row poster-more"><button class="btn btn-ghost" type="button" data-more-posters>عرض كل الملصقات</button></div>
+
   </div>
   <footer class="site-footer">
     <div class="footer-brand">
@@ -247,7 +338,7 @@
     <div class="footer-dev">
       <span>تصميم وتطوير وتشغيل: منصة تيرا للخدمات المتكاملة</span>
     </div>
-    <p class="footer-version">الإصدار 1.1.4</p>
+    <p class="footer-version">الإصدار 1.2.0</p>
   </footer>
 </main>
 
@@ -258,9 +349,10 @@
   <a href="contact.html"><img src="assets/icons/chat.png" alt="" width="24" height="24">تواصل</a>
 </nav>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/motion.js"></script>
-<script src="assets/js/carousel.js"></script>
+<script src="assets/js/config.js?v=1.2.0"></script>
+<script src="assets/js/api.js?v=1.2.0"></script>
+<script src="assets/js/main.js?v=1.2.0"></script>
+<script src="assets/js/motion.js?v=1.2.0"></script>
+<script src="assets/js/carousel.js?v=1.2.0"></script>
 </body>
 </html>

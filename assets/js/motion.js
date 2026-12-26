@@ -5,8 +5,9 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- شاشة الافتتاح ----------
-     تظهر في كل تحميل وكل انتقال بين الصفحات:
-     الشعار يظهر، ثم العبارة تنزل حرفاً حرفاً، ثم تنفتح الشاشة نصفين (≈ 3.9 ثانية). */
+     تظهر مرة واحدة في الزيارة، وتُتخطى بالضغط. */
+  var seen = false;
+  try { seen = sessionStorage.getItem("splash") === "1"; sessionStorage.setItem("splash", "1"); } catch (e) { seen = false; }
   var splash = document.getElementById("splash");
   var playing = false;
   var timers = [];
@@ -37,7 +38,7 @@
 
   if (splash) {
     buildWords(splash.querySelector(".splash-hi"));
-    if (reduce) {
+    if (reduce || seen) {
       finishSplash();
     } else {
       splash.classList.remove("is-gone");
@@ -47,24 +48,6 @@
       splash.addEventListener("click", function () { if (playing) finishSplash(); });
     }
   }
-
-  /* عند الانتقال: الشاشة تُغلق بنفس الأسلوب ثم تُفتح في الصفحة الجديدة */
-  document.addEventListener("click", function (e) {
-    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    var a = e.target.closest && e.target.closest("a[href]");
-    if (!a) return;
-    var href = a.getAttribute("href");
-    if (!href || href.charAt(0) === "#" || a.target || a.hasAttribute("download")) return;
-    if (/^(https?:|mailto:|tel:)/i.test(href)) return;
-    if (href.split("#")[0] === location.pathname.split("/").pop()) return;
-    if (!splash || reduce) return;
-    e.preventDefault();
-    timers.forEach(clearTimeout);
-    playing = false;
-    splash.classList.remove("is-gone", "play");
-    splash.classList.add("closing");
-    setTimeout(function () { window.location.href = href; }, 720);
-  });
 
   /* ---------- النقر بتأثير الموجة على القوالب والأزرار ---------- */
   var RIPPLE_SEL = ".card, .btn, .list-item, .channel, .tab, .stat, .file-row, .nav-list a, .bottomnav a, .gallery button.thumb, .star-btn";
@@ -84,26 +67,25 @@
     setTimeout(function () { if (dot.parentNode) dot.parentNode.removeChild(dot); }, 700);
   });
 
-  /* ---------- ظهور العناصر عند التمرير (في الاتجاهين) ----------
-     عند الدخول للشاشة: القالب وأيقوناته تتحرك ثم تستقر.
-     عند الخروج: تعود لوضعها الأول، فتتحرك من جديد عند الرجوع. */
+  /* ---------- ظهور العناصر عند التمرير ----------
+     تظهر مرة واحدة وتبقى ظاهرة. النماذج مستثناة حتى لا تختفي أثناء التعبئة. */
   if (!reduce && "IntersectionObserver" in window) {
     var targets = Array.prototype.slice.call(document.querySelectorAll(
-      ".hero-text > *, .stat, .card, .file-row, .list-item, .section-title, .page-head > *, .video-stage, .split > *, .channel, .steps li, .achv-item, .method-step, .skill, .duty, .pull-quote, .goal, .bento-card, .hv-step, .hv-quote"
+      ".hero-text > *, .stat, .card:not(form), .section-title, .page-head > *, .method-step, .skill, .duty, .pull-quote, .goal, .hv-step, .hv-quote, .achv-item"
     ));
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -4% 0px" });
     targets.forEach(function (el, i) {
       el.classList.add("reveal");
       el.style.setProperty("--d", (i % 4) * 90 + "ms");
+      io.observe(el);
     });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.classList.toggle("in", entry.isIntersecting);
-      });
-    }, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" });
-    targets.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- الأرقام: تعدّ عند الظهور، وتعود للصفر عند الخروج ---------- */
+  /* ---------- الأرقام: تعدّ مرة واحدة عند الظهور ---------- */
   (function () {
     var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
     if (!nodes.length || reduce || !("IntersectionObserver" in window)) return;
@@ -126,16 +108,11 @@
       }
       el._raf = requestAnimationFrame(step);
     }
-    function reset(el) {
-      cancelAnimationFrame(el._raf || 0);
-      render(el, 0);
-    }
-    nodes.forEach(reset);
     var io2 = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) run(en.target); else reset(en.target);
+        if (en.isIntersecting) { io2.unobserve(en.target); run(en.target); }
       });
-    }, { threshold: 0.6 });
+    }, { threshold: 0.3 });
     nodes.forEach(function (el) { io2.observe(el); });
   })();
 })();

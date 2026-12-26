@@ -8,25 +8,24 @@
 <meta name="theme-color" content="#0b2d55">
 <meta property="og:title" content="مكتبة الملفات | عدي بن سعيد الهمزاني — مدرب ومستشار">
 <meta property="og:description" content="مكتبة الملفات الخاصة بالمدرب عدي الهمزاني، ستُضاف قريباً.">
-<meta property="og:image" content="assets/logo/logo-480.png">
+<meta property="og:image" content="https://msjtr.github.io/-oday-alhamzani-training-consulting/assets/logo/logo-480.png">
 <meta property="og:locale" content="ar_SA">
 <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/motion.css">
-<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/style.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/motion.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/sections.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/v2.css?v=1.2.0">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-panel l"></div>
   <div class="splash-panel r"></div>
   <div class="splash-inner">
-    <img class="splash-logo" src="assets/logo/logo.png" alt="" width="953" height="452">
+    <img class="splash-logo" src="assets/logo/logo.webp" alt="" width="953" height="452">
     <span class="splash-line"></span>
     <span class="splash-hi">أهلاً بك</span>
   </div>
@@ -57,7 +56,7 @@
         <li style="--i:6"><a href="contact.html"><img class="icon-sm" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy"><span>مركز التواصل</span></a></li>
     </ul>
   </nav>
-  <p class="side-version">الإصدار 1.1.4</p>
+  <p class="side-version">الإصدار 1.2.0</p>
 </aside>
 
 <main id="main" class="main">
@@ -66,14 +65,15 @@
       <div class="pg-hero-text">
         <span class="eyebrow">مكتبة الملفات</span>
         <h1>مكتبة الملفات</h1>
-        <p>السيرة الذاتية وأدلة الحقائب وخطابات الشكر، ستُضاف هنا بصيغة PDF فور استلامها.</p>
+        <p>السيرة الذاتية وأدلة الحقائب وخطابات الشكر بصيغة PDF.</p>
       </div>
       <span class="pg-hero-mark" aria-hidden="true"><img src="assets/logo/emblem-192.png" alt="" width="192" height="192"></span>
     </header>
 
-    <section class="card" style="text-align:center;padding:32px">
+    <section class="files-db" data-db-files hidden aria-label="الملفات"></section>
+    <section class="card" data-files-empty style="text-align:center;padding:32px">
       <h2 style="font-size:22px">الملفات قيد الإعداد</h2>
-      <p class="muted">السيرة الذاتية وأدلة الحقائب وخطابات الشكر لم تُرفع بعد إلى الموقع. للحصول عليها الآن تواصل معنا.</p>
+      <p class="muted">للحصول على السيرة الذاتية أو أدلة الحقائب الآن تواصل معنا.</p>
       <div class="cta-row" style="justify-content:center"><a class="btn btn-navy" href="contact.html">طلب الملفات</a></div>
     </section>
 
@@ -91,7 +91,7 @@
     <div class="footer-dev">
       <span>تصميم وتطوير وتشغيل: منصة تيرا للخدمات المتكاملة</span>
     </div>
-    <p class="footer-version">الإصدار 1.1.4</p>
+    <p class="footer-version">الإصدار 1.2.0</p>
   </footer>
 </main>
 
@@ -102,9 +102,10 @@
   <a href="contact.html"><img src="assets/icons/chat.png" alt="" width="24" height="24">تواصل</a>
 </nav>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/motion.js"></script>
-<script src="assets/js/carousel.js"></script>
+<script src="assets/js/config.js?v=1.2.0"></script>
+<script src="assets/js/api.js?v=1.2.0"></script>
+<script src="assets/js/main.js?v=1.2.0"></script>
+<script src="assets/js/motion.js?v=1.2.0"></script>
+<script src="assets/js/carousel.js?v=1.2.0"></script>
 </body>
 </html>

@@ -6,18 +6,6 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  /* ---------- رابط منصة تيرا ---------- */
-  $$("[data-terra-link]").forEach(function (a) {
-    if (CFG.TERRA_URL) {
-      a.setAttribute("href", CFG.TERRA_URL);
-      a.setAttribute("target", "_blank");
-      a.setAttribute("rel", "noopener");
-    } else {
-      a.setAttribute("aria-disabled", "true");
-      a.addEventListener("click", function (e) { e.preventDefault(); });
-    }
-  });
-
   /* ---------- Drawer (الجوال) ---------- */
   var sidebar = $(".sidebar");
   var scrim = $(".scrim");
@@ -64,29 +52,6 @@
   $$("[data-lightbox]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       openLightbox(btn.getAttribute("data-lightbox"), btn.getAttribute("data-caption"), btn.getAttribute("data-alt"));
-    });
-  });
-
-  /* ---------- مشغّل الفيديو ---------- */
-  $$(".video-stage").forEach(function (stage) {
-    var btn = $(".play-overlay", stage);
-    var note = stage.parentNode.querySelector(".video-note");
-    var src = stage.getAttribute("data-src");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      if (!src) {
-        if (note) note.textContent = "هذا الفيديو قيد الإضافة. يتم عرضه هنا فور إضافة رابطه في ملف الإعدادات.";
-        return;
-      }
-      var v = document.createElement("video");
-      v.src = src;
-      v.controls = true;
-      v.autoplay = true;
-      v.playsInline = true;
-      v.setAttribute("preload", "metadata");
-      v.setAttribute("poster", stage.getAttribute("data-poster") || "");
-      stage.innerHTML = "";
-      stage.appendChild(v);
     });
   });
 
@@ -137,111 +102,122 @@
     if (!selectService(initial)) selectService(serviceItems[0].getAttribute("data-service-item"));
   }
 
-  /* ---------- اختيار النجوم ---------- */
-  $$(".stars").forEach(function (wrap) {
-    var input = $("input[type='hidden']", wrap);
-    var btns = $$(".star-btn", wrap);
-    var label = wrap.parentNode.querySelector(".star-label");
-    function paint(value) {
-      btns.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-value")) <= value));
-      });
-      if (label) label.textContent = value ? value + " من 5" : "اختر التقييم";
-    }
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var v = Number(b.getAttribute("data-value"));
-        input.value = String(v);
-        paint(v);
-        wrap.parentNode.querySelector(".field-error") && (wrap.parentNode.querySelector(".field-error").hidden = true);
-      });
-    });
-    paint(0);
-  });
-
   /* ---------- النماذج ---------- */
+  var TABLES = { course_survey: "course_surveys", site_survey: "site_surveys", contact: "contact_messages" };
+  var THANKS = {
+    course_survey: "نشكرك من أعماق قلوبنا على تخصيصك الوقت لمشاركة رأيك. ملاحظاتك تساعدنا على تحسين جودة الدورات التدريبية.",
+    site_survey: "شكرًا لوقتك. وصلتنا مشاركتك وسنستفيد منها في تحسين الموقع والخدمة.",
+    contact: "وصلتنا رسالتك، وسيتواصل معك فريق عدي الهمزاني."
+  };
   function showMsg(form, type, text) {
     var box = $(".form-msg", form);
     if (!box) return;
-    box.className = "form-msg " + (type === "ok" ? "ok" : "err");
+    box.className = "form-msg " + type;
     box.textContent = text;
     box.hidden = false;
     box.setAttribute("role", type === "ok" ? "status" : "alert");
   }
 
-  function sendPayload(payload) {
-    if (CFG.FORM_ENDPOINT) {
-      var headers = Object.assign({ "Content-Type": "application/json" }, CFG.FORM_HEADERS || {});
-      return fetch(CFG.FORM_ENDPOINT, { method: "POST", headers: headers, body: JSON.stringify(payload) })
-        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return true; });
-    }
-    /* لا توجد نقطة استقبال بعد: نفتح البريد برسالة جاهزة */
-    var subject = payload.form_type === "evaluation" ? "تقييم دورة" : "طلب خدمة أو تواصل";
-    var body = Object.keys(payload).filter(function (k) { return k !== "form_type"; })
-      .map(function (k) { return k + ": " + payload[k]; }).join("\n");
-    window.location.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    return Promise.resolve(false);
+  /* سؤال الموافقة على النشر يظهر عند كتابة مشاركة */
+  var testimony = $("#testimony"), consentBox = $("[data-consent]");
+  function syncConsent() {
+    if (!testimony || !consentBox) return;
+    var on = testimony.value.trim() !== "";
+    consentBox.hidden = !on;
+    $("select", consentBox).disabled = !on;
   }
+  if (testimony) { testimony.addEventListener("input", syncConsent); syncConsent(); }
 
   $$("form[data-form]").forEach(function (form) {
     var type = form.getAttribute("data-form");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var msg = $(".form-msg", form);
-      if (msg) msg.hidden = true;
-
-      /* التحقق من النجوم */
-      var ratingErr = false;
-      $$(".stars", form).forEach(function (wrap) {
-        var input = $("input[type='hidden']", wrap);
-        var err = wrap.parentNode.querySelector(".field-error");
-        if (!input.value && wrap.hasAttribute("data-required")) {
-          ratingErr = true;
-          if (err) err.hidden = false;
-        }
-      });
-      if (ratingErr) { showMsg(form, "err", "يرجى اختيار التقييم لكل بند قبل الإرسال."); return; }
       if (!form.checkValidity()) { form.reportValidity(); return; }
-
-      var data = new FormData(form);
-      var payload = { form_type: type };
-      data.forEach(function (v, k) { if (String(v).trim() !== "") payload[k] = String(v).trim(); });
-      payload.created_at = new Date().toISOString();
-      payload.page = location.pathname;
-
+      var row = {};
+      new FormData(form).forEach(function (v, k) { v = String(v).trim(); if (v) row[k] = v; });
+      var bot = row.website; delete row.website;
+      if (type === "contact") {
+        var svc = $("select", form);
+        row = { sender_name: row.name, phone: row.phone, message: row.message };
+        if (svc.value) row.subject = svc.options[svc.selectedIndex].text;
+      }
+      if (row.overall) row.overall = Number(row.overall);
       var btn = $("button[type='submit']", form);
-      if (btn) { btn.disabled = true; btn.textContent = "جارٍ الإرسال…"; }
-
-      sendPayload(payload).then(function (saved) {
-        if (saved === false && !CFG.FORM_ENDPOINT) {
-          showMsg(form, "ok", "فتحنا برنامج البريد لإرسال رسالتك. إذا لم يُفتح، راسلنا مباشرة على " + CFG.email + ".");
-        } else {
-          showMsg(form, "ok", type === "evaluation"
-            ? "شكراً لمشاركتك! تم استلام تقييمك بنجاح وسيتم مراجعته ونشره في لوحة آراء العملاء."
-            : "تم استلام رسالتك بنجاح، سيتواصل معك فريق عدي الهمزاني في أقرب وقت.");
-        }
-        form.reset();
-        $$(".stars", form).forEach(function (wrap) {
-          $$(".star-btn", wrap).forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-          var lbl = wrap.parentNode.querySelector(".star-label");
-          if (lbl) lbl.textContent = "اختر التقييم";
-        });
+      btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
+      (bot ? Promise.resolve() : window.API.insert(TABLES[type], row)).then(function () {
+        form.reset(); syncConsent();
+        showMsg(form, "ok", THANKS[type]);
       }).catch(function () {
-        showMsg(form, "err", "تعذّر إرسال الرسالة الآن. يرجى المحاولة لاحقاً أو التواصل عبر واتساب.");
-      }).then(function () {
-        if (btn) { btn.disabled = false; btn.textContent = btn.getAttribute("data-label") || "إرسال"; }
-      });
+        /* الإجابات تبقى في النموذج ليعيد الزائر المحاولة */
+        showMsg(form, "err", "لم يتم الإرسال، وإجاباتك ما زالت محفوظة أمامك. أعد المحاولة أو راسلنا على واتساب " + CFG.phoneDisplay + ".");
+      }).then(function () { btn.disabled = false; btn.textContent = btn.getAttribute("data-label"); });
     });
   });
 
-  /* ---------- تعبئة نموذج التواصل من رابط الخدمة ?service=ID ---------- */
-  var params = new URLSearchParams(location.search);
-  var preset = params.get("service");
-  if (preset) {
-    var sel = $("select[name='service']");
-    if (sel) {
-      var opt = $("option[value='" + preset.replace(/'/g, "") + "']", sel);
-      if (opt) sel.value = preset;
-    }
+  /* اختيار الخدمة تلقائياً عند القدوم من صفحة الخدمات */
+  var svcSel = $("form[data-form='contact'] #service"), want = new URLSearchParams(location.search).get("service");
+  if (svcSel && want && $$("option", svcSel).some(function (o) { return o.value === want; })) svcSel.value = want;
+
+  /* ---------- محتوى من قاعدة البيانات (المكتوب في الصفحة يبقى عند تعذر الاتصال) ---------- */
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function quiet() {}
+  var courseList = $("[data-courses]"), courseSel = $("#course");
+  if (window.API && (courseList || courseSel)) {
+    API.read("services_courses?select=title&is_published=is.true&slug=not.in.(plant,leadership,kits)&order=sort_order.asc,created_at.asc").then(function (rows) {
+      if (!rows.length) return;
+      if (courseList) courseList.replaceChildren.apply(courseList, rows.map(function (r) { return make("li", "", r.title); }));
+      if (courseSel) {
+        var cur = courseSel.value;
+        $$("option", courseSel).slice(1).forEach(function (o) { o.remove(); });
+        rows.forEach(function (r) { var o = make("option", "", r.title); o.value = r.title; courseSel.append(o); });
+        if (cur) courseSel.value = cur;
+      }
+    }).catch(quiet);
+  }
+  var testi = $("[data-testimonials]");
+  if (window.API && testi) {
+    API.read("rpc/approved_testimonials").then(function (rows) {
+      if (!rows.length) return;
+      var grid = $(".testi-grid", testi);
+      rows.slice(0, 9).forEach(function (r) {
+        var f = make("figure", "testi-card"), st = make("div", "testi-stars", "★★★★★".slice(0, r.rating));
+        st.setAttribute("aria-label", r.rating + " من 5");
+        f.append(st, make("blockquote", "", r.testimony), make("figcaption", "", r.author || "أحد العملاء"));
+        grid.append(f);
+      });
+      testi.hidden = false;
+    }).catch(quiet);
+  }
+  function safe(u) { return /^https:\/\//.test(u); }
+  var files = $("[data-db-files]");
+  if (window.API && files) {
+    API.read("media_files?select=title,url&type=eq.pdf&is_published=is.true&order=sort_order.asc,created_at.desc").then(function (rows) {
+      rows = rows.filter(function (r) { return safe(r.url); });
+      if (!rows.length) return;
+      rows.forEach(function (r) {
+        var a = make("a", "file-link"); a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+        a.append(make("span", "file-tag", "PDF"), make("strong", "", r.title), make("span", "file-go", "فتح ←"));
+        files.append(a);
+      });
+      files.hidden = false; $("[data-files-empty]").hidden = true;
+    }).catch(quiet);
+  }
+  var gal = $("[data-db-images]");
+  if (window.API && gal) {
+    API.read("media_files?select=title,url&type=eq.img&is_published=is.true&order=sort_order.asc,created_at.desc").then(function (rows) {
+      rows.filter(function (r) { return safe(r.url); }).reverse().forEach(function (r) {
+        var f = make("figure", "ev-fig"), b = make("button", "thumb"), i = make("img");
+        b.type = "button"; i.src = r.url; i.alt = r.title; i.loading = "lazy"; b.append(i);
+        b.addEventListener("click", function () { openLightbox(r.url, r.title, r.title); });
+        f.append(b, make("figcaption", "", r.title)); gal.prepend(f);
+      });
+    }).catch(quiet);
+  }
+
+  /* الملصقات: تظهر ثمانية ثم الباقي بالضغط */
+  var more = $("[data-more-posters]"), posters = $$(".poster");
+  if (more) {
+    posters.slice(8).forEach(function (p) { p.hidden = true; });
+    more.addEventListener("click", function () { posters.forEach(function (p) { p.hidden = false; }); more.parentNode.hidden = true; });
   }
 })();

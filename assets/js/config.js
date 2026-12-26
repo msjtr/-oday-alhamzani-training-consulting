@@ -1,14 +1,9 @@
 /* إعدادات الموقع — عدّل هذه القيم فقط دون المساس بباقي الملفات.
-   FORM_ENDPOINT: رابط نقطة استقبال النماذج (مثلاً Supabase REST أو Edge Function).
-   إذا بقي فارغاً يفتح الموقع بريد المستخدم برسالة جاهزة بدلاً من الحفظ في قاعدة البيانات. */
+   SUPABASE_KEY مفتاح عام مخصص للمتصفح، والحماية في صلاحيات الجداول. لا تضع هنا أي مفتاح سري. */
 window.SITE_CONFIG = {
   ownerName: "عدي بن سعيد الهمزاني",
   phoneDisplay: "0503174572",
-  phoneIntl: "+966503174572",
   whatsapp: "966503174572",
-  email: "Adysaid@gmail.com",
-  FORM_ENDPOINT: "",
-  FORM_HEADERS: {},
-  /* رابط منصة تيرا (يظهر أسفل كل صفحة) */
-  TERRA_URL: "https://staging.tera-services.com.sa"
+  SUPABASE_URL: "https://akdiuiwzexhhqfdzihji.supabase.co",
+  SUPABASE_KEY: "sb_publishable_o9AglrN-dDm5qpPwM_d21A_UeJnOMp8"
 };

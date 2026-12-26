@@ -3,13 +3,15 @@
 
 الاستخدام:  python3 scripts/build.py
 الناتج:      index.html, about.html, services.html, media.html,
-             files.html, evaluations.html, contact.html, manifest.webmanifest
+             files.html, evaluations.html, contact.html, login.html, admin.html, manifest.webmanifest
 """
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "1.1.4"  # رقم الإصدار: يُرفع مع كل نسخة جديدة
+VERSION = "1.2.0"  # رقم الإصدار: يُرفع مع كل نسخة جديدة
+
+SITE = "https://msjtr.github.io/-oday-alhamzani-training-consulting/"
 
 NAV = [
     ("index.html", "الرئيسية", "home", "index"),
@@ -33,7 +35,7 @@ def icon(name, cls="icon"):
     return f'<img class="{cls}" src="assets/icons/{name}.png" alt="" width="240" height="240" loading="lazy">'
 
 
-def head(title, desc):
+def head(title, desc, robots=""):
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -41,21 +43,20 @@ def head(title, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title} | عدي الهمزاني للتدريب والتطوير</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0b2d55">
+{robots}<meta name="theme-color" content="#0b2d55">
 <meta property="og:title" content="{title} | عدي بن سعيد الهمزاني — مدرب ومستشار">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="assets/logo/logo-480.png">
+<meta property="og:image" content="{SITE}assets/logo/logo-480.png">
 <meta property="og:locale" content="ar_SA">
 <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/motion.css">
-<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/style.css?v={VERSION}">
+<link rel="stylesheet" href="assets/css/motion.css?v={VERSION}">
+<link rel="stylesheet" href="assets/css/sections.css?v={VERSION}">
+<link rel="stylesheet" href="assets/css/v2.css?v={VERSION}">
 </head>
 """
 
@@ -79,7 +80,7 @@ def shell(active, page_title, body):
   <div class="splash-panel l"></div>
   <div class="splash-panel r"></div>
   <div class="splash-inner">
-    <img class="splash-logo" src="assets/logo/logo.png" alt="" width="953" height="452">
+    <img class="splash-logo" src="assets/logo/logo.webp" alt="" width="953" height="452">
     <span class="splash-line"></span>
     <span class="splash-hi">أهلاً بك</span>
   </div>
@@ -132,17 +133,18 @@ def shell(active, page_title, body):
 {bottom_items}
 </nav>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/motion.js"></script>
-<script src="assets/js/carousel.js"></script>
+<script src="assets/js/config.js?v={VERSION}"></script>
+<script src="assets/js/api.js?v={VERSION}"></script>
+<script src="assets/js/main.js?v={VERSION}"></script>
+<script src="assets/js/motion.js?v={VERSION}"></script>
+<script src="assets/js/carousel.js?v={VERSION}"></script>
 </body>
 </html>
 """
 
 
-def page(filename, active, title, desc, body):
-    html = head(title, desc) + shell(active, title, body)
+def page(filename, active, title, desc, body, robots=""):
+    html = head(title, desc, robots) + shell(active, title, body)
     (ROOT / filename).write_text(html, encoding="utf-8")
 
 
@@ -186,11 +188,11 @@ NEWS = [
 ]
 NEWS_HOME = "\n".join(
     f"""      <article class="news-card">
-        <a class="news-img" href="{url}" target="_blank" rel="noopener" aria-label="فتح المنشور على X"><img src="assets/img/events/{name}.jpg" alt="{title}" loading="lazy"></a>
+        <a class="news-img" href="{url}" target="_blank" rel="noopener" aria-label="{title}"><img src="assets/img/events/{name}.jpg" alt="{title}" loading="lazy"></a>
         <div class="news-body">
           <span class="news-tag">{tag}</span>
           <h3>{title}</h3>
-          <a class="news-go" href="{url}" target="_blank" rel="noopener">اقرأ المنشور على X ←</a>
+          <a class="news-go" href="{url}" target="_blank" rel="noopener">{"اقرأ المنشور على X ←" if "/status/" in url else "حساب صحيفة عين الحقيقة على X ←"}</a>
         </div>
       </article>"""
     for name, title, tag, url in NEWS
@@ -201,6 +203,43 @@ YT_HTML = "\n".join(
         <figcaption>{title}</figcaption>
       </figure>"""
     for vid, title in YOUTUBE
+)
+
+VIDEO_CARD = """      <figure class="yt-card">
+        <div class="yt-frame"><video controls preload="none" playsinline poster="assets/video/seasonal-tourism-interview.jpg"><source src="assets/video/seasonal-tourism-interview.mp4" type="video/mp4"></video></div>
+        <figcaption>لقاء عدي الهمزاني مع قناة الإخبارية في ملتقى السياحة الموسمية بحائل</figcaption>
+      </figure>
+"""
+YT_HTML = VIDEO_CARD + YT_HTML
+
+# ملصقات لقاءات ودورات سابقة (بلا أسعار ولا حسابات بنكية)
+POSTERS = [
+    ("ai-basics", "أساسيات الذكاء الاصطناعي", "جمعية حائل للتنمية البشرية"),
+    ("what-books-dont-say", "ما لا تقوله الكتب", "جمعية اعتبار · بيت الثقافة"),
+    ("pmp-center", "إدارة المشاريع الاحترافية PMP", "مركز التنمية الاجتماعية بحائل"),
+    ("safety-nashat", "ورشة الصحة والسلامة المهنية", "جمعية نشاط"),
+    ("social-investment", "الاستثمار الاجتماعي", "غرفة حائل ووزارة الموارد البشرية"),
+    ("social-investment-invite", "دعوة ورشة الاستثمار الاجتماعي", "فرع وزارة الموارد البشرية بحائل"),
+    ("partnerships", "بناء الشراكات والتحالفات الاستراتيجية", "الجامعة العربية المفتوحة"),
+    ("tqm", "إدارة الجودة الشاملة TQM", "الجامعة العربية المفتوحة"),
+    ("digital-marketing", "التسويق الرقمي", "الجامعة العربية المفتوحة وهدف"),
+    ("sales-marketing", "المهارات الأساسية للمبيعات والتسويق", "الجامعة العربية المفتوحة"),
+    ("financial-awareness", "رحلة بنكي للوعي المالي", "بنك الرياض والمركز الوطني للمسؤولية والدراسات"),
+    ("volunteering-library", "التطوع الوطني وصناعة المبادرات", "بيت الثقافة · مكتبة حائل العامة"),
+    ("volunteering-college", "التطوع الوطني وصناعة المبادرات", "كلية الشريعة والقانون بجامعة حائل"),
+    ("volunteering-jeel", "التطوع الوطني وصناعة المبادرات", "فريق جيل وأمل"),
+    ("environment", "بيئتنا مستقبلنا", "جمعية جود وجمعية حائل للتنمية البشرية"),
+    ("pmp-millennium", "إدارة المشاريع الاحترافية PMP", "فندق ملينيوم"),
+    ("king-abdulaziz", "سيرة الملك عبدالعزيز", "لقاء وثائقي"),
+    ("nafi-invite", "دعوة حفل اليوم العالمي للتطوع", "مركز نافع · مؤسسة الأميرة العنود"),
+    ("deaf-invite", "دعوة قيلة الصم وضعاف السمع", "جمعية الصم وضعاف السمع بحائل"),
+]
+POSTERS_HTML = "\n".join(
+    f"""      <figure class="poster">
+        <button class="thumb" type="button" data-lightbox="assets/img/posters/{n}.jpg" data-caption="{t} — {o}" data-alt="ملصق {t}، {o}" aria-label="تكبير ملصق: {t}"><img src="assets/img/posters/{n}.jpg" alt="ملصق {t}، {o}" loading="lazy"></button>
+        <figcaption><strong>{t}</strong><small>{o}</small></figcaption>
+      </figure>"""
+    for n, t, o in POSTERS
 )
 
 HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
@@ -221,7 +260,7 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
         <span class="float-icon fi-2"><img src="assets/icons/trophy.png" alt=""></span>
         <span class="float-icon fi-3"><img src="assets/icons/star.png" alt=""></span>
         <span class="float-icon fi-4"><img src="assets/icons/calendar.png" alt=""></span>
-        <div class="portrait-ring"><img src="assets/img/trainer-portrait.png" alt="عدي بن سعيد الهمزاني" width="720" height="720"></div>
+        <div class="portrait-ring"><img src="assets/img/trainer-portrait.webp" alt="عدي بن سعيد الهمزاني" width="720" height="720"></div>
       </div>
     </section>
 
@@ -246,11 +285,11 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
     <div class="hv-head">
       <div>
         <span class="hv-kicker">فيديوهات</span>
-        <h2 class="section-title">من قناتي على يوتيوب</h2>
+        <h2 class="section-title">لقاءات ومداخلات</h2>
       </div>
       <a class="hv-more" href="media.html">كل الفيديوهات ←</a>
     </div>
-    <section class="yt-embeds yt-home car" data-carousel aria-label="فيديوهات يوتيوب">
+    <section class="yt-embeds yt-home car" data-carousel aria-label="الفيديوهات">
 {YT_HTML}
     </section>
 
@@ -266,6 +305,10 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
         <figure class="ps-item">
           <img src="assets/img/events/presenting.jpg" alt="المدرب أثناء التقديم" loading="lazy">
           <figcaption>المدرب أثناء التقديم</figcaption>
+        </figure>
+        <figure class="ps-item">
+          <img src="assets/img/events/partnerships-workshop.jpg" alt="ورشة بناء الشراكات والتحالفات" loading="lazy">
+          <figcaption>ورشة بناء الشراكات والتحالفات</figcaption>
         </figure>
         <figure class="ps-item">
           <img src="assets/img/events/pmp-group.jpg" alt="دورة إدارة المشاريع الاحترافية PMP" loading="lazy">
@@ -337,6 +380,11 @@ HOME = f"""    <section class="hero hero-home" aria-labelledby="hero-title">
         <span class="hv-quote-by">عدي الهمزاني</span>
       </div>
       <a class="btn btn-navy" href="https://t.me/Adysaid4/Adysaid4" target="_blank" rel="noopener">سجّل في الدورات</a>
+    </section>
+
+    <section class="testi" data-testimonials hidden aria-label="آراء العملاء">
+      <h2 class="section-title">آراء العملاء</h2>
+      <div class="testi-grid"></div>
     </section>
 
     <h2 class="section-title">منهجيتي في العمل</h2>
@@ -515,7 +563,6 @@ def service_detail(sid):
           <ul class="bullets">{lis}</ul>
           <div class="card-foot">
             {cta}
-            <a class="btn btn-navy" href="files.html">تحميل البروشور</a>
           </div>
         </article>"""
 
@@ -541,8 +588,8 @@ SERVICES = f"""{page_head("الخدمات والبرامج", "الخدمات و�
     </section>
 
     <h2 class="section-title" id="courses">دورات عدي التدريبية</h2>
-    <p class="muted" style="margin:0 0 12px">قائمة الدورات كما وردت في استبيان التقييم. للتسجيل في أي دورة تواصل معنا.</p>
-    <ul class="course-list">
+    <p class="muted" style="margin:0 0 12px">للتسجيل في أي دورة أو طلب تنفيذها لجهتك تواصل معنا.</p>
+    <ul class="course-list" data-courses>
 {courses_lis}
     </ul>
     <div class="cta-row" style="margin-top:16px"><a class="btn btn-navy" href="https://t.me/Adysaid4/Adysaid4" target="_blank" rel="noopener">التسجيل في الدورات</a></div>
@@ -553,6 +600,7 @@ page("services.html", "services", "الخدمات والبرامج", "برامج
 # ---------------------------------------------------------------- Media
 EVENT_PHOTOS = [
     ("workshop-room", "قاعة ورشة مع المدرب عدي الهمزاني"),
+    ("partnerships-workshop", "ورشة بناء الشراكات والتحالفات"),
     ("pmp-group", "صورة جماعية — دورة إدارة المشاريع الاحترافية PMP"),
     ("university-lecture", "محاضرة في جامعة حائل"),
     ("university-lecture-2", "محاضرة في جامعة حائل — القاعة"),
@@ -597,7 +645,7 @@ posts_html = "\n".join(
 MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "صور من الورش والفعاليات، ومنشوراتي وفيديوهاتي على يوتيوب وX وتيليجرام.")}
 
     <h2 class="section-title">فيديوهات</h2>
-    <section class="yt-embeds car" data-carousel aria-label="فيديوهات يوتيوب">
+    <section class="yt-embeds car" data-carousel aria-label="الفيديوهات">
 {YT_HTML}
     </section>
 
@@ -607,110 +655,94 @@ MEDIA = f"""{page_head("الوسائط", "الصور والفيديو", "صور 
     </section>
 
     <h2 class="section-title">معرض الصور</h2>
-    <section class="gallery ev-gallery car" data-carousel aria-label="معرض الصور">
+    <section class="gallery ev-gallery car" data-carousel data-db-images aria-label="معرض الصور">
 {gallery_html}
     </section>
+
+    <h2 class="section-title" id="posters">لقاءات ودورات</h2>
+    <p class="muted poster-note">ملصقات لقاءات ودورات سابقة للتوثيق، ومواعيد التسجيل فيها منتهية.</p>
+    <section class="posters" aria-label="ملصقات اللقاءات والدورات">
+{POSTERS_HTML}
+    </section>
+    <div class="cta-row poster-more"><button class="btn btn-ghost" type="button" data-more-posters>عرض كل الملصقات</button></div>
 """
 page("media.html", "media", "الصور والفيديو", "صور ومنشورات وفيديوهات من ورش العمل والفعاليات التي شارك فيها المدرب عدي الهمزاني.", MEDIA)
 
 
 # ---------------------------------------------------------------- Login portal
-LOGIN_JS = """<script>
-(function () {
-  var msg = document.getElementById("auth-msg");
-  function show(text) { msg.textContent = text; msg.hidden = false; }
-  function panel(name) {
-    document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== name; });
-    msg.hidden = true;
-  }
-  document.querySelectorAll("[data-go]").forEach(function (b) {
-    b.addEventListener("click", function () { panel(b.getAttribute("data-go")); });
-  });
-  document.getElementById("login-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!this.checkValidity()) { this.reportValidity(); return; }
-    show("خدمة الحسابات لم تُربط بعد، ولا يمكن الدخول حتى يتم ربطها.");
-  });
-  document.getElementById("signup-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!this.checkValidity()) { this.reportValidity(); return; }
-    show("تم استلام طلب إنشاء الحساب. خدمة الحسابات لم تُربط بعد، وسنخبرك عند تفعيلها.");
-  });
-  document.getElementById("reset-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!this.checkValidity()) { this.reportValidity(); return; }
-    show("تم استلام طلب الاستعادة. خدمة الحسابات لم تُربط بعد، ولن يُرسل بريد حتى تُفعَّل.");
-  });
-})();
-</script>"""
-LOGIN = f"""{page_head("بوابة الدخول", "مرحباً بك في البوابة", "ادخل برقم جوالك أو بريدك الإلكتروني. يحصل كل حساب على رقم مستخدم مستقل يميّزه.")}
+NOINDEX = '<meta name="robots" content="noindex">\n'
+LOGIN = f"""{page_head("بوابة الدخول", "مرحباً بك في البوابة", "دخول إدارة الموقع لمتابعة الردود والرسائل والدورات.")}
 
     <section class="auth-split">
       <aside class="auth-side">
         <span class="auth-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
-        <span class="ver-chip ver-chip-light">الإصدار {VERSION}</span>
-        <h2 class="auth-side-title">بوابة الأعضاء</h2>
-        <p>سجّل دخولك لمتابعة برامجك وحسابك. يُمنح كل حساب رقم مستخدم مستقل يميّزك.</p>
+        <h2 class="auth-side-title">إدارة الموقع</h2>
         <ul class="auth-points">
-          <li>الدخول برقم الجوال أو البريد</li>
-          <li>رقم مستخدم خاص بك</li>
-          <li>استعادة كلمة المرور في دقيقة</li>
+          <li>ردود الاستبانتين</li>
+          <li>اعتماد آراء العملاء للنشر</li>
+          <li>رسائل التواصل</li>
+          <li>الدورات والصور والملفات</li>
         </ul>
       </aside>
       <div class="card auth-card">
         <div class="auth-panel" data-panel="login">
           <h2 class="auth-title">تسجيل الدخول</h2>
           <form class="auth-form" id="login-form" novalidate>
-            <div class="field"><label for="l-email">رقم الجوال أو البريد الإلكتروني</label><input id="l-email" name="id" type="text" autocomplete="username" inputmode="email" required></div>
-            <div class="field"><label for="l-pass">كلمة المرور</label><input id="l-pass" name="password" type="password" autocomplete="current-password" required></div>
+            <div class="field"><label for="l-email">البريد الإلكتروني</label><input id="l-email" name="email" type="email" autocomplete="username" dir="ltr" required></div>
+            <div class="field"><label for="l-pass">كلمة المرور</label><input id="l-pass" name="password" type="password" autocomplete="current-password" dir="ltr" required></div>
             <button class="btn btn-gold" type="submit">دخول</button>
           </form>
-          <div class="auth-links">
-            <button type="button" class="link-btn" data-go="reset">نسيت كلمة المرور؟</button>
-            <button type="button" class="link-btn" data-go="signup">إنشاء حساب جديد</button>
-          </div>
+          <div class="auth-links"><button type="button" class="link-btn" data-go="reset">نسيت كلمة المرور؟</button></div>
         </div>
-
-        <div class="auth-panel" data-panel="signup" hidden>
-          <h2 class="auth-title">إنشاء حساب جديد</h2>
-          <p class="muted">بعد التسجيل يُمنح حسابك رقم مستخدم مستقل يميّزك في البوابة.</p>
-          <form class="auth-form" id="signup-form" novalidate>
-            <div class="field"><label for="s-name">الاسم الكامل</label><input id="s-name" name="name" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="s-email">البريد الإلكتروني</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="s-phone">رقم الجوال</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" required></div>
-            <div class="field"><label for="s-pass">كلمة المرور</label><input id="s-pass" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
-            <button class="btn btn-gold" type="submit">إنشاء الحساب</button>
-          </form>
-          <div class="auth-links"><button type="button" class="link-btn" data-go="login">لدي حساب، تسجيل الدخول</button></div>
-        </div>
-
         <div class="auth-panel" data-panel="reset" hidden>
           <h2 class="auth-title">استعادة كلمة المرور</h2>
-          <p class="muted">أدخل رقم جوالك أو بريدك المسجل، وسنرسل لك رابطاً لإعادة التعيين.</p>
           <form class="auth-form" id="reset-form" novalidate>
-            <div class="field"><label for="r-email">رقم الجوال أو البريد الإلكتروني</label><input id="r-email" name="id" type="text" autocomplete="username" required></div>
+            <div class="field"><label for="r-email">البريد الإلكتروني المسجل</label><input id="r-email" name="email" type="email" autocomplete="username" dir="ltr" required></div>
             <button class="btn btn-gold" type="submit">إرسال رابط الاستعادة</button>
           </form>
           <div class="auth-links"><button type="button" class="link-btn" data-go="login">العودة لتسجيل الدخول</button></div>
         </div>
-
+        <div class="auth-panel" data-panel="newpass" hidden>
+          <h2 class="auth-title">كلمة مرور جديدة</h2>
+          <form class="auth-form" id="newpass-form" novalidate>
+            <div class="field"><label for="n-pass">كلمة المرور الجديدة (8 خانات على الأقل)</label><input id="n-pass" name="password" type="password" autocomplete="new-password" minlength="8" dir="ltr" required></div>
+            <button class="btn btn-gold" type="submit">حفظ</button>
+          </form>
+        </div>
         <p class="form-msg auth-msg" id="auth-msg" role="status" hidden></p>
       </div>
-      <p class="auth-note">خدمة الحسابات قيد الربط، وسيُفعَّل الدخول الفعلي عند تحديد مزود الحسابات.</p>
+      <p class="auth-note">للمتدربين: التسجيل في الدورات من <a href="contact.html">مركز التواصل</a>.</p>
     </section>
-
-{LOGIN_JS}
 """
-page("login.html", "login", "بوابة الدخول", "بوابة الدخول للموظفين والمشرفين والمتدربين، مع استعادة كلمة المرور وإنشاء حساب جديد.", LOGIN)
+page("login.html", "login", "بوابة الدخول", "بوابة دخول إدارة موقع عدي الهمزاني للتدريب والتطوير.", LOGIN, NOINDEX)
+
+# ---------------------------------------------------------------- Admin
+ADMIN = f"""    <section class="adm" id="admin" hidden>
+      <header class="adm-head">
+        <div><span class="eyebrow">إدارة الموقع</span><h1>الردود والمحتوى</h1></div>
+        <button class="btn btn-ghost btn-sm" type="button" id="adm-out">تسجيل الخروج</button>
+      </header>
+      <div class="adm-stats" id="adm-stats"></div>
+      <div class="tabs adm-tabs" role="tablist" id="adm-tabs"></div>
+      <div id="adm-body"></div>
+    </section>
+    <p class="empty" id="adm-wait">جارٍ التحقق من الدخول…</p>
+"""
+page("admin.html", "admin", "إدارة الموقع", "إدارة موقع عدي الهمزاني.", ADMIN, NOINDEX)
+_admin = ROOT / "admin.html"
+_admin.write_text(_admin.read_text(encoding="utf-8").replace("</body>", f'<script src="assets/js/admin.js?v={VERSION}"></script>\n</body>'), encoding="utf-8")
+_login = ROOT / "login.html"
+_login.write_text(_login.read_text(encoding="utf-8").replace("</body>", f'<script src="assets/js/login.js?v={VERSION}"></script>\n</body>'), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- Files
 MEDIA_NOTE = ""
-FILES = f"""{page_head("مكتبة الملفات", "مكتبة الملفات", "السيرة الذاتية وأدلة الحقائب وخطابات الشكر، ستُضاف هنا بصيغة PDF فور استلامها.")}
+FILES = f"""{page_head("مكتبة الملفات", "مكتبة الملفات", "السيرة الذاتية وأدلة الحقائب وخطابات الشكر بصيغة PDF.")}
 
-    <section class="card" style="text-align:center;padding:32px">
+    <section class="files-db" data-db-files hidden aria-label="الملفات"></section>
+    <section class="card" data-files-empty style="text-align:center;padding:32px">
       <h2 style="font-size:22px">الملفات قيد الإعداد</h2>
-      <p class="muted">السيرة الذاتية وأدلة الحقائب وخطابات الشكر لم تُرفع بعد إلى الموقع. للحصول عليها الآن تواصل معنا.</p>
+      <p class="muted">للحصول على السيرة الذاتية أو أدلة الحقائب الآن تواصل معنا.</p>
       <div class="cta-row" style="justify-content:center"><a class="btn btn-navy" href="contact.html">طلب الملفات</a></div>
     </section>
 """
@@ -718,7 +750,6 @@ page("files.html", "files", "مكتبة الملفات", "مكتبة الملف�
 
 
 # ---------------------------------------------------------------- Evaluations (surveys)
-COURSES = ["أخصائي صحة وسلامة مهنية", "إدارة الفعاليات", "إدارة المشاريع الاحترافية PMP", "بناء الشراكات والتحالفات الاستراتيجية", "استراتيجية طلب التبرعات وفق الإجراءات النظامية", "كتابة المراسلات الإدارية", "الاستثمار الاجتماعي", "كيف تجتاز المقابلات الشخصية بتميز", "التطوع الوطني وصناعة المبادرات", "فن التعامل مع السائح", "قيادة الفرق التطوعية", "القائد المبادر", "أساسيات الوعي المالي", "إدارة الأزمات والمخاطر", "مهارات وقائية للوطن", "مهارات التعامل مع الضغوطات", "فن التأثير والإقناع", "كيف تبدأ مشروعك", "مهارات الترافع في المحاكم", "الإبداع في حل المشكلات", "إدارة الجودة الشاملة TQM", "مسرعات الأعمال والذكاء الاصطناعي", "حوكمة القطاع غير الربحي", "المهارات الأمنية لرجال الأمن", "التحليل المالي واتخاذ القرار", "إدارة سلاسل الإمداد والتوريد", "مهارات التواصل الفعال", "التسويق الرقمي", "المساعد الإداري المحترف", "خدمة العملاء الاحترافية", "إدارة الموارد البشرية", "الأمن السيبراني", "إدارة الأزمات والكوارث", "إدارة المخاطر في المشاريع الناشئة", "إتقان التسوق الإلكتروني", "دراسة الجدوى للمشاريع الناشئة", "تصميم المبادرات والمشاريع", "صناعة القائد الملهم", "الإلقاء البارع وفن التأثير", "الاحترافية في إدارة الأعمال", "قياس الأثر المهني", "الوعي المالي والاستثمار ومكافحة الاحتيال المالي", "كيف تختار تخصصك الجامعي", "الأمن الفكري", "الجوانب القانونية لرائد الأعمال", "الملكية الفكرية", "أساسيات الحماية والأمن السيبراني", "هندسة الكلام", "الذكاء الاجتماعي", "مهارات أخصائي الحماية الاجتماعية", "أسس الابتكار", "تطبيق معايير الجودة", "المبيعات والتسويق وخدمة العملاء", "بناء رحلة العميل", "كن خبيرًا", "بناء الولاء", "السلامة والصحة المهنية", "تدريب المدربين"]
 
 
 def sel(name, label, options, required=False, placeholder="اختر"):
@@ -773,6 +804,7 @@ COURSE_SURVEY = f"""      <form class="card form survey" data-form="course_surve
 {txt("opinion", "رأيك بشكل عام حول التدريب", long=True)}
 {txt("recommendations", "توصيات لتحسين الأداء التدريبي", long=True)}
 {txt("future_courses", "اقتراحات لدورات مستقبلية أو مواضيع ترغب بالتدرب عليها", long=True)}
+        <div class="hp" aria-hidden="true"><label>اترك هذه الخانة فارغة<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div class="form-msg" hidden></div>
         <div><button class="btn btn-gold" type="submit" data-label="إرسال الاستبانة">إرسال الاستبانة</button></div>
       </form>"""
@@ -791,7 +823,10 @@ SITE_SURVEY = f"""      <form class="card form survey" data-form="site_survey" n
 {sel("overall", "تقييمك العام لتجربتك معنا (من 1 إلى 5) *", ["1", "2", "3", "4", "5"], required=True)}
 {txt("improve", "ما الذي تقترح تحسينه؟", long=True)}
 {txt("testimony", "شاركنا رأيك أو تجربتك", long=True)}
-{sel("consent", "هل توافق على نشر مشاركتك في الموقع؟", ["نعم، باسمي", "نعم، بدون اسمي", "لا"])}
+        <div data-consent hidden>
+{sel("consent", "هل توافق على نشر مشاركتك في الموقع؟ *", ["نعم، باسمي", "نعم، بدون اسمي", "لا"], required=True)}
+        </div>
+        <div class="hp" aria-hidden="true"><label>اترك هذه الخانة فارغة<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div class="form-msg" hidden></div>
         <div><button class="btn btn-navy" type="submit" data-label="إرسال الاستبانة">إرسال الاستبانة</button></div>
       </form>"""
@@ -802,6 +837,10 @@ EVAL = f"""{page_head("الاستبيانات", "شاركنا رأيك", "است
 {COURSE_SURVEY}
 {SITE_SURVEY}
     </div>
+    <section class="testi" data-testimonials hidden aria-label="آراء العملاء">
+      <h2 class="section-title">آراء العملاء</h2>
+      <div class="testi-grid"></div>
+    </section>
 """
 page("evaluations.html", "evaluations", "الاستبيانات", "استبانة تقييم الدورة والمدرب، واستبانة الموقع ومشاركة العملاء.", EVAL)
 
@@ -821,7 +860,7 @@ CONTACT = f"""    <section class="ct-hero" aria-labelledby="ct-title">
       </div>
       <a class="ct-hero-wa" href="https://wa.me/966503174572" target="_blank" rel="noopener">
         <span class="ct-hero-wa-ico" aria-hidden="true">{SVG_CHAT}</span>
-        <span class="ct-hero-wa-body"><strong>راسلنا على واتساب</strong><small>رد فوري على استفساراتك</small></span>
+        <span class="ct-hero-wa-body"><strong>راسلنا على واتساب</strong><small>للاستفسار والحجز</small></span>
         <span class="ct-hero-wa-go" aria-hidden="true">←</span>
       </a>
     </section>
@@ -869,6 +908,7 @@ CONTACT = f"""    <section class="ct-hero" aria-labelledby="ct-title">
           <label for="message">تفاصيل الطلب</label>
           <textarea id="message" name="message" required maxlength="2000" placeholder="اكتب باختصار ما تحتاجه، وعدد المتدربين إن أمكن..."></textarea>
         </div>
+        <div class="hp" aria-hidden="true"><label>اترك هذه الخانة فارغة<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div class="form-msg" hidden></div>
         <div class="ct-actions">
           <button class="btn btn-navy ct-submit" type="submit" data-label="إرسال الطلب">إرسال الطلب</button>
@@ -885,7 +925,7 @@ CONTACT = f"""    <section class="ct-hero" aria-labelledby="ct-title">
         <div class="ct-next">
           <h3>ماذا يحدث بعد الإرسال؟</h3>
           <ol>
-            <li><span>1</span><div><b>تصلنا رسالتك فوراً</b><small>تُحفظ الطلبات وتُرسل إلى فريق المدرب.</small></div></li>
+            <li><span>1</span><div><b>تصلنا رسالتك فوراً</b><small>تُحفظ الطلبات ويطّلع عليها فريق المدرب.</small></div></li>
             <li><span>2</span><div><b>يراجع المدرب طلبك</b><small>لفهم احتياجك بدقة قبل الرد.</small></div></li>
             <li><span>3</span><div><b>يتواصل معك الفريق</b><small>في أقرب وقت عبر الجوال أو البريد.</small></div></li>
           </ol>

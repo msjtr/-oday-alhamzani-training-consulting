@@ -4,29 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بوابة الدخول | عدي الهمزاني للتدريب والتطوير</title>
-<meta name="description" content="بوابة الدخول للموظفين والمشرفين والمتدربين، مع استعادة كلمة المرور وإنشاء حساب جديد.">
+<meta name="description" content="بوابة دخول إدارة موقع عدي الهمزاني للتدريب والتطوير.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b2d55">
 <meta property="og:title" content="بوابة الدخول | عدي بن سعيد الهمزاني — مدرب ومستشار">
-<meta property="og:description" content="بوابة الدخول للموظفين والمشرفين والمتدربين، مع استعادة كلمة المرور وإنشاء حساب جديد.">
-<meta property="og:image" content="assets/logo/logo-480.png">
+<meta property="og:description" content="بوابة دخول إدارة موقع عدي الهمزاني للتدريب والتطوير.">
+<meta property="og:image" content="https://msjtr.github.io/-oday-alhamzani-training-consulting/assets/logo/logo-480.png">
 <meta property="og:locale" content="ar_SA">
 <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/motion.css">
-<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/style.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/motion.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/sections.css?v=1.2.0">
+<link rel="stylesheet" href="assets/css/v2.css?v=1.2.0">
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-panel l"></div>
   <div class="splash-panel r"></div>
   <div class="splash-inner">
-    <img class="splash-logo" src="assets/logo/logo.png" alt="" width="953" height="452">
+    <img class="splash-logo" src="assets/logo/logo.webp" alt="" width="953" height="452">
     <span class="splash-line"></span>
     <span class="splash-hi">أهلاً بك</span>
   </div>
@@ -57,7 +57,7 @@
         <li style="--i:6"><a href="contact.html"><img class="icon-sm" src="assets/icons/chat.png" alt="" width="240" height="240" loading="lazy"><span>مركز التواصل</span></a></li>
     </ul>
   </nav>
-  <p class="side-version">الإصدار 1.1.4</p>
+  <p class="side-version">الإصدار 1.2.0</p>
 </aside>
 
 <main id="main" class="main">
@@ -66,7 +66,7 @@
       <div class="pg-hero-text">
         <span class="eyebrow">بوابة الدخول</span>
         <h1>مرحباً بك في البوابة</h1>
-        <p>ادخل برقم جوالك أو بريدك الإلكتروني. يحصل كل حساب على رقم مستخدم مستقل يميّزه.</p>
+        <p>دخول إدارة الموقع لمتابعة الردود والرسائل والدورات.</p>
       </div>
       <span class="pg-hero-mark" aria-hidden="true"><img src="assets/logo/emblem-192.png" alt="" width="192" height="192"></span>
     </header>
@@ -74,85 +74,43 @@
     <section class="auth-split">
       <aside class="auth-side">
         <span class="auth-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
-        <span class="ver-chip ver-chip-light">الإصدار 1.1.4</span>
-        <h2 class="auth-side-title">بوابة الأعضاء</h2>
-        <p>سجّل دخولك لمتابعة برامجك وحسابك. يُمنح كل حساب رقم مستخدم مستقل يميّزك.</p>
+        <h2 class="auth-side-title">إدارة الموقع</h2>
         <ul class="auth-points">
-          <li>الدخول برقم الجوال أو البريد</li>
-          <li>رقم مستخدم خاص بك</li>
-          <li>استعادة كلمة المرور في دقيقة</li>
+          <li>ردود الاستبانتين</li>
+          <li>اعتماد آراء العملاء للنشر</li>
+          <li>رسائل التواصل</li>
+          <li>الدورات والصور والملفات</li>
         </ul>
       </aside>
       <div class="card auth-card">
         <div class="auth-panel" data-panel="login">
           <h2 class="auth-title">تسجيل الدخول</h2>
           <form class="auth-form" id="login-form" novalidate>
-            <div class="field"><label for="l-email">رقم الجوال أو البريد الإلكتروني</label><input id="l-email" name="id" type="text" autocomplete="username" inputmode="email" required></div>
-            <div class="field"><label for="l-pass">كلمة المرور</label><input id="l-pass" name="password" type="password" autocomplete="current-password" required></div>
+            <div class="field"><label for="l-email">البريد الإلكتروني</label><input id="l-email" name="email" type="email" autocomplete="username" dir="ltr" required></div>
+            <div class="field"><label for="l-pass">كلمة المرور</label><input id="l-pass" name="password" type="password" autocomplete="current-password" dir="ltr" required></div>
             <button class="btn btn-gold" type="submit">دخول</button>
           </form>
-          <div class="auth-links">
-            <button type="button" class="link-btn" data-go="reset">نسيت كلمة المرور؟</button>
-            <button type="button" class="link-btn" data-go="signup">إنشاء حساب جديد</button>
-          </div>
+          <div class="auth-links"><button type="button" class="link-btn" data-go="reset">نسيت كلمة المرور؟</button></div>
         </div>
-
-        <div class="auth-panel" data-panel="signup" hidden>
-          <h2 class="auth-title">إنشاء حساب جديد</h2>
-          <p class="muted">بعد التسجيل يُمنح حسابك رقم مستخدم مستقل يميّزك في البوابة.</p>
-          <form class="auth-form" id="signup-form" novalidate>
-            <div class="field"><label for="s-name">الاسم الكامل</label><input id="s-name" name="name" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="s-email">البريد الإلكتروني</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="s-phone">رقم الجوال</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" required></div>
-            <div class="field"><label for="s-pass">كلمة المرور</label><input id="s-pass" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
-            <button class="btn btn-gold" type="submit">إنشاء الحساب</button>
-          </form>
-          <div class="auth-links"><button type="button" class="link-btn" data-go="login">لدي حساب، تسجيل الدخول</button></div>
-        </div>
-
         <div class="auth-panel" data-panel="reset" hidden>
           <h2 class="auth-title">استعادة كلمة المرور</h2>
-          <p class="muted">أدخل رقم جوالك أو بريدك المسجل، وسنرسل لك رابطاً لإعادة التعيين.</p>
           <form class="auth-form" id="reset-form" novalidate>
-            <div class="field"><label for="r-email">رقم الجوال أو البريد الإلكتروني</label><input id="r-email" name="id" type="text" autocomplete="username" required></div>
+            <div class="field"><label for="r-email">البريد الإلكتروني المسجل</label><input id="r-email" name="email" type="email" autocomplete="username" dir="ltr" required></div>
             <button class="btn btn-gold" type="submit">إرسال رابط الاستعادة</button>
           </form>
           <div class="auth-links"><button type="button" class="link-btn" data-go="login">العودة لتسجيل الدخول</button></div>
         </div>
-
+        <div class="auth-panel" data-panel="newpass" hidden>
+          <h2 class="auth-title">كلمة مرور جديدة</h2>
+          <form class="auth-form" id="newpass-form" novalidate>
+            <div class="field"><label for="n-pass">كلمة المرور الجديدة (8 خانات على الأقل)</label><input id="n-pass" name="password" type="password" autocomplete="new-password" minlength="8" dir="ltr" required></div>
+            <button class="btn btn-gold" type="submit">حفظ</button>
+          </form>
+        </div>
         <p class="form-msg auth-msg" id="auth-msg" role="status" hidden></p>
       </div>
-      <p class="auth-note">خدمة الحسابات قيد الربط، وسيُفعَّل الدخول الفعلي عند تحديد مزود الحسابات.</p>
+      <p class="auth-note">للمتدربين: التسجيل في الدورات من <a href="contact.html">مركز التواصل</a>.</p>
     </section>
-
-<script>
-(function () {
-  var msg = document.getElementById("auth-msg");
-  function show(text) { msg.textContent = text; msg.hidden = false; }
-  function panel(name) {
-    document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== name; });
-    msg.hidden = true;
-  }
-  document.querySelectorAll("[data-go]").forEach(function (b) {
-    b.addEventListener("click", function () { panel(b.getAttribute("data-go")); });
-  });
-  document.getElementById("login-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!this.checkValidity()) { this.reportValidity(); return; }
-    show("خدمة الحسابات لم تُربط بعد، ولا يمكن الدخول حتى يتم ربطها.");
-  });
-  document.getElementById("signup-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!this.checkValidity()) { this.reportValidity(); return; }
-    show("تم استلام طلب إنشاء الحساب. خدمة الحسابات لم تُربط بعد، وسنخبرك عند تفعيلها.");
-  });
-  document.getElementById("reset-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!this.checkValidity()) { this.reportValidity(); return; }
-    show("تم استلام طلب الاستعادة. خدمة الحسابات لم تُربط بعد، ولن يُرسل بريد حتى تُفعَّل.");
-  });
-})();
-</script>
 
   </div>
   <footer class="site-footer">
@@ -168,7 +126,7 @@
     <div class="footer-dev">
       <span>تصميم وتطوير وتشغيل: منصة تيرا للخدمات المتكاملة</span>
     </div>
-    <p class="footer-version">الإصدار 1.1.4</p>
+    <p class="footer-version">الإصدار 1.2.0</p>
   </footer>
 </main>
 
@@ -179,9 +137,11 @@
   <a href="contact.html"><img src="assets/icons/chat.png" alt="" width="24" height="24">تواصل</a>
 </nav>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/motion.js"></script>
-<script src="assets/js/carousel.js"></script>
+<script src="assets/js/config.js?v=1.2.0"></script>
+<script src="assets/js/api.js?v=1.2.0"></script>
+<script src="assets/js/main.js?v=1.2.0"></script>
+<script src="assets/js/motion.js?v=1.2.0"></script>
+<script src="assets/js/carousel.js?v=1.2.0"></script>
+<script src="assets/js/login.js?v=1.2.0"></script>
 </body>
 </html>
