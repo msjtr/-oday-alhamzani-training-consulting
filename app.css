@@ -944,3 +944,39 @@ input[type=file].in{max-width:100%;min-width:0}
 @container(width>=900px){.train{width:92px;top:0}.mline{margin-inline:0}.cc>b{font-size:17px}.chip{padding-inline:11px}.chips{gap:7px}}
 .cc>*{flex-shrink:0}
 @container(width>=1000px){.cc,.cc[data-p]{padding-inline:10px;height:312px}}
+
+/* ===== 2.3 ===== */
+.x{display:grid;place-items:center;padding:0}.x svg{width:20px;height:20px}
+.cbx{position:relative;flex:none;align-self:center;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:12px;background:#fff;color:var(--cd);font-size:15px;font-weight:700}
+.cbx svg{width:16px;height:16px}
+@container(width<=430px){.cbx{padding:0;width:44px;justify-content:center}.cbx span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.ctb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 10px}
+.ctb button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:74px;padding:7px 3px;border-radius:13px;background:#f4f0e7;border:2px solid #f4f0e7;color:var(--ink);font-size:13px;font-weight:600;line-height:1.35}
+.ctb img{width:28px;height:31px}
+.ctb .on{border-color:var(--c);background:#fff;color:var(--c);font-weight:800;box-shadow:0 4px 0 var(--c)}
+.cbd{display:grid;gap:12px;padding-inline:14px}
+.cbd .cs,.cbd .ca{padding:0}.cbd .co{margin:0}
+.cs>.hc{align-items:center}.hc small{display:block;color:var(--mut);font-size:13px;line-height:1.5}.hc b{display:block;font-size:15px;line-height:1.5}
+.co.lt0{background:#f4f0e7;color:var(--ink);border-inline-start:5px solid var(--c)}.co.lt0 small{color:var(--mut)}
+.cl1{font-size:15px;color:var(--mut)}
+.cg{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cg li{display:flex;align-items:center;gap:12px;background:#f4f0e7;border-radius:14px;padding:11px 13px;font-weight:600;font-size:15px;line-height:1.55}
+.cg i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.c3w{display:grid;gap:11px}
+.lb0{border:1px solid var(--line);border-radius:15px;padding:13px;border-top:5px solid var(--c)}
+.cx .lb0 h4{display:flex;align-items:center;gap:9px;padding:0;font-size:16px}.lb0 h4 img{width:32px;height:35px}
+.lb0 ul{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:7px}
+.lb0 li{position:relative;padding-inline-start:19px;font-size:15px;line-height:1.55}
+.lb0 li:before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:9px;height:9px;border-radius:3px;background:var(--c)}
+.ca li:last-child:nth-child(odd){grid-column:1/-1}
+/* مجالات الدورات: صفان متساويان */
+.chips.ch2{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;overflow:visible;padding:2px 0 16px}
+.ch2 .chip{flex-direction:column;justify-content:center;gap:5px;min-height:92px;padding:8px 4px;border-radius:15px;font-size:13px;line-height:1.4;text-align:center;background:#fff;box-shadow:0 4px 12px #14233b14}
+.ch2 .chip img{width:32px;height:35px}
+.ch2 .chip.on{background:var(--a);box-shadow:0 4px 0 var(--d)}
+@container(width>=700px){.ch2 .chip{flex-direction:row;min-height:62px;font-size:16px;gap:11px}.ch2 .chip img{width:36px;height:40px}.chips.ch2{gap:12px}}
+@container(width>=900px){.ctb{padding-inline:24px;gap:10px}.ctb button{grid-auto-flow:column;gap:10px;min-height:60px;font-size:16px}.cbd{padding-inline:24px;gap:14px}.cbd .cs{grid-template-columns:repeat(4,minmax(0,1fr))}.cg{grid-template-columns:1fr 1fr;gap:12px}.c3w{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.el{flex-basis:100%;font-size:14px;font-weight:700;display:grid;gap:5px}
+.cbx svg{width:20px;height:20px}
+@container(width<900px){.cbd .cs .hc:nth-child(n+3){grid-column:1/-1}}
+@container(width>=900px){.ctb button{display:flex;align-items:center;justify-content:center}}
